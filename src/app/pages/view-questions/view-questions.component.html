@@ -1,0 +1,42 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Question Detail</h4>
+                <a routerLink="/product-Q&A"><button type="button" class="btn btn-warning Add-items">Add Question</button></a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">#</th>
+                            <th>Question</th>
+                            <th>Option1</th>
+                            <th>Option2</th>
+                            <th>Option3</th>
+                            <th>Option4</th>
+                            <th>Action</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let question of response">
+                                <td class="text-center">{{question.id}}</td>
+                                <td>{{question.question}}</td>
+                                <td>{{question.option1}}</td>
+                                <td>{{question.option2}}</td>
+                                <td>{{question.option3}}</td>
+                                <td>{{question.option4}}</td>
+                                <td>
+                                    <a (click)="openDialog('Update',element)">Edit</a> | 
+                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+

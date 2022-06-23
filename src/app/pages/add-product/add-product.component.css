@@ -1,0 +1,28 @@
+.addform-section {
+    padding-left:30px;
+    padding-right: 30px;
+}
+
+.row1 {
+    margin-left: 0px !important;
+}
+
+
+.upload-image {
+    border: 1px solid #d6d5d5;
+    border-radius: 4px;
+    padding-left: 10px;
+    background-color: #eeeeee;
+}
+
+.row2 {
+    margin-left:1px !important;
+}
+
+.product-select {
+    width:100%;
+    height: 40px;
+    border:1px solid #d6d5d5;
+    border-radius: 4px;
+}
+

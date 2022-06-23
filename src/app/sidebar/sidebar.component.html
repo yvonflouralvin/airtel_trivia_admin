@@ -1,0 +1,177 @@
+
+<div class="sidebar-wrapper">
+  <div class="logo">
+    <a href="" class="simple-text logo-mini">
+      <div class="logo-image-small">
+        <img src="../../assets/img/Airtel_logo.png">
+      </div>
+    </a>
+    <a href="" class="simple-text logo-normal" style="font-weight: 600;">
+      Airtel Trivia
+    </a>
+  </div>
+  <!-- <div class="logo">
+    <a href="http://3.108.135.160/" class="simple-text logo-mini">
+      <div class="logo-image-small">
+        <img src="../../assets/img/Airtel_logo.png">
+      </div>
+    </a>
+    <a href="http://3.108.135.160/" class="simple-text logo-normal" style="font-weight: 400;">
+      Airtel Trivia
+    </a>
+  </div> -->
+    <ul class="nav">
+        <!-- <li *ngFor="let menuItem of menuItems" routerLinkActive="active" class="{{menuItem.class}}">
+            <a [routerLink]="[menuItem.path]">
+                <i class="nc-icon {{menuItem.icon}}"></i>
+                <p>{{menuItem.title}}</p>
+            </a>
+           
+        </li>
+         -->
+
+    </ul>
+
+
+    <ul id="accordion" class="accordion" >
+      <li *ngFor="let menu of menus; let i = index" 
+        [class.active]="menu.active">
+        <div class="menu" (click)="toggle(i)">
+          <i [class]="menu.iconClass"></i>
+          <i [class]="menu.dropClass"></i>
+          <a [class]="menu.urlClass" [href]="menu.url">{{ menu.name }}</a>
+          <!-- <i class="fa fa-chevron-down"></i> -->
+        </div>
+        <ul class="submenu" #submenu 
+          [style.height.px]="menu.active ? submenu.scrollHeight : 0">
+          <li *ngFor="let submenu of menu.submenu">
+            <a class="submenu_a" [href]="submenu.url">{{ submenu.name }}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+</div>
+
+<style>
+  .accordion {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  background: #fff;
+  border-radius: 4px;
+  list-style-type: none;
+}
+
+.accordion .menu {
+  position: relative;
+  padding: 15px 15px 15px 45px;
+  /* color: #4d4d4d; */
+  font-weight: bold;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.accordion li:last-child .menu {
+  border-bottom: 0;
+}
+
+.accordion li i {
+  position: absolute;
+  top: 1.2rem;
+  left: 1rem;
+  color: #595959;
+  transition: all 0.4s ease;
+}
+
+.accordion li i.fa-chevron-down {
+  right: 1rem;
+  left: auto;
+}
+
+.accordion li.active i.fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* .accordion li.active .menu {
+  color: #b63b4d;
+}
+
+.accordion li.active i {
+  color: #b63b4d;
+} */
+
+.accordion li a.hideurl{
+  pointer-events: none;
+   cursor: not-allowed; 
+}
+
+/* Show submenu */
+.accordion li.active .submenu {
+  /*
+    height: 0 -> height: auto;는 transition이 동작하지 않는다.
+    max-height: 임의의 높이;를 지정하면 transition이 동작하지만 타이밍이 망가진다.
+    max-height: 1000px;과 max-height: 133px;을 비교해 보라!
+    height를 1000px으로 transition할 시간에 실제로는 133px정도만 transition하므로 여는 시간이 닫는 시간보다 빠르다.
+  */
+  /* max-height: 1000px; */
+  /* max-height: 133px; */
+}
+
+.submenu {
+  height: 0;
+  overflow: hidden;
+  /* background: #444359; */
+  font-size: 14px;
+  transition: height 0.4s ease;
+}
+
+.submenu li {
+  border-bottom: 1px solid #4b4a5e;
+}
+
+.accordion li:last-child .submenu {
+  border-radius: 0 0 4px 4px;
+}
+
+.accordion li:last-child .submenu li:last-child {
+  border-bottom: 0;
+}
+
+.submenu a {
+  display: block;
+  text-decoration: none;
+  color: black;
+  padding: 12px;
+  padding-left: 42px;
+  transition: all 0.25s ease-in-out;
+}
+
+.submenu a:hover {
+  /* background: #b63b4d; */
+  color: black;
+}
+
+/* .submenu .active{
+  background-color: #b63b4d !important;
+} */
+
+/* .submenu li a:active{
+  background-color: #b63b4d !important;
+} */
+
+/* .active {
+    color: red;
+    font-weight:bool;
+} */
+
+/* .submenu li a.active.selectColor{
+  color:white;
+    background-color:#385900;
+    font-weight:bold;
+} */
+
+</style>
+
+
+

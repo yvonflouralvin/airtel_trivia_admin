@@ -1,0 +1,129 @@
+.main-content {
+    padding: 0 30px 30px;
+    min-height: calc(100vh - 123px);
+    margin-top: 93px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.card {
+    border-radius: 12px;
+    box-shadow: 0 6px 10px -4px rgb(0 0 0 / 15%);
+    background-color: #fff;
+    color: #252422;
+    margin-bottom: 20px;
+    position: relative;
+    border: 0;
+    transition: box-shadow .2s ease,-webkit-transform .3s cubic-bezier(.34,2,.6,1);
+    transition: transform .3s cubic-bezier(.34,2,.6,1),box-shadow .2s ease;
+    transition: transform .3s cubic-bezier(.34,2,.6,1),box-shadow .2s ease,-webkit-transform .3s cubic-bezier(.34,2,.6,1);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-clip: border-box;
+}
+
+.card .card-header:not([data-background-color]) {
+    background-color: transparent;
+}
+
+.card .card-header {
+    padding: 15px 15px 0;
+    border: 0;
+}
+
+.card-header:first-child {
+    border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;
+}
+
+.card .card-header .card-title {
+    margin-top: 10px;
+}
+
+.card-title {
+    margin-bottom: 0.75rem;
+    float: left;
+}
+
+.h4, h4 {
+    font-size: 1.714em;
+    line-height: 1.45em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.Add-items {
+    float: right;
+    background-color: #fbc658!important;
+}
+
+.card .card-body {
+    padding: 15px 15px 10px;
+}
+
+.table-responsive {
+    overflow: scroll;
+    padding-bottom: 10px;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    border-collapse: collapse;
+}
+
+.text-primary, a.text-primary:focus, a.text-primary:hover {
+    color: #fbc658 !important;
+}
+
+.table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.text-center {
+    text-align: center!important;
+}
+
+.table td, .table th {
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.text-right {
+    text-align: right!important;
+}
+
+.table>tbody>tr>td {
+    padding: 12px 7px;
+    vertical-align: middle;
+}
+
+.table>tbody>tr>td .product-image-width {
+    width:180px;
+    height:auto;
+}
+
+.sidebar[data-active-color=warning] .nav li.active > a {
+    color: #fbc658 !important;
+}

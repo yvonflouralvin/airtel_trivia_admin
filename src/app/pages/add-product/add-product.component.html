@@ -1,0 +1,80 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Add Your Product Detail</h4>
+            </div>
+            <div class="card-body">
+                <form class="addform-section">
+                    <div class="row row1">
+                        <div class="col-md-6 px-1">
+                            <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" class="form-control" placeholder="Username" value="Milk Soft Cream">
+                            </div>
+                        </div>
+                    
+                        <div class="col-md-6 px-1">
+                            <div class="form-group">
+                            <label for="exampleInputEmail1">Product Brand Name</label>
+                            <input type="email" class="form-control" placeholder="Lakme">
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <br>
+                    <div class="column">
+                        <div class="col-md-4 px-1">
+                            <div class="form-group upload-image">
+                                <label for="exampleFormControlFile1">Click to Upload Product Image</label>
+                                <input type="file" class="form-control-file" id="exampleFormControlFile1">
+                            </div>
+                        </div>
+                    
+                        <div class="col-md-12 px-1">
+                            <div class="form-group">
+                                <label for="exampleFormControlTextarea1" class="form-label">Product Description</label>
+                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3">Lakme is a good product...</textarea>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <br>
+
+                    <div class="row row2">
+                        <div class="col-md-6 px-1">
+                            <div class="form-group">
+                                <select class="form-select product-select" aria-label="Default select example">
+                                    <option selected>Select Your Product Available Location</option>
+                                    <option value="1">One</option>
+                                    <option value="2">Two</option>
+                                    <option value="3">Three</option>
+                                </select>
+                            </div>
+                        </div>
+                    
+                        <div class="col-md-6 px-1">
+                            <div class="form-group">
+                                <select class="form-select product-select" aria-label="Default select example">
+                                    <option selected>Choose Your Product Category</option>
+                                    <option value="1">One</option>
+                                    <option value="2">Two</option>
+                                    <option value="3">Three</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="row align-items-start row_design" style="float:right;">
+                        <a routerLink="/dashboard"><button type="button" class="btn btn-warning submit_but">Add</button></a>
+                    </div>
+                </form>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
