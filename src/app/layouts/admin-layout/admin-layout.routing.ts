@@ -16,6 +16,15 @@ import { ViewQuestionsComponent } from 'app/pages/view-questions/view-questions.
 import { OrderDetailsComponent } from 'app/pages/order-details/order-details.component';
 import { LocationsComponent } from 'app/pages/locations/locations.component';
 import { UsersComponent } from 'app/pages/users/users.component';
+import { SchoolComponent } from 'app/pages/school/school.component';
+import { ViewSchoolComponent } from 'app/pages/view-school/view-school.component';
+import { UpdateSchoolComponent } from 'app/pages/update-school/update-school.component';
+import { CategoryComponent } from 'app/pages/category/category.component';
+import { ViewCategoryComponent } from 'app/pages/view-category/view-category.component';
+import { CampaignComponent } from 'app/pages/campaign/campaign.component';
+import { ViewCampaignComponent } from 'app/pages/view-campaign/view-campaign.component';
+import { QueCampaignComponent } from 'app/pages/que-campaign/que-campaign.component';
+import { ViewQueCampaignComponent } from 'app/pages/view-que-campaign/view-que-campaign.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -33,5 +42,14 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-question', component: ViewQuestionsComponent },
     { path: 'order-detail', component: OrderDetailsComponent },
     { path: 'locations', component: LocationsComponent },
-    { path: 'users', component: UsersComponent}
+    { path: 'users', component: UsersComponent},
+    { path: 'add-school', component: SchoolComponent },
+    { path: 'view-school', component: ViewSchoolComponent },
+    { path: 'update-school', component: UpdateSchoolComponent },
+    { path: 'add-category', component: CategoryComponent },
+    { path: 'view-category', component: ViewCategoryComponent },
+    { path: 'add-campaign', component: CampaignComponent },
+    { path: 'view-campaign', component: ViewCampaignComponent },
+    { path: 'add-que-campaign', component: QueCampaignComponent },
+    { path: 'view-que-campaign', component:ViewQueCampaignComponent }
 ];

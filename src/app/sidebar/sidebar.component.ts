@@ -101,7 +101,7 @@ export class SidebarComponent implements OnInit {
         dropClass: '',
         urlClass: '',
             name: 'Dashboard',
-            iconClass: 'fa fa-code',
+            iconClass: 'fa fa-tachometer',
             active: false,
             url: '/#/dashboard',
             submenu: []
@@ -110,40 +110,64 @@ export class SidebarComponent implements OnInit {
               dropClass: '',
               urlClass: '',
                   name: 'Users',
-                  iconClass: 'fa fa-code',
+                  iconClass: 'fa fa-user-circle-o',
                   active: false,
                   url: '/#/users',
                   submenu: []
                   },
-        // { 
-        // dropClass: 'fa fa-chevron-down',
-        // urlClass: 'hideurl',
-        // name: 'Product-Catalog',
-        // iconClass: 'fa fa-code',
-        // active: false,
-        // url: '',
-        // submenu: [
-        //     { name: 'Add Product', url: '/#/add-product' },
-        //     { name: 'View Product', url: '/#/product-catalog' },
-        // ]
-        // },
-        // { 
-        // dropClass: 'fa fa-chevron-down',
-        // urlClass: 'hideurl',
-        // name: 'Orders',
-        // iconClass: 'fa fa-mobile',
-        // active: false,
-        // url: '',
-        // submenu: [
-        //     { name: 'Order Details', url: '/#/order-detail' },
-        //     { name: 'Locations', url: '/#/locations' },
-        // ]
-        // },
+        { 
+        dropClass: 'fa fa-chevron-down',
+        urlClass: 'hideurl',
+        name: 'School',
+        iconClass: 'fa fa-graduation-cap',
+        active: false,
+        url: '',
+        submenu: [
+            { name: 'Add School', url: '/#/add-school' },
+            { name: 'View School', url: '/#/view-school' },
+        ]
+        },
+        { 
+        dropClass: 'fa fa-chevron-down',
+        urlClass: 'hideurl',
+        name: 'Category',
+        iconClass: 'fa fa-indent',
+        active: false,
+        url: '',
+        submenu: [
+            { name: 'Add Category', url: '/#/add-category' },
+            { name: 'View Category', url: '/#/view-category' },
+        ]
+        },
+        { 
+          dropClass: 'fa fa-chevron-down',
+          urlClass: 'hideurl',
+          name: 'Campaign',
+          iconClass: 'fa fa-indent',
+          active: false,
+          url: '',
+          submenu: [
+              { name: 'Add Campaign', url: '/#/add-campaign' },
+              { name: 'View Campaign', url: '/#/view-campaign' },
+          ]
+          },
+          { 
+            dropClass: 'fa fa-chevron-down',
+            urlClass: 'hideurl',
+            name: 'Campaign Question',
+            iconClass: 'fa fa-question-circle',
+            active: false,
+            url: '',
+            submenu: [
+                { name: 'Add Que', url: '/#/add-que-campaign' },
+                { name: 'View Que', url: '/#/view-que-campaign' }
+            ]
+            },
         { 
         dropClass: 'fa fa-chevron-down',
         urlClass: 'hideurl',
         name: 'Question & Answer',
-        iconClass: 'fa fa-globe',
+        iconClass: 'fa fa-question-circle',
         active: false,
         url: '',
         submenu: [

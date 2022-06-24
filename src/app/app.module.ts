@@ -9,6 +9,7 @@ import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
 import { NavbarModule} from './shared/navbar/navbar.module';
 import { FixedPluginModule} from './shared/fixedplugin/fixedplugin.module';
+//import { NotifierModule } from 'angular-notifier';
 
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routing';
@@ -24,6 +25,18 @@ import { ViewQuestionsComponent } from './pages/view-questions/view-questions.co
 import { OrderDetailsComponent } from './pages/order-details/order-details.component';
 import { LocationsComponent } from './pages/locations/locations.component';
 import { UsersComponent } from './pages/users/users.component';
+import { SchoolComponent } from './pages/school/school.component';
+import { ViewSchoolComponent } from './pages/view-school/view-school.component';
+import { UpdateSchoolComponent } from './pages/update-school/update-school.component';
+import { CategoryComponent } from './pages/category/category.component';
+import { ViewCategoryComponent } from './pages/view-category/view-category.component';
+import { UpdateCategoryComponent } from './pages/update-category/update-category.component';
+import { CampaignComponent } from './pages/campaign/campaign.component';
+import { ViewCampaignComponent } from './pages/view-campaign/view-campaign.component';
+import { UpdateCampaignComponent } from './pages/update-campaign/update-campaign.component';
+import { QueCampaignComponent } from './pages/que-campaign/que-campaign.component';
+import { ViewQueCampaignComponent } from './pages/view-que-campaign/view-que-campaign.component';
+import { UpdateQueCampaignComponent } from './pages/update-que-campaign/update-que-campaign.component';
 
 
 @NgModule({
@@ -40,6 +53,18 @@ import { UsersComponent } from './pages/users/users.component';
     OrderDetailsComponent,
     LocationsComponent,
     UsersComponent,
+    SchoolComponent,
+    ViewSchoolComponent,
+    UpdateSchoolComponent,
+    CategoryComponent,
+    ViewCategoryComponent,
+    UpdateCategoryComponent,
+    CampaignComponent,
+    ViewCampaignComponent,
+    UpdateCampaignComponent,
+    QueCampaignComponent,
+    ViewQueCampaignComponent,
+    UpdateQueCampaignComponent,
   ],
   imports: [
     BrowserAnimationsModule,
@@ -53,7 +78,8 @@ import { UsersComponent } from './pages/users/users.component';
     FixedPluginModule,
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule,
+    ReactiveFormsModule
+    //NotifierModule
   ],
   providers: [],
   bootstrap: [AppComponent]

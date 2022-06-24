@@ -2,7 +2,7 @@
     <div class="col-md-12">
       <div class="card card-user">
         <div class="card-header">
-          <h5 class="card-title">Add Product Questions and Answer</h5>
+          <h5 class="card-title">Add Questions and Answer</h5>
         </div>
         <div class="card-body">
           <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
@@ -15,35 +15,44 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-md-4 pr-1">
+              <div class="col-md-6">
                 <div class="form-group">
                   <label>Option 1</label>
                   <input type="text" class="form-control" id="option1" name="option1" ngModel>
                 </div>
               </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 pr-1">
-                  <div class="form-group">
-                    <label>Option 2</label>
-                    <input type="text" class="form-control" id="option2" name="option2" ngModel>
-                  </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Option 2</label>
+                  <input type="text" class="form-control" id="option2" name="option2" ngModel>
                 </div>
               </div>
+            </div>
               <div class="row">
-                <div class="col-md-4 pr-1">
+                <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 3</label>
                     <input type="text" class="form-control" id="option3" name="option3" ngModel>
                   </div>
                 </div>
-              </div>
-              <div class="row">
-                <div class="col-md-4 pr-1">
+                <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 4</label>
                     <input type="text" class="form-control" id="option4" name="option4" ngModel>
                   </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <select class="form-control" aria-label="Default select example">
+                            <option selected disabled>Select Answer</option>
+                            <option value="1">Option 1</option>
+                            <option value="2">Option 2</option>
+                            <option value="3">Option 3</option>
+                            <option value="4">Option 4</option>
+                        </select>
+                    </div>
                 </div>
               </div>
             <div class="row">
