@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { observable } from 'rxjs';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 
 @Component({
@@ -9,33 +13,27 @@ import { Component, OnInit } from '@angular/core';
 export class CampaignComponent implements OnInit {
   notifier: any;
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
-    if(data.campaign_name!=''){
-      // this.http.post(environment.baseUrlUser+'/qa', data)
-      // .subscribe((result)=>{
-      // console.log(result);
-      // const questionApiResp = result as QuestionApiResp
-      //   this.response=questionApiResp
-      //   console.log(this.response.respCode);
-      //   if(this.response.respCode==0){
-      //     //this.notifier.notify('success', 'Question submitted successfully!');
-      //     alert('Question submitted successfully!');
-      //     window.location.reload();
-      //   }
-      //   else{
-      //     //this.notifier.notify('error','Whoops! Something went wrong');
-      //     alert('Whoops! Something went wrong');
-      //   }  
-      // })
-    }
+    if(data.campaignname!=''){
+      this.http.post(environment.baseUrl+'/campaign/register', data, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      if(response.status==200){
+        Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
+        window.location.reload();
+      }
+      else{
+        Swal.fire('something went wrong');
+      }
+    });
+  }
     else{
-      //this.notifier.notify('error','Whoops! Something went wrong');
-      //alert('Please enter all fields');
+      Swal.fire('Please fill all the fields!');
     }
   }
 }

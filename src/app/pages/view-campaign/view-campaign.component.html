@@ -11,8 +11,8 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th>Campaign Name</th>
-                            <th>Status</th>
+                            <th class="text-center">Campaign Name</th>
+                            <th class="text-center">Status</th>
                             <!--<th>District</th>
                             <th>Commune</th>
                             <th>School Head Master</th>
@@ -21,17 +21,24 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="">
-                                <td class="text-center">{{question.id}}</td>
-                                <td>{{question.question}}</td>
-                                <td>{{question.option1}}</td>
+                                <td class="text-center">{{campaign.id}}</td>
+                                <td>{{campaign.question}}</td>
+                                <td>{{campaign.option1}}</td>
                                 <!--<td>{{question.option2}}</td>
                                 <td>{{question.option3}}</td>
                                 <td>{{question.option3}}</td>
                                 <td>{{question.option4}}</td> -->
                                 <td>
-                                    <a (click)="openDialog('Update',element)">Edit</a> | 
-                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                                    <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="openDialog(template)">Delete</button> 
                                 </td>
+                                <ng-template #template>
+                                    <div class="confirm-order">
+                                      <h2 class="title">Are You Sure? You want to Delete</h2>
+                                      <button (click)='CampaignDelete(school.id)'>Yes</button>
+                                      <a href="/#/view-campaign"><button>No</button></a>
+                                    </div>
+                                  </ng-template>
                             </tr>
                         </tbody>
                     </table>

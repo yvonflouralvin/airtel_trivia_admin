@@ -128,6 +128,18 @@ export class SidebarComponent implements OnInit {
         ]
         },
         { 
+          dropClass: 'fa fa-chevron-down',
+          urlClass: 'hideurl',
+          name: 'Class',
+          iconClass: 'fa fa-graduation-cap',
+          active: false,
+          url: '',
+          submenu: [
+              { name: 'Add Class', url: '/#/add-class' },
+              { name: 'View Class', url: '/#/view-class' },
+          ]
+          },
+        { 
         dropClass: 'fa fa-chevron-down',
         urlClass: 'hideurl',
         name: 'Category',
@@ -139,6 +151,18 @@ export class SidebarComponent implements OnInit {
             { name: 'View Category', url: '/#/view-category' },
         ]
         },
+        {
+          dropClass: 'fa fa-chevron-down',
+          urlClass: 'hideurl',
+          name: 'Question & Answer',
+          iconClass: 'fa fa-question-circle',
+          active: false,
+          url: '',
+          submenu: [
+              { name: 'Add Q&A', url: '/#/Q&A' },
+              { name: 'View Q&A', url: '/#/view-question' }
+          ]
+          },
         { 
           dropClass: 'fa fa-chevron-down',
           urlClass: 'hideurl',
@@ -162,19 +186,7 @@ export class SidebarComponent implements OnInit {
                 { name: 'Add Que', url: '/#/add-que-campaign' },
                 { name: 'View Que', url: '/#/view-que-campaign' }
             ]
-            },
-        { 
-        dropClass: 'fa fa-chevron-down',
-        urlClass: 'hideurl',
-        name: 'Question & Answer',
-        iconClass: 'fa fa-question-circle',
-        active: false,
-        url: '',
-        submenu: [
-            { name: 'Add Q&A', url: '/#/Q&A' },
-            { name: 'View Q&A', url: '/#/view-question' }
-        ]
-        }
+            }
     ];
 
    

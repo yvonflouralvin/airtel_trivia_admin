@@ -1,0 +1,47 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Class Detail</h4>
+                <a routerLink="/add-class"><button type="button" class="btn btn-primary Add-items">Add Class</button></a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">#</th>
+                            <th>Class Name</th>
+                            <th>Status</th>
+                            <!--<th>District</th>
+                            <th>Commune</th>
+                            <th>School Head Master</th>
+                            <th>School Contact</th> -->
+                            <th>Action</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="">
+                                <td class="text-center">{{question.id}}</td>
+                                <td>{{question.question}}</td>
+                                <td>{{question.option1}}</td>
+                                <!--<td>{{question.option2}}</td>
+                                <td>{{question.option3}}</td>
+                                <td>{{question.option3}}</td>
+                                <td>{{question.option4}}</td> -->
+                                <td>
+                                    <a (click)="openDialog('Update',element)">Edit</a> | 
+                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+
+
+

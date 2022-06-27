@@ -3,7 +3,7 @@
         <div class="col-md-12">
            <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Question Detail</h4>
+                <h4 class="card-title">School Detail</h4>
                 <a routerLink="/add-school"><button type="button" class="btn btn-primary Add-items">Add School</button></a>
             </div>
             <div class="card-body">
@@ -12,6 +12,7 @@
                         <thead class="text-primary">
                             <th class="text-center">#</th>
                             <th>School Name</th>
+                            <th>School Code</th>
                             <th>Province</th>
                             <th>District</th>
                             <th>Commune</th>
@@ -20,18 +21,26 @@
                             <th>Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="">
-                                <td class="text-center">{{question.id}}</td>
-                                <td>{{question.question}}</td>
-                                <td>{{question.option1}}</td>
-                                <td>{{question.option2}}</td>
-                                <td>{{question.option3}}</td>
-                                <td>{{question.option3}}</td>
-                                <td>{{question.option4}}</td>
+                            <tr *ngFor="let school of response">
+                                <td class="text-center">{{school.id}}</td>
+                                <td>{{school.schoolname}}</td>
+                                <td>{{school.idcode}}</td>
+                                <td>{{school.province}}</td>
+                                <td>{{school.district}}</td>
+                                <td>{{school.commune}}</td>
+                                <td>{{school.schoolheadmaster}}</td>
+                                <td>{{school.schoolcontact}}</td>
                                 <td>
-                                    <a (click)="openDialog('Update',element)">Edit</a> | 
-                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                                    <button class="btn-warning" [routerLink]="['/update-school/' +school.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="schoolDelete()">Delete</button> 
                                 </td>
+                                <!-- <ng-template #template>
+                                    <div class="confirm-order">
+                                      <h2 class="title">Are You Sure!</h2>
+                                      <button (click)='SchoolDelete(school.id)'>Yes</button>
+                                      <a href="/#/view-school"><button>No</button></a>
+                                    </div>
+                                  </ng-template> -->
                             </tr>
                         </tbody>
                     </table>

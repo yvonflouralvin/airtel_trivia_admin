@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { ToastrModule } from "ngx-toastr";
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import {MatDialogModule} from '@angular/material/dialog';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -37,6 +38,10 @@ import { UpdateCampaignComponent } from './pages/update-campaign/update-campaign
 import { QueCampaignComponent } from './pages/que-campaign/que-campaign.component';
 import { ViewQueCampaignComponent } from './pages/view-que-campaign/view-que-campaign.component';
 import { UpdateQueCampaignComponent } from './pages/update-que-campaign/update-que-campaign.component';
+import { ClassComponent } from './pages/class/class.component';
+import { ViewClassComponent } from './pages/view-class/view-class.component';
+import { UpdateClassComponent } from './pages/update-class/update-class.component';
+import { DialogComponent } from './pages/dialog/dialog.component';
 
 
 @NgModule({
@@ -65,6 +70,10 @@ import { UpdateQueCampaignComponent } from './pages/update-que-campaign/update-q
     QueCampaignComponent,
     ViewQueCampaignComponent,
     UpdateQueCampaignComponent,
+    ClassComponent,
+    ViewClassComponent,
+    UpdateClassComponent,
+    DialogComponent,
   ],
   imports: [
     BrowserAnimationsModule,
@@ -78,7 +87,8 @@ import { UpdateQueCampaignComponent } from './pages/update-que-campaign/update-q
     FixedPluginModule,
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatDialogModule
     //NotifierModule
   ],
   providers: [],

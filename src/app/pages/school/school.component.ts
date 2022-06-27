@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { observable } from 'rxjs';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 @Component({
   selector: 'app-school',
@@ -7,13 +11,28 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SchoolComponent implements OnInit {
 
-  constructor() { }
+  constructor(private http:HttpClient) { }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
-
+    if(data.schoolname!='' && data.schoolheadmaster!='' && data.schoolcontact!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= ''){
+    this.http.post(environment.baseUrl+'/school/register', data, {observe: 'response'})
+    .subscribe((response)=>{
+    console.log(response);
+    if(response.status==200){
+      Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
+      window.location.reload();
+    }
+    else{
+      Swal.fire('something went wrong');
+    }
+  });
+}
+  else{
+    Swal.fire('Please fill all the fields!');
   }
+}
 
 }

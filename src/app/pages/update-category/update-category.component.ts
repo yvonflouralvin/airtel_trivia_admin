@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { ActivatedRoute, Router} from '@angular/router';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 @Component({
   selector: 'app-update-category',
@@ -7,9 +11,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UpdateCategoryComponent implements OnInit {
 
-  constructor() { }
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
+  }
+
+  onSubmit(data:any){
+
   }
 
 }

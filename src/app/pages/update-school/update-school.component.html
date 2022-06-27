@@ -1,1 +1,70 @@
-<p>update-school works!</p>
+<div class="row">
+    <div class="col-md-12">
+      <div class="card card-user">
+        <div class="card-header">
+          <h5 class="card-title">Update School Details</h5>
+        </div>
+        <div class="card-body">
+          <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>School Name</label>
+                  <input type="text" [ngModel]="schoolname" class="form-control" id="schoolname" name="schoolname" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Province</label>
+                  <input type="text" class="form-control" [ngModel]="province" id="province" name="province" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>District</label>
+                  <input type="text" class="form-control" [ngModel]="district" id="district" name="district" ngModel>
+                </div>
+              </div>
+            </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>School Code</label>
+                    <input type="text" class="form-control" [ngModel]="idcode" id="idcode" name="idcode" ngModel>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Commune</label>
+                    <input type="text" class="form-control" [ngModel]="commune" id="commune" name="commune" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Head Master</label>
+                    <input type="text" class="form-control" [ngModel]="schoolheadmaster" id="schoolheadmaster" name="schoolheadmaster" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Contact</label>
+                    <input type="text" class="form-control" [ngModel]="schoolcontact" id="schoolcontact" name="schoolcontact" ngModel>
+                  </div>
+                </div>
+              </div>
+            <div class="row">
+              <div class="update ml-auto mr-auto">
+                <button type="submit" class="btn btn-primary btn-round">Update School</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
