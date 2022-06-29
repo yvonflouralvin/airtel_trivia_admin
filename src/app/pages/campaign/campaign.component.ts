@@ -19,6 +19,7 @@ export class CampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    data.date = new Date();
     if(data.campaign_desc!='' && data.campaign_code!='' && data.date!=''){
       this.http.post(environment.baseUrl+'/user/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{

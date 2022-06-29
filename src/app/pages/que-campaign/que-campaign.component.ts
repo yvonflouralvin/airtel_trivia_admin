@@ -17,7 +17,8 @@ export class QueCampaignComponent implements OnInit {
    }
 
   onSubmit(data: any){
-    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!=''){
+    data.date = new Date();
+    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!='' && data.date!=''){
       this.http.post(environment.baseUrl+'/campaign/question', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
