@@ -1,4 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { ActivatedRoute, Router} from '@angular/router';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
+import {Location} from '@angular/common';
+
 
 @Component({
   selector: 'app-update-que-campaign',
@@ -7,9 +13,56 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UpdateQueCampaignComponent implements OnInit {
 
-  constructor() { }
+  quizid: any
+  response: any
+  campaign_code!: any
+  campaign_question!: any
+  campaign_value1!: any
+  campaign_value2!: any
+  campaign_value3!: any
+  campaign_value4!: any
+  campaign_answer!: any
+  date!: any
+
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
+
+    this.quizid = this.actRoute.snapshot.params['id'];
+    console.log(this.quizid);
+
+    this.http.get(environment.baseUrl+'/campaign/questionbyId/'+this.quizid)
+      .subscribe((result)=>{
+       console.log(result);
+        //this.response = result;
+        this.campaign_code = result['campaign_code'];
+        this.campaign_question = result['campaign_question'];
+        this.campaign_value1 = result['campaign_value1'];
+        this.campaign_value2 = result['campaign_value2'];
+        this.campaign_value3 = result['campaign_value3'];
+        this.campaign_value4 = result['campaign_value4'];
+        this.campaign_answer = result['campaign_answer'];
+        this.date = result['date'];
+      });
+  }
+
+  onSubmit(data: any){
+    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!= '' && data.date!=''){
+      this.http.put(environment.baseUrl+'/campaign/updatequestion/'+ this.quizid, data, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      if(response.status==200){
+        Swal.fire('Thank you...', 'Your data updated succesfully!', 'success');
+        this._location.back();
+      }
+      else{
+        Swal.fire('something went wrong');
+      }
+    });
+  }
+    else{
+      Swal.fire('Please fill all the fields!');
+    }
   }
 
 }

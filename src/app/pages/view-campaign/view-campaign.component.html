@@ -11,34 +11,28 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th class="text-center">Campaign Name</th>
-                            <th class="text-center">Status</th>
-                            <!--<th>District</th>
-                            <th>Commune</th>
-                            <th>School Head Master</th>
+                            <th class="text-center">Campaign Code</th>
+                            <th class="text-center">Campaign Desc</th>
+                            <th class="text-center">Campaign Status</th>
+                            <th class="text-center">Date</th>
+                            <!--<th>School Head Master</th>
                             <th>School Contact</th> -->
-                            <th>Action</th>
+                            <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="">
+                            <tr *ngFor="let campaign of response">
                                 <td class="text-center">{{campaign.id}}</td>
-                                <td>{{campaign.question}}</td>
-                                <td>{{campaign.option1}}</td>
-                                <!--<td>{{question.option2}}</td>
-                                <td>{{question.option3}}</td>
+                                <td class="text-center">{{campaign.campaign_code}}</td>
+                                <td class="text-center">{{campaign.campaign_desc}}</td>
+                                <td class="text-center">{{campaign.campaign_status}}</td>
+                                <td class="text-center">{{campaign.date}}</td>
+                                <!--<td>{{question.option3}}</td>
                                 <td>{{question.option3}}</td>
                                 <td>{{question.option4}}</td> -->
-                                <td>
+                                <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> | 
-                                    <button class="btn-danger" type="button" mat-raised-button (click)="openDialog(template)">Delete</button> 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> 
                                 </td>
-                                <ng-template #template>
-                                    <div class="confirm-order">
-                                      <h2 class="title">Are You Sure? You want to Delete</h2>
-                                      <button (click)='CampaignDelete(school.id)'>Yes</button>
-                                      <a href="/#/view-campaign"><button>No</button></a>
-                                    </div>
-                                  </ng-template>
                             </tr>
                         </tbody>
                     </table>

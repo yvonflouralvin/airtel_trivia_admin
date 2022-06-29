@@ -5,6 +5,9 @@ import { ToastrModule } from "ngx-toastr";
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import {MatDialogModule} from '@angular/material/dialog';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatInputModule} from '@angular/material/input';
+import {MatNativeDateModule} from '@angular/material/core';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -42,6 +45,7 @@ import { ClassComponent } from './pages/class/class.component';
 import { ViewClassComponent } from './pages/view-class/view-class.component';
 import { UpdateClassComponent } from './pages/update-class/update-class.component';
 import { DialogComponent } from './pages/dialog/dialog.component';
+import { UpdateQueComponent } from './pages/update-que/update-que.component';
 
 
 @NgModule({
@@ -74,6 +78,7 @@ import { DialogComponent } from './pages/dialog/dialog.component';
     ViewClassComponent,
     UpdateClassComponent,
     DialogComponent,
+    UpdateQueComponent,
   ],
   imports: [
     BrowserAnimationsModule,
@@ -88,7 +93,10 @@ import { DialogComponent } from './pages/dialog/dialog.component';
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    MatDialogModule
+    MatDialogModule,
+    MatDatepickerModule,
+    MatInputModule,
+    MatNativeDateModule
     //NotifierModule
   ],
   providers: [],

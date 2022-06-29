@@ -19,8 +19,8 @@ export class CampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.campaignname!=''){
-      this.http.post(environment.baseUrl+'/campaign/register', data, {observe: 'response'})
+    if(data.campaign_desc!='' && data.campaign_code!='' && data.date!=''){
+      this.http.post(environment.baseUrl+'/user/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){

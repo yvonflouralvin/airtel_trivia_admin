@@ -16,33 +16,42 @@ export class ViewCampaignComponent implements OnInit {
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/campaign/getregister')
+    this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
       this.response = result;
       });
   }
 
-  CampaignDelete(id:any){
-    //console.log(id);
-    this.http.delete(environment.baseUrl+'/campaign/deleteregister/'+id,{observe: 'response'})
-    .subscribe((response)=>{
-      //console.log(result);
-      if(response.status==200){
-      window.location.reload();
-      }
-      else{
-      Swal.fire('something went wrong');
-      }
-    })
-  }
-
-  openDialog(templateRef:any) {
-    let dialogRef = this.dialog.open(templateRef, {
-     disableClose: true ,
-     width: '548px'
+  campaignDelete(id:any){
+    Swal.fire({
+     title: "Are you sure?",
+     text: "You will not be able to recover this data!",
+     type: "danger",
+     showCancelButton: true,
+     confirmButtonClass: "btn-danger",
+     confirmButtonText: "Yes, delete it!",
+     closeOnConfirm: false
+   }).then(
+     (isConfirm) => {
+     if (isConfirm.value){
+       this.http.delete(environment.baseUrl+'/user/deletecampaigns/'+id,{observe: 'response'})
+     .subscribe((response)=>{
+       console.log(response.status);
+       if(response.status == 200){
+       Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
+       window.location.reload();
+       }
+       else{
+       Swal.fire("Oops!","something went wrong","error");
+       }
+     })
+     }
+     else{
+       Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+     }
    });
-
-}
+ }
+ 
 
 }

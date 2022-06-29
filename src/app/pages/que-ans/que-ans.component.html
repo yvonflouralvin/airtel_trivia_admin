@@ -9,8 +9,16 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
+                  <label>Quiz Code</label>
+                  <input type="text" class="form-control" id="quizcode" name="quizcode" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
                   <label>Questions</label>
-                  <input type="text" class="form-control" id="question" name="question" ngModel>
+                  <input type="text" class="form-control" id="quizquestion" name="quizquestion" ngModel>
                 </div>
               </div>
             </div>
@@ -18,13 +26,13 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Option 1</label>
-                  <input type="text" class="form-control" id="option1" name="option1" ngModel>
+                  <input type="text" class="form-control" id="quizvalue1" name="quizvalue1" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Option 2</label>
-                  <input type="text" class="form-control" id="option2" name="option2" ngModel>
+                  <input type="text" class="form-control" id="quizvalue2" name="quizvalue2" ngModel>
                 </div>
               </div>
             </div>
@@ -32,20 +40,20 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 3</label>
-                    <input type="text" class="form-control" id="option3" name="option3" ngModel>
+                    <input type="text" class="form-control" id="quizvalue3" name="quizvalue3" ngModel>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 4</label>
-                    <input type="text" class="form-control" id="option4" name="option4" ngModel>
+                    <input type="text" class="form-control" id="quizvalue4" name="quizvalue4" ngModel>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <select class="form-control" aria-label="Default select example">
+                        <select class="form-control" id="answervalue" name="answervalue" aria-label="Default select example" ngModel>
                             <option selected disabled>Select Answer</option>
                             <option value="1">Option 1</option>
                             <option value="2">Option 2</option>

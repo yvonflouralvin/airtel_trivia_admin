@@ -159,7 +159,7 @@ export class SidebarComponent implements OnInit {
           active: false,
           url: '',
           submenu: [
-              { name: 'Add Q&A', url: '/#/Q&A' },
+              { name: 'Add Q&A', url: '/#/add-que' },
               { name: 'View Q&A', url: '/#/view-question' }
           ]
           },

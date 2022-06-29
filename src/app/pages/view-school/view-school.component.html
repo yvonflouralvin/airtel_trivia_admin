@@ -11,28 +11,28 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th>School Name</th>
-                            <th>School Code</th>
-                            <th>Province</th>
-                            <th>District</th>
-                            <th>Commune</th>
-                            <th>School Head Master</th>
-                            <th>School Contact</th>
-                            <th>Action</th>
+                            <th class="text-center">School Name</th>
+                            <th class="text-center">School Code</th>
+                            <th class="text-center">Province</th>
+                            <th class="text-center">District</th>
+                            <th class="text-center">Commune</th>
+                            <th class="text-center">School Head Master</th>
+                            <th class="text-center">School Contact</th>
+                            <th class="text-center">Action</th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let school of response">
                                 <td class="text-center">{{school.id}}</td>
-                                <td>{{school.schoolname}}</td>
-                                <td>{{school.idcode}}</td>
-                                <td>{{school.province}}</td>
-                                <td>{{school.district}}</td>
-                                <td>{{school.commune}}</td>
-                                <td>{{school.schoolheadmaster}}</td>
-                                <td>{{school.schoolcontact}}</td>
-                                <td>
+                                <td class="text-center">{{school.schoolname}}</td>
+                                <td class="text-center">{{school.idcode}}</td>
+                                <td class="text-center">{{school.province}}</td>
+                                <td class="text-center">{{school.district}}</td>
+                                <td class="text-center">{{school.commune}}</td>
+                                <td class="text-center">{{school.schoolheadmaster}}</td>
+                                <td class="text-center">{{school.schoolcontact}}</td>
+                                <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-school/' +school.id]">Edit</button> | 
-                                    <button class="btn-danger" type="button" mat-raised-button (click)="schoolDelete()">Delete</button> 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="schoolDelete(school.id)">Delete</button> 
                                 </td>
                                 <!-- <ng-template #template>
                                     <div class="confirm-order">

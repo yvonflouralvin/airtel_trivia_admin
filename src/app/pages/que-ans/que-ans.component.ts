@@ -4,6 +4,7 @@ import { environment } from 'environments/environment';
 import { Question } from './Question';
 import { QuestionApiResp } from './QuestionApiResp';
 import { FormControl } from '@angular/forms';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 
 @Component({
@@ -19,27 +20,22 @@ export class QueAnsComponent implements OnInit {
    }
 
   onSubmit(data: any){
-    if(data.question!='' && data.option1!='' && data.option2!='' && data.option3!='' && data.option4!=''){
-    this.http.post(environment.baseUrlUser+'/qa', data)
-    .subscribe((result)=>{
-    console.log(result);
-    const questionApiResp = result as QuestionApiResp
-      this.response=questionApiResp
-      console.log(this.response.respCode);
-      if(this.response.respCode==0){
-        //this.notifier.notify('success', 'Question submitted successfully!');
-        alert('Question submitted successfully!');
+    if(data.quizcode!='' && data.quizquestion!='' && data.quizvalue1!='' && data.quizvalue2!='' && data.quizvalue3!='' && data.quizvalue4!='' && data.answervalue!=''){
+      this.http.post(environment.baseUrl+'/user/question', data, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      if(response.status==200){
+        Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
         window.location.reload();
       }
       else{
-        //this.notifier.notify('error','Whoops! Something went wrong');
-        alert('Whoops! Something went wrong');
-      }  
-    })
+        Swal.fire('something went wrong');
+      }
+    });
   }
-  else{
-    alert('Please enter all fields');
-  }
+    else{
+      Swal.fire('Please fill all the fields!');
+    }
 }
 
   ngOnInit(): void {

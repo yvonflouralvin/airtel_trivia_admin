@@ -13,7 +13,7 @@ export class ViewSchoolComponent implements OnInit {
 
   response: any= [];
 
-  constructor(private http:HttpClient,private dialog: MatDialog) { }
+  constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
     this.http.get(environment.baseUrl+'/school/getregister')
@@ -23,19 +23,29 @@ export class ViewSchoolComponent implements OnInit {
       });
   }
 
-  SchoolDelete(id:any){
-    //console.log(id);
-    this.http.delete(environment.baseUrl+'/school/deleteregister/'+id,{observe: 'response'})
-    .subscribe((response)=>{
-      //console.log(result);
-      if(response.status==200){
-      window.location.reload();
-      }
-      else{
-      Swal.fire('something went wrong');
-      }
-    })
-  }
+//   SchoolDelete(id:any){
+//     //console.log(id);
+//     Swal.fire({
+//       title: "Are you sure?",
+//       text: "You will not be able to recover this data!",
+//       type: "danger",
+//       showCancelButton: true,
+//       confirmButtonClass: "btn-danger",
+//       confirmButtonText: "Yes, delete it!",
+//       closeOnConfirm: false
+//     }).then()
+//     this.http.delete(environment.baseUrl+'/school/deleteregister/'+id,{observe: 'response'})
+//     .subscribe((response)=>{
+//       //console.log(result);
+//       if(response.status==200){
+//       Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
+//       window.location.reload();
+//       }
+//       else{
+//       Swal.fire("Oops!","something went wrong","error");
+//       }
+//     })
+//  }
 
   openDialog(templateRef:any) {
     let dialogRef = this.dialog.open(templateRef, {
@@ -44,7 +54,7 @@ export class ViewSchoolComponent implements OnInit {
    });
   }
 
-  schoolDelete(){
+  schoolDelete(id:any){
    Swal.fire({
     title: "Are you sure?",
     text: "You will not be able to recover this data!",
@@ -54,8 +64,23 @@ export class ViewSchoolComponent implements OnInit {
     confirmButtonText: "Yes, delete it!",
     closeOnConfirm: false
   }).then(
-  function(){
-    Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
+    (isConfirm) => {
+    if (isConfirm.value){
+      this.http.delete(environment.baseUrl+'/school/deleteregister/'+id,{observe: 'response'})
+    .subscribe((response)=>{
+      console.log(response.status);
+      if(response.status == 200){
+      Swal.fire("Deleted!", "Your data has been deleted.", "success");
+      window.location.reload();
+      }
+      else{
+      Swal.fire("Oops!","something went wrong","error");
+      }
+    })
+    }
+    else{
+      Swal.fire("Cancelled", "Your data is safe :)", "error");
+    }
   });
 }
 

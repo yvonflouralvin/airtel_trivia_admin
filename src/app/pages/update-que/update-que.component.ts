@@ -1,0 +1,64 @@
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { ActivatedRoute, Router} from '@angular/router';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
+import {Location} from '@angular/common';
+
+@Component({
+  selector: 'app-update-que',
+  templateUrl: './update-que.component.html',
+  styleUrls: ['./update-que.component.css']
+})
+export class UpdateQueComponent implements OnInit {
+
+  quizid: any
+  response: any
+  quiz_code!: any
+  quiz_question!: any
+  quiz_value1!: any
+  quiz_value2!: any
+  quiz_value3!: any
+  quiz_value4!: any
+  answer_value!: any
+
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
+
+  ngOnInit(): void {
+
+    this.quizid = this.actRoute.snapshot.params['id'];
+    console.log(this.quizid);
+
+    this.http.get(environment.baseUrl+'/user/questionbyId/'+this.quizid)
+      .subscribe((result)=>{
+       console.log(result);
+        //this.response = result;
+        this.quiz_code = result['quiz_code'];
+        this.quiz_question = result['quiz_question'];
+        this.quiz_value1 = result['quiz_value1'];
+        this.quiz_value2 = result['quiz_value2'];
+        this.quiz_value3 = result['quiz_value3'];
+        this.quiz_value4 = result['quiz_value4'];
+        this.answer_value = result['answer_value'];
+      });
+  }
+
+  onSubmit(data: any){
+    if(data.quiz_code!='' && data.quiz_question!='' && data.quiz_value1!='' && data.quiz_value2!='' && data.quiz_value3!='' && data.quiz_value4!='' && data.answer_value!= ''){
+      this.http.put(environment.baseUrl+'/user/updatequestion/'+ this.quizid, data, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      if(response.status==200){
+        Swal.fire('Thank you...', 'Your data updated succesfully!', 'success');
+        this._location.back();
+      }
+      else{
+        Swal.fire('something went wrong');
+      }
+    });
+  }
+    else{
+      Swal.fire('Please fill all the fields!');
+    }
+  }
+}

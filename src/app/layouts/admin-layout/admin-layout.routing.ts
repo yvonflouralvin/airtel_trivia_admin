@@ -29,6 +29,9 @@ import { ViewQueCampaignComponent } from 'app/pages/view-que-campaign/view-que-c
 import { ClassComponent } from 'app/pages/class/class.component';
 import { ViewClassComponent } from 'app/pages/view-class/view-class.component';
 import { UpdateClassComponent } from 'app/pages/update-class/update-class.component';
+import { UpdateCategoryComponent } from 'app/pages/update-category/update-category.component';
+import { UpdateQueComponent } from 'app/pages/update-que/update-que.component';
+import { UpdateQueCampaignComponent } from 'app/pages/update-que-campaign/update-que-campaign.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -41,7 +44,7 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'upgrade',        component: UpgradeComponent },
     { path: 'product-catalog', component: ProductCatalogComponent },
     { path: 'orders', component: OrdersComponent },
-    { path: 'Q&A', component: QueAnsComponent },
+    { path: 'add-que', component: QueAnsComponent },
     { path: 'add-product', component: AddProductComponent },
     { path: 'view-question', component: ViewQuestionsComponent },
     { path: 'order-detail', component: OrderDetailsComponent },
@@ -59,5 +62,9 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-que-campaign', component:ViewQueCampaignComponent },
     { path: 'add-class', component:ClassComponent },
     { path: 'view-class', component:ViewClassComponent },
-    { path: 'update-class', component:UpdateClassComponent }
+    { path: 'update-class', component:UpdateClassComponent },
+    { path: 'update-category/:id', component:UpdateCategoryComponent },
+    { path: 'update-campaign/:id', component:UpdateCampaignComponent },
+    { path: 'update-que/:id', component:UpdateQueComponent },
+    { path: 'update-que-campaign/:id', component:UpdateQueCampaignComponent }
 ];

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import { ActivatedRoute, Router} from '@angular/router';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-update-campaign',
@@ -11,29 +12,40 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 })
 export class UpdateCampaignComponent implements OnInit {
 
+  response: any
   campaignid: any
+  campaign_code!: any
+  campaign_desc!: any
+  campaign_status!: any
+  date!: any
 
-  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
+
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
     this.campaignid = this.actRoute.snapshot.params['id'];
     console.log(this.campaignid);
 
-    this.http.get(environment.baseUrl+'campaign/getschoolbyid/'+this.campaignid)
+    this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.campaignid)
       .subscribe((result)=>{
        console.log(result);
+       this.campaign_code = result['campaign_code'];
+        this.campaign_desc = result['campaign_desc'];
+        this.campaign_status = result['campaign_status'];
+        this.date = result['date'];
       // this.response = result;
       });
   }
 
   onSubmit(data: any){
-    if(data.campaignname!=''){
-      this.http.post(environment.baseUrl+'/school/updateregister'+ this.campaignid, data, {observe: 'response'})
+    if(data.campaign_code!='' && data.campaign_desc!='' && data.campaign_status!='' && data.date!=""){
+      this.http.put(environment.baseUrl+'/user/updatecampaigns/'+ this.campaignid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data updated succesfully!', 'success');
-        window.location.reload();
+        this._location.back();
+        //window.location.reload();
       }
       else{
         Swal.fire('something went wrong');

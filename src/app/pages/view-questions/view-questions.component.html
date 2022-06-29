@@ -4,31 +4,35 @@
            <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Question Detail</h4>
-                <a routerLink="/product-Q&A"><button type="button" class="btn btn-warning Add-items">Add Question</button></a>
+                <a routerLink="/add-que"><button type="button" class="btn btn-warning Add-items">Add Question</button></a>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th>Question</th>
-                            <th>Option1</th>
-                            <th>Option2</th>
-                            <th>Option3</th>
-                            <th>Option4</th>
-                            <th>Action</th>
+                            <th class="text-center">Quiz Code</th>
+                            <th class="text-center">Question</th>
+                            <th class="text-center">Option1</th>
+                            <th class="text-center">Option2</th>
+                            <th class="text-center">Option3</th>
+                            <th class="text-center">Option4</th>
+                            <th class="text-center">Answer</th>
+                            <th class="text-center">Action</th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let question of response">
                                 <td class="text-center">{{question.id}}</td>
-                                <td>{{question.question}}</td>
-                                <td>{{question.option1}}</td>
-                                <td>{{question.option2}}</td>
-                                <td>{{question.option3}}</td>
-                                <td>{{question.option4}}</td>
-                                <td>
-                                    <a (click)="openDialog('Update',element)">Edit</a> | 
-                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                                <td class="text-center">{{question.quiz_code}}</td>
+                                <td class="text-center">{{question.quiz_question}}</td>
+                                <td class="text-center">{{question.quiz_value1}}</td>
+                                <td class="text-center">{{question.quiz_value2}}</td>
+                                <td class="text-center">{{question.quiz_value3}}</td>
+                                <td class="text-center">{{question.quiz_value4}}</td>
+                                <td class="text-center">{{question.answer_value}}</td>
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-que/' +question.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="quizDelete(question.id)">Delete</button> 
                                 </td>
                             </tr>
                         </tbody>
