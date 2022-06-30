@@ -1,1 +1,60 @@
-<p>update-class works!</p>
+<div class="row">
+    <div class="col-md-12">
+      <div class="card card-user">
+        <div class="card-header">
+          <h5 class="card-title">Update Class</h5>
+        </div>
+        <div class="card-body">
+          <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Class Name</label>
+                  <input type="text" class="form-control" [ngModel]="class_name" id="class_name" name="class_name" ngModel>
+                </div>
+              </div>
+            </div>
+             <!-- <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Status</label>
+                  <input type="text" class="form-control" [ngModel]="class_status" id="class_status" name="class_status" ngModel>
+                </div>
+              </div>
+            </div> -->
+              <!--<div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Commune</label>
+                    <input type="text" class="form-control" id="commune" name="commune" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Head Master</label>
+                    <input type="text" class="form-control" id="head_master" name="head_master" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Contact</label>
+                    <input type="text" class="form-control" id="school_contact" name="school_contact" ngModel>
+                  </div>
+                </div>
+              </div> -->
+            <div class="row">
+              <div class="update ml-auto mr-auto">
+                <button type="submit" class="btn btn-primary btn-round">Update Class</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+

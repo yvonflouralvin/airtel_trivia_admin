@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { data } from 'jquery';
 
 @Component({
   selector: 'app-view-campaign',
@@ -20,6 +21,34 @@ export class ViewCampaignComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       this.response = result;
+      });
+  }
+
+  getAllCamp(){
+    this.http.get(environment.baseUrl+'/user/getcampaign')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+      });
+  }
+
+  statusOne(id: any){
+    let body = {"campaign_status":"0"}
+    this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      this.getAllCamp();
+      //window.location.reload();
+      });
+  }
+
+  statusZero(id: any){
+    let body = {"campaign_status":"1"}
+    this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      this.getAllCamp();
+      //window.location.reload();
       });
   }
 

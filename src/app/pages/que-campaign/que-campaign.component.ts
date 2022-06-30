@@ -12,13 +12,14 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class QueCampaignComponent implements OnInit {
 
   response: any
+  campcode: any
 
   constructor(private http:HttpClient) {
    }
 
   onSubmit(data: any){
-    data.date = new Date();
-    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!='' && data.date!=''){
+    //data.date = new Date();
+    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!='' && data.campaign_question_type!=''){
       this.http.post(environment.baseUrl+'/campaign/question', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
@@ -37,5 +38,10 @@ export class QueCampaignComponent implements OnInit {
 }
 
   ngOnInit(): void {
+    this.http.get(environment.baseUrl+'/user/getcampaign')
+    .subscribe((result)=>{
+    console.log(result);
+    this.campcode = result;
+    });
   }
 }

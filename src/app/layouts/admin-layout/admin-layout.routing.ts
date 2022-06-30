@@ -42,7 +42,7 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'maps',           component: MapsComponent },
     { path: 'notifications',  component: NotificationsComponent },
     { path: 'upgrade',        component: UpgradeComponent },
-    { path: 'product-catalog', component: ProductCatalogComponent },
+    { path: 'view-poll-question/:id', component: ProductCatalogComponent },
     { path: 'orders', component: OrdersComponent },
     { path: 'add-que', component: QueAnsComponent },
     { path: 'add-product', component: AddProductComponent },
@@ -66,5 +66,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'update-category/:id', component:UpdateCategoryComponent },
     { path: 'update-campaign/:id', component:UpdateCampaignComponent },
     { path: 'update-que/:id', component:UpdateQueComponent },
-    { path: 'update-que-campaign/:id', component:UpdateQueCampaignComponent }
+    { path: 'update-que-campaign/:id', component:UpdateQueCampaignComponent },
+    { path: 'update-class/:id', component:UpdateClassComponent }
 ];

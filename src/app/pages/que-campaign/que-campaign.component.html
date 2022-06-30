@@ -10,7 +10,11 @@
             <div class="col-md-12">
               <div class="form-group">
                 <label>Quiz Code</label>
-                <input type="text" class="form-control" id="campaign_code" name="campaign_code" ngModel>
+                <!-- <input type="text" class="form-control" id="campaign_code" name="campaign_code" ngModel> -->
+                <select class="form-control" id="campaign_code" name="campaign_code" ngModel>
+                  <option selected disabled>Choose Campaign Code</option>
+                  <option *ngFor="let item of campcode;index as i" value="{{item.campaign_code}}">{{item.campaign_code}}</option>
+              </select>
               </div>
             </div>
           </div>
@@ -52,6 +56,12 @@
             </div>
             <div class="row">
               <div class="col-md-6">
+                <div class="form-group">
+                  <label>Question Type</label>
+                  <input type="text" class="form-control" id="campaign_question_type" name="campaign_question_type" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
                   <div class="form-group">
                     <label>Answer</label>
                       <select class="form-control" id="campaign_answer" name="campaign_answer" aria-label="Default select example" ngModel>
@@ -63,14 +73,14 @@
                       </select>
                   </div>
               </div>
-              <div class="col-md-6">
+              <!-- <div class="col-md-6">
                 <div class="form-group">
                   <label>Date</label>
                     <input class="form-control"  id="date" name="date" matInput [matDatepicker]="picker" ngModel>
                     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
                 </div>
-            </div>
+            </div> -->
             </div>
           <div class="row">
             <div class="update ml-auto mr-auto">

@@ -33,8 +33,8 @@ export const ROUTES: RouteInfoMain[] = [
     //{ path: '/product-catalog',     title: 'Product-Catalog',         icon:'nc-badge',       class: '' },
     //{ path: '/orders',     title: 'Orders',         icon:'nc-badge',       class: '' },
     //{ path: '/product-Q&A',     title: 'Product-Q&A',     icon:'nc-badge',       class: '' },
-   // { path: '/add-product',     title: 'Add Product',     icon:'nc-badge',       class: '' },
-   // { path: '/view-question',     title: 'View Question',     icon:'nc-badge',       class: '' },
+  //  { path: '/add-product',     title: 'Add Product',     icon:'nc-badge',       class: '' },
+  //  { path: '/view-question',     title: 'View Question',     icon:'nc-badge',       class: '' },
 ];
 
 @Component({
@@ -103,7 +103,7 @@ export class SidebarComponent implements OnInit {
             name: 'Dashboard',
             iconClass: 'fa fa-tachometer',
             active: false,
-            url: '/#/dashboard',
+            url: '/airtel_trivia_admin/dist/#/dashboard',
             submenu: []
             },
             { 
@@ -112,7 +112,7 @@ export class SidebarComponent implements OnInit {
                   name: 'Users',
                   iconClass: 'fa fa-user-circle-o',
                   active: false,
-                  url: '/#/users',
+                  url: '/airtel_trivia_admin/dist/#/users',
                   submenu: []
                   },
         { 
@@ -123,8 +123,8 @@ export class SidebarComponent implements OnInit {
         active: false,
         url: '',
         submenu: [
-            { name: 'Add School', url: '/#/add-school' },
-            { name: 'View School', url: '/#/view-school' },
+            { name: 'Add School', url: '/airtel_trivia_admin/dist/#/add-school' },
+            { name: 'View School', url: '/airtel_trivia_admin/dist/#/view-school' },
         ]
         },
         { 
@@ -135,8 +135,8 @@ export class SidebarComponent implements OnInit {
           active: false,
           url: '',
           submenu: [
-              { name: 'Add Class', url: '/#/add-class' },
-              { name: 'View Class', url: '/#/view-class' },
+              { name: 'Add Class', url: '/airtel_trivia_admin/dist/#/add-class' },
+              { name: 'View Class', url: '/airtel_trivia_admin/dist/#/view-class' },
           ]
           },
         { 
@@ -147,8 +147,8 @@ export class SidebarComponent implements OnInit {
         active: false,
         url: '',
         submenu: [
-            { name: 'Add Category', url: '/#/add-category' },
-            { name: 'View Category', url: '/#/view-category' },
+            { name: 'Add Category', url: '/airtel_trivia_admin/dist/#/add-category' },
+            { name: 'View Category', url: '/airtel_trivia_admin/dist/#/view-category' },
         ]
         },
         {
@@ -159,8 +159,8 @@ export class SidebarComponent implements OnInit {
           active: false,
           url: '',
           submenu: [
-              { name: 'Add Q&A', url: '/#/add-que' },
-              { name: 'View Q&A', url: '/#/view-question' }
+              { name: 'Add Q&A', url: '/airtel_trivia_admin/dist/#/add-que' },
+              { name: 'View Q&A', url: '/airtel_trivia_admin/dist/#/view-question' }
           ]
           },
         { 
@@ -171,8 +171,8 @@ export class SidebarComponent implements OnInit {
           active: false,
           url: '',
           submenu: [
-              { name: 'Add Campaign', url: '/#/add-campaign' },
-              { name: 'View Campaign', url: '/#/view-campaign' },
+              { name: 'Add Campaign', url: '/airtel_trivia_admin/dist/#/add-campaign' },
+              { name: 'View Campaign', url: '/airtel_trivia_admin/dist/#/view-campaign' },
           ]
           },
           { 
@@ -183,8 +183,8 @@ export class SidebarComponent implements OnInit {
             active: false,
             url: '',
             submenu: [
-                { name: 'Add Que', url: '/#/add-que-campaign' },
-                { name: 'View Que', url: '/#/view-que-campaign' }
+                { name: 'Add Que', url: '/airtel_trivia_admin/dist/#/add-que-campaign' },
+                { name: 'View Que', url: '/airtel_trivia_admin/dist/#/view-que-campaign' }
             ]
             }
     ];

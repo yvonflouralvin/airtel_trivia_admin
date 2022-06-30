@@ -17,8 +17,8 @@ export class ClassComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.classname!=''){
-      this.http.post(environment.baseUrl+'/class/register', data, {observe: 'response'})
+    if(data.class_name!=''){
+      this.http.post(environment.baseUrl+'/user/classes', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){

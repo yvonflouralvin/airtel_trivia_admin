@@ -18,7 +18,7 @@
                             <th class="text-center">Option3</th>
                             <th class="text-center">Option4</th>
                             <th class="text-center">Answer</th>
-                            <th class="text-center">Date</th>
+                            <!-- <th class="text-center">Date</th> -->
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
@@ -31,10 +31,10 @@
                                 <td class="text-center">{{question.campaign_value3}}</td>
                                 <td class="text-center">{{question.campaign_value4}}</td>
                                 <td class="text-center">{{question.campaign_answer}}</td>
-                                <td class="text-center">{{question.date}}</td>
+                                <!-- <td class="text-center">{{question.date}}</td> -->
                                 <td>
                                     <button class="btn-warning" [routerLink]="['/update-que-campaign/' +question.id]">Edit</button> | 
-                                    <button class="btn-danger" type="button" mat-raised-button (click)="campquizDelete(question.id)">Delete</button> 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="campquizDelete(question.id)">Delete</button>
                                 </td>
                             </tr>
                         </tbody>

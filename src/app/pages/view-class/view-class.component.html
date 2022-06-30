@@ -11,26 +11,19 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th>Class Name</th>
-                            <th>Status</th>
-                            <!--<th>District</th>
-                            <th>Commune</th>
-                            <th>School Head Master</th>
-                            <th>School Contact</th> -->
-                            <th>Action</th>
+                            <th class="text-center">Class Name</th>
+                            <!-- <th class="text-center">Status</th> -->
+                            <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="">
-                                <td class="text-center">{{question.id}}</td>
-                                <td>{{question.question}}</td>
-                                <td>{{question.option1}}</td>
-                                <!--<td>{{question.option2}}</td>
-                                <td>{{question.option3}}</td>
-                                <td>{{question.option3}}</td>
-                                <td>{{question.option4}}</td> -->
-                                <td>
-                                    <a (click)="openDialog('Update',element)">Edit</a> | 
-                                    <a (click)="openDialog('Delete',element)">Delete</a> 
+                            <tr *ngFor="let class of response">
+                                <td class="text-center">{{class.id}}</td>
+                                <td class="text-center">{{class.class_name}}</td>
+                                <!-- <td *ngIf="class.class_status == 1" class="text-center"><span class="badge bg-success">{{class.class_status}}</span></td>
+                                <td *ngIf="class.class_status == 0" class="text-center"><span class="badge bg-danger">{{class.class_status}}</span></td> -->
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-class/' +class.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="classDelete(class.id)">Delete</button> 
                                 </td>
                             </tr>
                         </tbody>

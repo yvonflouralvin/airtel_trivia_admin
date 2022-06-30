@@ -8,6 +8,9 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatInputModule} from '@angular/material/input';
 import {MatNativeDateModule} from '@angular/material/core';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatButtonToggleModule} from '@angular/material/button-toggle';
+//import { NgCircleProgressModule } from 'ng-circle-progress-day-countdown';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -96,7 +99,9 @@ import { UpdateQueComponent } from './pages/update-que/update-que.component';
     MatDialogModule,
     MatDatepickerModule,
     MatInputModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    MatRadioModule,
+    MatButtonToggleModule
     //NotifierModule
   ],
   providers: [],

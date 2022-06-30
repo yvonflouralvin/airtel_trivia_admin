@@ -1,38 +1,42 @@
 <div class="main-content">
     <div class="row">
         <div class="col-md-12">
-           <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Product Detail</h4>
-                <a routerLink="/add-product"><button type="button" class="btn btn-warning Add-items">Add Product</button></a>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead class="text-primary">
-                            <th class="text-center">#</th>
-                            <th>Name</th>
-                            <th>Brand</th>
-                            <th class="text-center">Image</th>
-                            <th class="text-center">Description</th>
-                            <th class="text-right">Location</th>
-                            <th class="text-right">Category</th>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="text-center">1</td>
-                                <td>Milk Soft</td>
-                                <td>Lakme</td>
-                                <td class="text-center"><img class="product-image-width" src="assets/img/almondlogo.png" alt=""></td>
-                                <td class="text-center">Lakmé Peach Milk Soft Cremé.</td>
-                                <td class="text-right">Delhi</td>
-                                <td class="text-right">Cosmetics</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="card">
+                <div class="card-header">
+                    <div style="background-color: beige;">
+                        <h4 class="card-title">Total Question</h4>
+                        <h3 style="text-align: center;">{{totalque}}</h3>
+                    </div>
+                    <div class="dot"><span>{{display}}</span></div>
+                    <div style="background-color: aliceblue;">
+                        <h4 class="card-title">Total Attempt Question</h4>
+                        <h3 style="text-align: center;">0</h3>
+                    </div>
+                    <!-- <a routerLink="/add-que-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign Question</button></a> -->
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-column align-items-center">
+                        <!-- <app-title [title]="quiz.name" [subtitle]="quiz.description"></app-title> -->
+                        <div id="headButtons">
+                            <button class="btn btn-success btn-lg">Presenter</button>
+                            <button class="btn btn-warning btn-lg" (click)="quizStart()">Start Quiz</button>
+                        </div>
+                        <div id="question" class="d-flex flex-column question" *ngFor="let questions of question">
+                        <!-- <div *ngIf="questions.campaign_status==1"> -->
+                        <div><h1>{{questions.campaign_question}}</h1></div>
+                        <mat-button-toggle-group class="mat-button-main" id="addressType" name="addressType" aria-label="Font Style" ngModel>
+                            <mat-button-toggle class="toggle-button" value="Fruits"><p class="select-option">{{questions.campaign_value1}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button" value="Leaves"><p class="select-option">{{questions.campaign_value2}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button" value="Flowers"><p class="select-option">{{questions.campaign_value3}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button" value="Roots"><p class="select-option">{{questions.campaign_value4}}</p></mat-button-toggle>
+                        </mat-button-toggle-group>
+                        <button id="result" (click)="showNext()" class="btn btn-dark mx-auto m-4 btn-lg app-bg-light-purple">Display Result</button>
+                        <button id="next" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button>
+                    </div>
+                    <!-- </div> -->
+                    </div>
                 </div>
             </div>
-           </div>
         </div>
     </div>
 </div>
