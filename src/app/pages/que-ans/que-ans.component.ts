@@ -5,6 +5,7 @@ import { Question } from './Question';
 import { QuestionApiResp } from './QuestionApiResp';
 import { FormControl } from '@angular/forms';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ActivatedRoute, Router} from '@angular/router';
 
 
 @Component({
@@ -17,7 +18,7 @@ export class QueAnsComponent implements OnInit {
   response: any
   categorycode: any
 
-  constructor(private http:HttpClient) {
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
 
   onSubmit(data: any){
@@ -27,7 +28,7 @@ export class QueAnsComponent implements OnInit {
       console.log(response);
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-        window.location.reload();
+        this.router.navigate(['view-question']);
       }
       else{
         Swal.fire('something went wrong');

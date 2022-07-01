@@ -25,6 +25,14 @@ export class ViewQuestionsComponent implements OnInit {
     });
   }
 
+  getAllQue(){
+    this.http.get(environment.baseUrl+'/user/allquestion')
+    .subscribe((result)=>{
+    console.log(result);
+    this.response = result['result'];
+    });
+  }
+
   quizDelete(id:any){
     Swal.fire({
      title: "Are you sure?",
@@ -42,7 +50,7 @@ export class ViewQuestionsComponent implements OnInit {
        console.log(response.status);
        if(response.status == 200){
        Swal.fire("Deleted!", "Your data has been deleted.", "success");
-       window.location.reload();
+       this.getAllQue();
        }
        else{
        Swal.fire("Oops!","something went wrong","error");

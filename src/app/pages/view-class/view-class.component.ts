@@ -23,6 +23,14 @@ export class ViewClassComponent implements OnInit {
       });
   }
 
+  getClass(){
+    this.http.get(environment.baseUrl+'/user/allclasses')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['result'];
+      });
+  }
+
   openDialog(templateRef:any) {
     let dialogRef = this.dialog.open(templateRef, {
      disableClose: true ,
@@ -47,7 +55,7 @@ export class ViewClassComponent implements OnInit {
       console.log(response.status);
       if(response.status == 200){
       Swal.fire("Deleted!", "Your data has been deleted.", "success");
-      window.location.reload();
+      this.getClass();
       }
       else{
       Swal.fire("Oops!","something went wrong","error");

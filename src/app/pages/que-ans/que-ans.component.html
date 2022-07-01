@@ -11,8 +11,8 @@
                 <div class="form-group">
                   <label>Category</label>
                   <!-- <input type="text" class="form-control" id="quizcode" name="quizcode" ngModel> -->
-                  <select class="form-control" id="category_id" name="category_id" ngModel>
-                    <option selected disabled>Choose Category</option>
+                  <select class="form-control" id="category_id" name="category_id" placeholder="d.ff" ngModel>
+                    <option hidden value="" selected disabled>Choose Category</option>
                     <option *ngFor="let item of categorycode;index as i" value="{{item.id}}">{{item.category_name}}</option>
                 </select>
                 </div>
@@ -58,8 +58,8 @@
                 <div class="col-md-6">
                     <div class="form-group">
                       <label>Answer</label>
-                        <select class="form-control" id="answervalue" name="answervalue" aria-label="Default select example" ngModel>
-                            <option selected disabled>Select Answer</option>
+                        <select class="form-control" id="answervalue" name="answervalue" aria-label="Default select example" placeholder="d.ff" ngModel>
+                            <option hidden value="" selected disabled>Select Answer</option>
                             <option value="1">Option 1</option>
                             <option value="2">Option 2</option>
                             <option value="3">Option 3</option>

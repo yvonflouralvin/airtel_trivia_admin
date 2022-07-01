@@ -23,6 +23,14 @@ export class ViewSchoolComponent implements OnInit {
       });
   }
 
+  getRegisterUser(){
+    this.http.get(environment.baseUrl+'/school/getregister')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['result'];
+      });
+  }
+
 //   SchoolDelete(id:any){
 //     //console.log(id);
 //     Swal.fire({
@@ -71,7 +79,7 @@ export class ViewSchoolComponent implements OnInit {
       console.log(response.status);
       if(response.status == 200){
       Swal.fire("Deleted!", "Your data has been deleted.", "success");
-      window.location.reload();
+      this.getRegisterUser();
       }
       else{
       Swal.fire("Oops!","something went wrong","error");

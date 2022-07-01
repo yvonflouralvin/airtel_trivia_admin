@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ActivatedRoute, Router} from '@angular/router';
 //import { FormGroup, FormControl,FormArray, Validators, FormBuilder } from '@angular/forms';
 
 @Component({
@@ -16,7 +17,7 @@ export class CategoryComponent implements OnInit {
 
   //category!: FormArray;
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) {
     // this.empForm = this.fb.group({
     //   category: this.fb.group({
     //     category_name: ['',Validators.required],
@@ -37,7 +38,8 @@ export class CategoryComponent implements OnInit {
       console.log(response);
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-        window.location.reload();
+        this.router.navigate(['view-category']);
+        //window.location.reload();
       }
       else{
         Swal.fire('something went wrong');

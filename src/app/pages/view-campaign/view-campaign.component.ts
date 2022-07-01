@@ -113,7 +113,7 @@ export class ViewCampaignComponent implements OnInit {
        console.log(response.status);
        if(response.status == 200){
        Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
-       window.location.reload();
+       this.getAllCamp();
        }
        else{
        Swal.fire("Oops!","something went wrong","error");

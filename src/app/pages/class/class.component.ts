@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ActivatedRoute, Router} from '@angular/router';
 
 @Component({
   selector: 'app-class',
@@ -11,7 +12,7 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 })
 export class ClassComponent implements OnInit {
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
   }
@@ -23,7 +24,7 @@ export class ClassComponent implements OnInit {
       console.log(response);
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-        window.location.reload();
+        this.router.navigate(['view-class']);
       }
       else{
         Swal.fire('something went wrong');
