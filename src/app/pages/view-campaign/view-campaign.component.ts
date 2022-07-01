@@ -20,7 +20,7 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['result'];
       });
   }
 
@@ -28,7 +28,7 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['result'];
       });
   }
 

@@ -21,6 +21,9 @@ export class UpdateQueComponent implements OnInit {
   quiz_value3!: any
   quiz_value4!: any
   answer_value!: any
+  category_id!: any
+  categories!: any
+  selectedCategory!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -33,13 +36,19 @@ export class UpdateQueComponent implements OnInit {
       .subscribe((result)=>{
        console.log(result);
         //this.response = result;
-        this.quiz_code = result['quiz_code'];
+        this.selectedCategory = result['category_id'];
         this.quiz_question = result['quiz_question'];
         this.quiz_value1 = result['quiz_value1'];
         this.quiz_value2 = result['quiz_value2'];
         this.quiz_value3 = result['quiz_value3'];
         this.quiz_value4 = result['quiz_value4'];
         this.answer_value = result['answer_value'];
+      });
+
+      this.http.get(environment.baseUrl+'/user/getcategory')
+      .subscribe((result)=>{
+      console.log(result);
+      this.categories = result['result'];
       });
   }
 

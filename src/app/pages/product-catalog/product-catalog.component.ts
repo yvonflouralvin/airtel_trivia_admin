@@ -72,12 +72,31 @@ export class ProductCatalogComponent implements OnInit {
     this.campaign_code = this.actRoute.snapshot.params['id'];
     console.log(this.campaign_code);
 
-    this.http.get(environment.baseUrl+'/campaign/totaldata?campaignCode='+this.campaign_code)
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.campaign_code)
       .subscribe((result)=>{
       console.log(result);
       this.response = result;
       this.question = result['totalCount']['campaignsQuestions'];
       this.totalque = result['totalCount']['campaignsQuestions'].length;
+      });
+  }
+
+  campaignDetails(){
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.campaign_code)
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+      this.question = result['totalCount']['campaignsQuestions'];
+      this.totalque = result['totalCount']['campaignsQuestions'].length;
+      });
+  }
+
+  updatePresenter(){
+    let body = {"presenter":"1"}
+    this.http.put(environment.baseUrl+'/user/presenterstatus/'+this.campaign_code, body)
+      .subscribe((result)=>{
+      console.log(result);
+      this.campaignDetails();
       });
   }
 

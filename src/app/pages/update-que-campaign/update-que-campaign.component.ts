@@ -23,6 +23,7 @@ export class UpdateQueCampaignComponent implements OnInit {
   campaign_value4!: any
   campaign_answer!: any
   date!: any
+  campaigns!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -43,6 +44,12 @@ export class UpdateQueCampaignComponent implements OnInit {
         this.campaign_value4 = result['campaign_value4'];
         this.campaign_answer = result['campaign_answer'];
         this.date = result['date'];
+      });
+
+      this.http.get(environment.baseUrl+'/user/getcampaign')
+      .subscribe((result)=>{
+      console.log(result);
+      this.campaigns = result['result'];
       });
   }
 

@@ -19,7 +19,7 @@ export class ViewSchoolComponent implements OnInit {
     this.http.get(environment.baseUrl+'/school/getregister')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['result'];
       });
   }
 

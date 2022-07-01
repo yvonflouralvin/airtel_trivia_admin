@@ -19,7 +19,7 @@ export class ViewCategoryComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcategory')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['result'];
       });
   }
 

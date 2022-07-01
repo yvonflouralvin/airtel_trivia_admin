@@ -9,8 +9,12 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
-                  <label>Quiz Code</label>
-                  <input type="text" class="form-control" id="quizcode" name="quizcode" ngModel>
+                  <label>Category</label>
+                  <!-- <input type="text" class="form-control" id="quizcode" name="quizcode" ngModel> -->
+                  <select class="form-control" id="category_id" name="category_id" ngModel>
+                    <option selected disabled>Choose Category</option>
+                    <option *ngFor="let item of categorycode;index as i" value="{{item.id}}">{{item.category_name}}</option>
+                </select>
                 </div>
               </div>
             </div>

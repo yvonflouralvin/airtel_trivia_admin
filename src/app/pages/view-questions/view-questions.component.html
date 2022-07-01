@@ -11,7 +11,7 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th class="text-center">Quiz Code</th>
+                            <th class="text-center">Category</th>
                             <th class="text-center">Question</th>
                             <th class="text-center">Option1</th>
                             <th class="text-center">Option2</th>
@@ -23,7 +23,7 @@
                         <tbody>
                             <tr *ngFor="let question of response">
                                 <td class="text-center">{{question.id}}</td>
-                                <td class="text-center">{{question.quiz_code}}</td>
+                                <td class="text-center">{{question?.category?.category_name}}</td>
                                 <td class="text-center">{{question.quiz_question}}</td>
                                 <td class="text-center">{{question.quiz_value1}}</td>
                                 <td class="text-center">{{question.quiz_value2}}</td>

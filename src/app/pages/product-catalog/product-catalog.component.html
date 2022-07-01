@@ -7,6 +7,9 @@
                         <h4 class="card-title">Total Question</h4>
                         <h3 style="text-align: center;">{{totalque}}</h3>
                     </div>
+                    <div *ngIf="response.totalCount.presenter=='1' && totalque >0">
+                        Presenter Screen Visible
+                    </div>
                     <div class="dot"><span>{{display}}</span></div>
                     <div style="background-color: aliceblue;">
                         <h4 class="card-title">Total Attempt Question</h4>
@@ -17,9 +20,10 @@
                 <div class="card-body">
                     <div class="d-flex flex-column align-items-center">
                         <!-- <app-title [title]="quiz.name" [subtitle]="quiz.description"></app-title> -->
-                        <div id="headButtons">
-                            <button class="btn btn-success btn-lg">Presenter</button>
-                            <button class="btn btn-warning btn-lg" (click)="quizStart()">Start Quiz</button>
+                        <div id="headButtons" >
+                            <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >0" (click)="updatePresenter()">Presenter</button>
+                            <button class="btn btn-warning btn-lg" *ngIf="response.totalCount.presenter=='1' && totalque >0" (click)="quizStart()">Start Quiz</button>
+                            <div *ngIf="totalque == 0" >No Question Available! Please Add Questions</div>
                         </div>
                         <div id="question" class="d-flex flex-column question" *ngFor="let questions of question">
                         <!-- <div *ngIf="questions.campaign_status==1"> -->

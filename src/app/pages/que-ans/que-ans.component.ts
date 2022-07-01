@@ -15,6 +15,7 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class QueAnsComponent implements OnInit {
 
   response: any
+  categorycode: any
 
   constructor(private http:HttpClient) {
    }
@@ -39,5 +40,10 @@ export class QueAnsComponent implements OnInit {
 }
 
   ngOnInit(): void {
+    this.http.get(environment.baseUrl+'/user/getcategory')
+    .subscribe((result)=>{
+    console.log(result);
+    this.categorycode = result['result'];
+    });
   }
 }

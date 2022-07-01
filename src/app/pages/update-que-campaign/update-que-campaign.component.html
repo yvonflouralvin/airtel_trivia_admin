@@ -9,8 +9,12 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
-                  <label>Campaign Quiz Code</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_code" id="campaign_code" name="campaign_code" ngModel>
+                  <label>Campaign</label>
+                  <!-- <input type="text" class="form-control" [ngModel]="campaign_code" id="campaign_code" name="campaign_code" ngModel> -->
+                  <select class="form-control" id="category_id" name="category_id" ngModel>
+                    <option selected disabled>Choose Campaign</option>
+                    <option *ngFor="let item of campaigns;index as i" [selected]="item.campaign_code == campaign_code"  value="{{item.id}}">{{item.campaign_code}}</option>
+                </select>
                 </div>
               </div>
             </div>
