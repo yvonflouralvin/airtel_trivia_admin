@@ -41,7 +41,7 @@ export class QueCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
     .subscribe((result)=>{
     console.log(result);
-    this.campcode = result;
+    this.campcode = result['result'];
     });
   }
 }

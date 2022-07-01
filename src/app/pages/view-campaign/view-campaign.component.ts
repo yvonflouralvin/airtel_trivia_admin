@@ -33,23 +33,67 @@ export class ViewCampaignComponent implements OnInit {
   }
 
   statusOne(id: any){
-    let body = {"campaign_status":"0"}
-    this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
-      .subscribe((response)=>{
-      console.log(response);
-      this.getAllCamp();
-      //window.location.reload();
+    // let body = {"campaign_status":"0"}
+    // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+    //   .subscribe((response)=>{
+    //   console.log(response);
+    //   this.getAllCamp();
+    //   });
+
+      Swal.fire({
+        title: "Are you sure?",
+        text: "You want to Deactivate Campaign!",
+        type: "danger",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        confirmButtonText: "Yes!",
+        closeOnConfirm: false
+      }).then(
+        (isConfirm) => {
+        if (isConfirm.value){
+          let body = {"campaign_status":"0"}
+           this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+          .subscribe((response)=>{
+            console.log(response);
+            this.getAllCamp();
+        })
+        }
+        // else{
+        //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+        // }
       });
+
   }
 
   statusZero(id: any){
-    let body = {"campaign_status":"1"}
-    this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
-      .subscribe((response)=>{
-      console.log(response);
-      this.getAllCamp();
-      //window.location.reload();
-      });
+    // let body = {"campaign_status":"1"}
+    // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+    //   .subscribe((response)=>{
+    //   console.log(response);
+    //   this.getAllCamp();
+    //   });
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You want to Activate Campaign!",
+      type: "danger",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "Yes!",
+      closeOnConfirm: false
+    }).then(
+      (isConfirm) => {
+      if (isConfirm.value){
+        let body = {"campaign_status":"1"}
+         this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+        .subscribe((response)=>{
+          console.log(response);
+          this.getAllCamp();
+      })
+      }
+      // else{
+      //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+      // }
+    });
   }
 
   campaignDelete(id:any){

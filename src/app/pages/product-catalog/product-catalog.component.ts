@@ -5,6 +5,8 @@ import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { data } from 'jquery';
 import { ActivatedRoute, Router} from '@angular/router';
+import * as _ from 'underscore';
+import { EventListenerFocusTrapInertStrategy } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'app-product-catalog',
@@ -20,26 +22,44 @@ export class ProductCatalogComponent implements OnInit {
   question: any= [];
   totalque!: any
   attemptque!:any
+  activequestion = 0;
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
 
    quizStart(){
-    this.timer(1);
-    var headElement =  document.getElementById("headButtons") as HTMLElement;
-        headElement.style.display = 'none';
-        var questionElement =  document.getElementById("question") as HTMLElement;
-        questionElement.setAttribute ('style', 'display: block !important;');
+    this.updateStartQuiz();
+    
    }
 
-   timer(minute) {
+   updateStartQuiz(){
+    let body = {"quiz_status": "1"}
+    this.http.put(environment.baseUrl+'/user/quizstatus/'+this.campaign_code, body)
+      .subscribe((result)=>{
+      console.log(result);
+    //  this.campaignDetails();
+     // this.timer(1);
+     this.campaignDetails();
+
+      var headElement =  document.getElementById("headButtons") as HTMLElement;
+          headElement.style.display = 'none';
+          // var questionElement =  document.getElementById("question") as HTMLElement;
+          // questionElement.setAttribute ('style', 'display: block !important;');
+          this.timer(30);
+        });
+
+       
+   }
+
+   timer(minute,type=0) {
     // let minute = 1;
-    let seconds: number = minute * 30;
+    console.log(type);
+   let seconds: number = minute;
     let textSec: any = "0";
-    let statSec: number = 30;
+    let statSec: number = minute;
 
     const prefix = minute < 10 ? "0" : "";
 
-    const timer = setInterval(() => {
+    const timer = setInterval((type) => {
       seconds--;
       if (statSec != 0) statSec--;
       else statSec = 29;
@@ -53,19 +73,52 @@ export class ProductCatalogComponent implements OnInit {
       if (seconds == 0) {
         console.log("finished");
         clearInterval(timer);
-        var resultElement =  document.getElementById("result") as HTMLElement;
-        resultElement.style.display = 'block';
+        console.log(type);
+        if(type==0){
+          var resultElement =  document.getElementById("result") as HTMLElement;
+          resultElement.style.display = 'block';
+        }
+        else if(type==1){
+          this.showNext();
+        }
       }
-    }, 1000);
+    }, 1000,type);
+  }
+
+
+
+  displayResult(){
+    this.activequestion = this.question.campaign_answer;
+    this.http.get(environment.baseUrl+'/campaign/displayresult/?question_id='+this.question.id)
+      .subscribe((result)=>{
+      console.log(result);
+      var resultElement =  document.getElementById("result") as HTMLElement;
+    resultElement.style.display = 'none';
+    this.timer(15,1);
+      });
+    
+
+  }
+
+  nextQue(){
+    var nextElement = document.getElementById("next") as HTMLElement;
+    nextElement.style.display = 'none';
+    this.http.get(environment.baseUrl+'/campaign/nextquestion/?campaign_id='+this.campaign_code +'&campaign_question_id='+this.question.id)
+      .subscribe((result)=>{
+      console.log(result);
+      this.activequestion = 0;
+      this.campaignDetails();
+      this.timer(30);
+      });
+
   }
 
   showNext(){
-    var resultElement =  document.getElementById("result") as HTMLElement;
-        resultElement.style.display = 'none';
     var nextElement = document.getElementById("next") as HTMLElement;
         nextElement.style.display = 'block';
-
   }
+
+  
 
   ngOnInit(): void {
 
@@ -86,7 +139,9 @@ export class ProductCatalogComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       this.response = result;
-      this.question = result['totalCount']['campaignsQuestions'];
+      this.question = _.findWhere(result['totalCount']['campaignsQuestions'], {campaign_status: "1"});
+      console.log(this.question);
+      // = result['totalCount']['campaignsQuestions'];
       this.totalque = result['totalCount']['campaignsQuestions'].length;
       });
   }

@@ -9,5 +9,8 @@
     "test.ts",
     "**/*.spec.ts",
     "./environments/environment.prod.ts"
+  ],
+  "types": [
+    "underscore"
   ]
 }
