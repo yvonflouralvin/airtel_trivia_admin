@@ -13,7 +13,7 @@
                 <!-- <input type="text" class="form-control" id="campaign_code" name="campaign_code" ngModel> -->
                 <select class="form-control" id="campaign_code" name="campaign_code" placeholder="d.ff" ngModel>
                   <option hidden value="" selected disabled>Choose Campaign</option>
-                  <option *ngFor="let item of campcode;index as i" value="{{item.campaign_code}}">{{item.campaign_code}}</option>
+                  <option *ngFor="let item of campcode;index as i" value="{{item.id}}">{{item.campaign_code}}</option>
               </select>
               </div>
             </div>
