@@ -10,6 +10,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatNativeDateModule} from '@angular/material/core';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 //import { NgCircleProgressModule } from 'ng-circle-progress-day-countdown';
 
 import { SidebarModule } from './sidebar/sidebar.module';
@@ -49,6 +50,16 @@ import { ViewClassComponent } from './pages/view-class/view-class.component';
 import { UpdateClassComponent } from './pages/update-class/update-class.component';
 import { DialogComponent } from './pages/dialog/dialog.component';
 import { UpdateQueComponent } from './pages/update-que/update-que.component';
+import { Dropdown } from "bootstrap";
+import { ProvinceComponent } from './pages/province/province.component';
+import { DistrictComponent } from './pages/district/district.component';
+import { CommuneComponent } from './pages/commune/commune.component';
+import { ViewProvinceComponent } from './pages/view-province/view-province.component';
+import { ViewDistrictComponent } from './pages/view-district/view-district.component';
+import { ViewCommuneComponent } from './pages/view-commune/view-commune.component';
+import { UpdateCommuneComponent } from './pages/update-commune/update-commune.component';
+import { UpdateProvinceComponent } from './pages/update-province/update-province.component';
+import { UpdateDistrictComponent } from './pages/update-district/update-district.component';
 
 
 @NgModule({
@@ -82,8 +93,18 @@ import { UpdateQueComponent } from './pages/update-que/update-que.component';
     UpdateClassComponent,
     DialogComponent,
     UpdateQueComponent,
+    ProvinceComponent,
+    DistrictComponent,
+    CommuneComponent,
+    ViewProvinceComponent,
+    ViewDistrictComponent,
+    ViewCommuneComponent,
+    UpdateCommuneComponent,
+    UpdateProvinceComponent,
+    UpdateDistrictComponent,
   ],
   imports: [
+    NgMultiSelectDropDownModule.forRoot(),
     BrowserAnimationsModule,
     RouterModule.forRoot(AppRoutes,{
       useHash: true

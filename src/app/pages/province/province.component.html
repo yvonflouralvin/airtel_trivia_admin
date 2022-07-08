@@ -1,0 +1,28 @@
+<div class="row">
+    <div class="col-md-12">
+      <div class="card card-user">
+        <div class="card-header">
+          <h5 class="card-title">Add Province</h5>
+        </div>
+        <div class="card-body">
+          <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+            <!-- <div formArrayName="category"> -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Province Name</label>
+                  <input type="text" class="form-control" id="provinceName" name="provinceName" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="update ml-auto mr-auto">
+                <button type="submit" class="btn btn-primary btn-round">Add Province</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+

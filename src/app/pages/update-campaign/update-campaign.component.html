@@ -35,6 +35,26 @@
               </div>
             </div>
             <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>School Code</label>
+                  <select class="form-control" id="school_id" name="school_id" ngModel multiple>
+                    <option selected disabled>Choose School</option>
+                    <option *ngFor="let item of school;index as i" [selected]="item.id == SelectedSchool"  value="{{item.id}}">{{item.schoolname}}</option>
+                </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Class Code</label>
+                  <select class="form-control" id="class_id" name="class_id" ngModel multiple>
+                    <option selected disabled>Choose Class</option>
+                    <option *ngFor="let item of class;index as i" [selected]="item.id == SelectedClass"  value="{{item.id}}">{{item.class_name}}</option>
+                </select>
+                </div>
+              </div>
+            </div>
+            <div class="row">
               <div class="update ml-auto mr-auto">
                 <button type="submit" class="btn btn-primary btn-round">Update Campaign</button>
               </div>

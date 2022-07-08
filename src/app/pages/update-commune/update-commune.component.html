@@ -1,0 +1,28 @@
+<div class="row">
+    <div class="col-md-12">
+      <div class="card card-user">
+        <div class="card-header">
+          <h5 class="card-title">Update Commune</h5>
+        </div>
+        <div class="card-body">
+          <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Commune Name</label>
+                  <input type="text" class="form-control" [ngModel]="commune" id="commune" name="commune" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="update ml-auto mr-auto">
+                <button type="submit" class="btn btn-primary btn-round">Update Commune</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+

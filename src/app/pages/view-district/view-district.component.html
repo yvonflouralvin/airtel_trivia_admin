@@ -1,0 +1,39 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">District Detail</h4>
+                <a routerLink="/add-district"><button type="button" class="btn btn-primary Add-items">Add District</button></a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">#</th>
+                            <th class="text-center">District Name</th>
+                            <!-- <th class="text-center">Status</th> -->
+                            <th class="text-center">Action</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let category of response">
+                                <td class="text-center">{{category.id}}</td>
+                                <td class="text-center">{{category.category_name}}</td>
+                                <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
+                                <td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-category/' +category.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="districtDelete(category.id)">Delete</button> 
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+
+

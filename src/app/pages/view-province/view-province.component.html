@@ -1,0 +1,39 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Province Detail</h4>
+                <a routerLink="/add-province"><button type="button" class="btn btn-primary Add-items">Add Province</button></a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">#</th>
+                            <th class="text-center">Province Name</th>
+                            <!-- <th class="text-center">Status</th> -->
+                            <th class="text-center">Action</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let province of response">
+                                <td class="text-center">{{province.id}}</td>
+                                <td class="text-center">{{province.provinceName}}</td>
+                                <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
+                                <td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-province/' +province.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="provinceDelete(province.id)">Delete</button> 
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+
+

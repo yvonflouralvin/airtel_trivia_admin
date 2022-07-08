@@ -37,6 +37,7 @@ export class UpdateQueComponent implements OnInit {
        console.log(result);
         //this.response = result;
         this.selectedCategory = result['category_id'];
+        console.log(this.selectedCategory);
         this.quiz_question = result['quiz_question'];
         this.quiz_value1 = result['quiz_value1'];
         this.quiz_value2 = result['quiz_value2'];
@@ -49,11 +50,12 @@ export class UpdateQueComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       this.categories = result['result'];
+      console.log(this.categories);
       });
   }
 
   onSubmit(data: any){
-    if(data.quiz_code!='' && data.quiz_question!='' && data.quiz_value1!='' && data.quiz_value2!='' && data.quiz_value3!='' && data.quiz_value4!='' && data.answer_value!= ''){
+    if(data.category_id!='' && data.quiz_question!='' && data.quiz_value1!='' && data.quiz_value2!='' && data.quiz_value3!='' && data.quiz_value4!='' && data.answer_value!= ''){
       this.http.put(environment.baseUrl+'/user/updatequestion/'+ this.quizid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

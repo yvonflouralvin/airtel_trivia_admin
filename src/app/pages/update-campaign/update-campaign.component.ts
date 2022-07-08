@@ -18,6 +18,10 @@ export class UpdateCampaignComponent implements OnInit {
   campaign_desc!: any
   campaign_status!: any
   date!: any
+  school!: any
+  class!: any
+  SelectedSchool!: any
+  SelectedClass!: any
 
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -29,11 +33,26 @@ export class UpdateCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.campaignid)
       .subscribe((result)=>{
        console.log(result);
+       this.SelectedSchool = result['school_id'];
+       this.SelectedClass = result['class_id'];
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
         this.date = result['date'];
       // this.response = result;
+      });
+
+      this.http.get(environment.baseUrl+'/school/getregister')
+      .subscribe((result)=>{
+      console.log(result);
+      this.school = result['result'];
+      });
+
+
+      this.http.get(environment.baseUrl+'/user/allclasses')
+      .subscribe((result)=>{
+      console.log(result);
+      this.class = result['result'];
       });
   }
 

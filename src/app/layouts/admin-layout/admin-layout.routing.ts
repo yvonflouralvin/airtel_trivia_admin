@@ -32,6 +32,15 @@ import { UpdateClassComponent } from 'app/pages/update-class/update-class.compon
 import { UpdateCategoryComponent } from 'app/pages/update-category/update-category.component';
 import { UpdateQueComponent } from 'app/pages/update-que/update-que.component';
 import { UpdateQueCampaignComponent } from 'app/pages/update-que-campaign/update-que-campaign.component';
+import { ProvinceComponent } from 'app/pages/province/province.component';
+import { DistrictComponent } from 'app/pages/district/district.component';
+import { CommuneComponent } from 'app/pages/commune/commune.component';
+import { ViewProvinceComponent } from 'app/pages/view-province/view-province.component';
+import { ViewDistrictComponent } from 'app/pages/view-district/view-district.component';
+import { ViewCommuneComponent } from 'app/pages/view-commune/view-commune.component';
+import { UpdateCommuneComponent } from 'app/pages/update-commune/update-commune.component';
+import { UpdateProvinceComponent } from 'app/pages/update-province/update-province.component';
+import { UpdateDistrictComponent } from 'app/pages/update-district/update-district.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -67,5 +76,14 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'update-campaign/:id', component:UpdateCampaignComponent },
     { path: 'update-que/:id', component:UpdateQueComponent },
     { path: 'update-que-campaign/:id', component:UpdateQueCampaignComponent },
-    { path: 'update-class/:id', component:UpdateClassComponent }
+    { path: 'update-class/:id', component:UpdateClassComponent },
+    { path: 'add-province', component:ProvinceComponent },
+    { path: 'view-province', component:ViewProvinceComponent },
+    { path: 'update-province/:id', component:UpdateProvinceComponent },
+    { path: 'add-district', component:DistrictComponent },
+    { path: 'view-district', component:ViewDistrictComponent },
+    { path: 'update-district/:id', component:UpdateDistrictComponent },
+    { path: 'add-commune', component:CommuneComponent },
+    { path: 'view-commune', component:ViewCommuneComponent },
+    { path: 'update-commune/:id', component:UpdateCommuneComponent },
 ];

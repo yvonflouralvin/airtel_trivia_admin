@@ -115,6 +115,42 @@ export class SidebarComponent implements OnInit {
                   url: '/airtel_trivia_admin/dist/#/users',
                   submenu: []
                   },
+                  { 
+                    dropClass: 'fa fa-chevron-down',
+                    urlClass: 'hideurl',
+                    name: 'Province',
+                    iconClass: 'fa fa-graduation-cap',
+                    active: false,
+                    url: '',
+                    submenu: [
+                        { name: 'Add Province', url: '/airtel_trivia_admin/dist/#/add-province' },
+                        { name: 'View Province', url: '/airtel_trivia_admin/dist/#/view-province' },
+                    ]
+                    },
+                    { 
+                      dropClass: 'fa fa-chevron-down',
+                      urlClass: 'hideurl',
+                      name: 'District',
+                      iconClass: 'fa fa-graduation-cap',
+                      active: false,
+                      url: '',
+                      submenu: [
+                          { name: 'Add District', url: '/airtel_trivia_admin/dist/#/add-district' },
+                          { name: 'View District', url: '/airtel_trivia_admin/dist/#/view-district' },
+                      ]
+                      },
+                      { 
+                        dropClass: 'fa fa-chevron-down',
+                        urlClass: 'hideurl',
+                        name: 'Commune',
+                        iconClass: 'fa fa-graduation-cap',
+                        active: false,
+                        url: '',
+                        submenu: [
+                            { name: 'Add Commune', url: '/airtel_trivia_admin/dist/#/add-commune' },
+                            { name: 'View Commune', url: '/airtel_trivia_admin/dist/#/view-commune' },
+                        ]
+                        },
         { 
         dropClass: 'fa fa-chevron-down',
         urlClass: 'hideurl',

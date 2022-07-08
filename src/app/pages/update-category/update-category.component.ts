@@ -27,7 +27,7 @@ export class UpdateCategoryComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getonecategory/'+this.categoryid)
       .subscribe((result)=>{
        console.log(result);
-        this.response = result;
+        this.response = result['result'];
         this.category_name = this.response['category_name'];
         this.category_status = this.response['category_status'];
       });

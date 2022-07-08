@@ -23,6 +23,9 @@ export class ProductCatalogComponent implements OnInit {
   totalque!: any
   attemptque!:any
   activequestion = 0;
+  queCounter = 0;
+  counter = 1;
+  nextCounter!: any
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -39,6 +42,7 @@ export class ProductCatalogComponent implements OnInit {
     //  this.campaignDetails();
      // this.timer(1);
      this.campaignDetails();
+
 
       var headElement =  document.getElementById("headButtons") as HTMLElement;
           headElement.style.display = 'none';
@@ -88,6 +92,8 @@ export class ProductCatalogComponent implements OnInit {
 
 
   displayResult(){
+    this.nextCounter = this.counter++;
+    console.log(this.nextCounter);
     this.activequestion = this.question.campaign_answer;
     this.http.get(environment.baseUrl+'/campaign/displayresult/?question_id='+this.question.id)
       .subscribe((result)=>{
@@ -103,9 +109,9 @@ export class ProductCatalogComponent implements OnInit {
   nextQue(){
     var nextElement = document.getElementById("next") as HTMLElement;
     nextElement.style.display = 'none';
-    this.http.get(environment.baseUrl+'/campaign/nextquestion/?campaign_id='+this.campaign_code +'&campaign_question_id='+this.question.id)
-      .subscribe((result)=>{
-      console.log(result);
+    this.http.get(environment.baseUrl+'/campaign/nextquestion/?campaign_id='+this.campaign_code +'&campaign_question_id='+this.question.id, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response.body['success']);
       this.activequestion = 0;
       this.campaignDetails();
       this.timer(30);
@@ -116,12 +122,23 @@ export class ProductCatalogComponent implements OnInit {
   showNext(){
     var nextElement = document.getElementById("next") as HTMLElement;
         nextElement.style.display = 'block';
+        // var nextElement = document.getElementById("stop") as HTMLElement;
+        // nextElement.style.display = 'block';
+  }
+
+  stopCampaign(){
+    let body = {"presenter":"2", "campaignId" : this.campaign_code}
+    this.http.put(environment.baseUrl+'/campaign/stopCampaign', body)
+      .subscribe((result)=>{
+      console.log(result);
+      //this.router.navigate(['view-poll-question/'+this.campaign_code]);
+      location.reload();
+      });
   }
 
   
 
   ngOnInit(): void {
-
     this.campaign_code = this.actRoute.snapshot.params['id'];
     console.log(this.campaign_code);
 
@@ -140,7 +157,11 @@ export class ProductCatalogComponent implements OnInit {
       console.log(result);
       this.response = result;
       this.question = _.findWhere(result['totalCount']['campaignsQuestions'], {campaign_status: "1"});
+      let attemptedQuestion = _.where(result['totalCount']['campaignsQuestions'], {campaign_status: "2"});
       console.log(this.question);
+      console.log(attemptedQuestion);
+      this.queCounter = attemptedQuestion.length;
+      console.log(this.queCounter);
       // = result['totalCount']['campaignsQuestions'];
       this.totalque = result['totalCount']['campaignsQuestions'].length;
       });

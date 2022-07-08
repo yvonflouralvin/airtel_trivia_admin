@@ -1,0 +1,71 @@
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import {MatDialog, MatDialogRef} from '@angular/material/dialog';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
+
+@Component({
+  selector: 'app-view-province',
+  templateUrl: './view-province.component.html',
+  styleUrls: ['./view-province.component.css']
+})
+export class ViewProvinceComponent implements OnInit {
+
+  response: any= [];
+
+  constructor(public http:HttpClient,private dialog: MatDialog) { }
+
+  ngOnInit(): void {
+    this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['result'];
+      });
+  }
+
+  getProvince(){
+    this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['result'];
+      });
+  }
+
+  openDialog(templateRef:any) {
+    let dialogRef = this.dialog.open(templateRef, {
+     disableClose: true ,
+     width: '548px'
+   });
+  }
+
+  provinceDelete(id:any){
+   Swal.fire({
+    title: "Are you sure?",
+    text: "You will not be able to recover this data!",
+    type: "danger",
+    showCancelButton: true,
+    confirmButtonClass: "btn-danger",
+    confirmButtonText: "Yes, delete it!",
+    closeOnConfirm: false
+  }).then(
+    (isConfirm) => {
+    if (isConfirm.value){
+      this.http.delete(environment.baseUrl+'/province/deleteProvinceById?provinceId='+id,{observe: 'response'})
+    .subscribe((response)=>{
+      console.log(response.status);
+      if(response.status == 200){
+      Swal.fire("Deleted!", "Your data has been deleted.", "success");
+      this.getProvince();
+      }
+      else{
+      Swal.fire("Oops!","something went wrong","error");
+      }
+    })
+    }
+    else{
+      Swal.fire("Cancelled", "Your data is safe :)", "error");
+    }
+  });
+}
+
+}

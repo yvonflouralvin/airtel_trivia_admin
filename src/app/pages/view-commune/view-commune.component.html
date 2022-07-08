@@ -1,0 +1,39 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Commune Detail</h4>
+                <a routerLink="/add-commune"><button type="button" class="btn btn-primary Add-items">Add Commune</button></a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">#</th>
+                            <th class="text-center">Commune Name</th>
+                            <!-- <th class="text-center">Status</th> -->
+                            <th class="text-center">Action</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let commune of response">
+                                <td class="text-center">{{commune.id}}</td>
+                                <td class="text-center">{{commune.commune}}</td>
+                                <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
+                                <td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-commune/' +commune.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="communeDelete(commune.id)">Delete</button> 
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+
+

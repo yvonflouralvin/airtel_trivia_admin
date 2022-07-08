@@ -4,7 +4,7 @@ import { environment } from 'environments/environment';
 import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
-
+import { IDropdownSettings } from 'ng-multiselect-dropdown';
 
 @Component({
   selector: 'app-campaign',
@@ -12,17 +12,137 @@ import { ActivatedRoute, Router} from '@angular/router';
   styleUrls: ['./campaign.component.css']
 })
 export class CampaignComponent implements OnInit {
+  dropdownSettings:IDropdownSettings;
+  classdropdownSettings:IDropdownSettings;
+  provincedropdownSettings:IDropdownSettings;
+  districtdropdownSettings:IDropdownSettings;
+  communedropdownSettings:IDropdownSettings;
   notifier: any;
+  school: any= [];
+  class: any= [];
+  province: any= [];
+  district: any= [];
+  commune: any= [];
+
+  dropdownList = [];
+  //classdropdownList = [];
+  schoolArray: any[];
+  classArray: any[];
+  provinceArray: any[];
+  districtArray: any[];
+  communeArray: any[];
+  //dropdownSettings = {};
 
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
+    this.http.get(environment.baseUrl+'/school/getregister')
+      .subscribe((result)=>{
+      console.log(result);
+      this.school = result['result'];
+      });
+
+
+      this.http.get(environment.baseUrl+'/user/allclasses')
+      .subscribe((result)=>{
+      console.log(result);
+      this.class = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.province = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      .subscribe((result)=>{
+      console.log(result);
+      this.district = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      .subscribe((result)=>{
+      console.log(result);
+      this.commune = result['result'];
+      });
+
+      // this.dropdownList = [
+      //   { item_id: 1, item_text: 'Mumbai' },
+      //   { item_id: 2, item_text: 'Bangaluru' },
+      //   { item_id: 3, item_text: 'Pune' },
+      //   { item_id: 4, item_text: 'Navsari' },
+      //   { item_id: 5, item_text: 'New Delhi' }
+      // ];
+      // this.selectedItems = [
+      //   { item_id: 3, item_text: 'Pune' },
+      //   { item_id: 4, item_text: 'Navsari' }
+      // ];
+      this.dropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'schoolname',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+      this.classdropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'class_name',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+      this.provincedropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'provinceName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+      this.districtdropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'districtName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+      this.communedropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'commune',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+
+  }
+
+  onItemSelect(item: any) {
+    console.log(item);
+  }
+  onSelectAll(items: any) {
+    console.log(items);
   }
 
   onSubmit(data: any){
+    console.log(data);
     data.date = new Date();
-    if(data.campaign_desc!='' && data.campaign_code!='' && data.date!=''){
-      this.http.post(environment.baseUrl+'/user/campaigns', data, {observe: 'response'})
+    if(data.addCategoryType && data.campaignDesc!='' && data.campaignCode!='' && data.date!='' && data.schoolArray!='' && data.classArray!=''){
+      this.http.post(environment.baseUrl+'/campaign/campaign-participated', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){

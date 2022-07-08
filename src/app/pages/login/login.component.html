@@ -15,12 +15,12 @@
             <h1 class="heading_login">Airtel Trivia Login</h1>
         </div>
         <div class="">
-            <form>
+            <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
                 <div class="row align-items-start">
                     <div class="col-md-4 px-1">
                         <div class="form-group">
                         <label>Username</label>
-                        <input type="text" class="form-control" placeholder="Username" value="michael23">
+                        <input type="text" class="form-control" name="email" placeholder="Username" ngModel>
                         </div>
                     </div>
                 </div>
@@ -28,12 +28,12 @@
                     <div class="col-md-4 px-1">
                         <div class="form-group">
                         <label for="exampleInputEmail1">Password</label>
-                        <input type="password" class="form-control" placeholder="Password">
+                        <input type="password" class="form-control" name="password" placeholder="Password" ngModel>
                         </div>
                     </div>
                 </div>
                 <div class="row align-items-start row_design">
-                    <a routerLink="/#/dashboard"><button type="button" class="btn btn-warning submit_but">Login</button></a>
+                    <a routerLink="dashboard"><button type="submit" class="btn btn-warning submit_but">Login</button></a>
                 </div>
             </form>
         </div>

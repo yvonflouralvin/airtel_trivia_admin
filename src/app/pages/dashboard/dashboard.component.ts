@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import Chart from 'chart.js';
 import { environment } from 'environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { AuthService } from 'app/auth.service';
 //import { Loader } from '@googlemaps/js-api-loader';
 
 @Component({
