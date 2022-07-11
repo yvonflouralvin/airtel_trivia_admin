@@ -24,7 +24,7 @@ export class UpdateCategoryComponent implements OnInit {
     this.categoryid = this.actRoute.snapshot.params['id'];
     console.log(this.categoryid);
 
-    this.http.get(environment.baseUrl+'/user/getonecategory/'+this.categoryid)
+    this.http.get(environment.baseUrl+'/user/getonecategory?id='+this.categoryid)
       .subscribe((result)=>{
        console.log(result);
         this.response = result['result'];

@@ -12,30 +12,37 @@ import {Location} from '@angular/common';
 })
 export class UpdateDistrictComponent implements OnInit {
 
-  categoryid: any
+  districtid: any
   response: any
-  category_name!: any
-  category_status!: any
+  districtName!: any
+  seletedProvinceid!: any
+  province!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
 
-    this.categoryid = this.actRoute.snapshot.params['id'];
-    console.log(this.categoryid);
+    this.districtid = this.actRoute.snapshot.params['id'];
+    console.log(this.districtid);
 
-    this.http.get(environment.baseUrl+'/user/getonecategory/'+this.categoryid)
+    this.http.get(environment.baseUrl+'/district/getDistrictById?id='+this.districtid)
       .subscribe((result)=>{
        console.log(result);
-        this.response = result;
-        this.category_name = this.response['category_name'];
-        this.category_status = this.response['category_status'];
+        this.response = result['result'];
+        this.districtName = this.response['districtName'];
+        this.seletedProvinceid = this.response['province_id'];
+      });
+
+      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.province = result['result'];
       });
   }
 
   onSubmit(data: any){
     if(data.category_name!=''){
-      this.http.put(environment.baseUrl+'/user/updatecategory/'+ this.categoryid, data, {observe: 'response'})
+      this.http.put(environment.baseUrl+'/district/updateDistrictById?id='+ this.districtid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){

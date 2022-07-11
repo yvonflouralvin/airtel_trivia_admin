@@ -16,14 +16,14 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let category of response">
-                                <td class="text-center">{{category.id}}</td>
-                                <td class="text-center">{{category.category_name}}</td>
+                            <tr *ngFor="let district of response">
+                                <td class="text-center">{{district.id}}</td>
+                                <td class="text-center">{{district.districtName}}</td>
                                 <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
                                 <td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
                                 <td class="text-center">
-                                    <button class="btn-warning" [routerLink]="['/update-category/' +category.id]">Edit</button> | 
-                                    <button class="btn-danger" type="button" mat-raised-button (click)="districtDelete(category.id)">Delete</button> 
+                                    <button class="btn-warning" [routerLink]="['/update-district/' +district.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="districtDelete(district.id)">Delete</button> 
                                 </td>
                             </tr>
                         </tbody>

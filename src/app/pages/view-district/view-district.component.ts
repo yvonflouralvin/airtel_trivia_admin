@@ -16,7 +16,7 @@ export class ViewDistrictComponent implements OnInit {
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/user/getcategory')
+    this.http.get(environment.baseUrl+'/district/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];
@@ -24,7 +24,7 @@ export class ViewDistrictComponent implements OnInit {
   }
 
   getCategory(){
-    this.http.get(environment.baseUrl+'/user/getcategory')
+    this.http.get(environment.baseUrl+'/district/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];
@@ -50,7 +50,7 @@ export class ViewDistrictComponent implements OnInit {
   }).then(
     (isConfirm) => {
     if (isConfirm.value){
-      this.http.delete(environment.baseUrl+'/user/deletecategory/'+id,{observe: 'response'})
+      this.http.delete(environment.baseUrl+'/district/deleteDistrictById?id='+id,{observe: 'response'})
     .subscribe((response)=>{
       console.log(response.status);
       if(response.status == 200){
