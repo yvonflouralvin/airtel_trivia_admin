@@ -17,14 +17,23 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Province</label>
-                  <input type="text" class="form-control" [ngModel]="province" id="province" name="province" ngModel>
+                    <label>Select Province</label>
+                    <select class="form-control" [ngModel]="province" id="provinceId" name="provinceId" ngModel>
+                      <option selected disabled>Choose Province</option>
+                      <option *ngFor="let item of province ;index as i" [selected]="item.id == Selectedprovince"
+                        value="{{item.id}}">{{item.provinceName}}</option>
+                    </select>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>District</label>
-                  <input type="text" class="form-control" [ngModel]="district" id="district" name="district" ngModel>
+                  <label>Select District</label>
+                  <!-- <input type="text" class="form-control" [ngModel]="district" id="district" name="district" ngModel> -->
+                  <select class="form-control" [ngModel]="district" id="districtId" name="districtId" ngModel>
+                    <option selected disabled>Choose District</option>
+                    <option *ngFor="let item of district ;index as i" [selected]="item.id == Selecteddistrict"
+                      value="{{item.id}}">{{item.districtName}}</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -38,7 +47,12 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Commune</label>
-                    <input type="text" class="form-control" [ngModel]="commune" id="commune" name="commune" ngModel>
+                    <!-- <input type="text" class="form-control" [ngModel]="commune" id="commune" name="commune" ngModel> -->
+                    <select class="form-control" [ngModel]="commune" id="communeId" name="communeId" ngModel>
+                      <option selected disabled>Choose Commune</option>
+                      <option *ngFor="let item of commune ;index as i" [selected]="item.id == Selectedcommune"
+                        value="{{item.id}}">{{item.commune}}</option>
+                    </select>
                   </div>
                 </div>
               </div>

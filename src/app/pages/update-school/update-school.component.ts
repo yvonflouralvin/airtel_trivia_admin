@@ -21,6 +21,9 @@ export class UpdateSchoolComponent implements OnInit {
   commune!: any
   schoolheadmaster!: any
   schoolcontact!: any
+  Selectedprovince!: any
+  Selecteddistrict!: any
+  Selectedcommune!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -34,12 +37,31 @@ export class UpdateSchoolComponent implements OnInit {
        console.log(result);
         this.response = result;
         this.schoolname = this.response['schoolname'];
-        this.province = this.response['province'];
-        this.district = this.response['district'];
+        this.Selectedprovince = this.response['province_id'];
+        console.log(this.Selectedprovince);
+        this.Selecteddistrict = this.response['district_id'];
         this.idcode = this.response['idcode'];
-        this.commune = this.response['commune'];
+        this.Selectedcommune = this.response['commune_id'];
         this.schoolheadmaster = this.response['schoolheadmaster'];
         this.schoolcontact = this.response['schoolcontact'];
+      });
+
+      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.province = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/district/getAllDistrict')
+      .subscribe((result)=>{
+      console.log(result);
+      this.district = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      .subscribe((result)=>{
+      console.log(result);
+      this.commune = result['result'];
       });
   }
 

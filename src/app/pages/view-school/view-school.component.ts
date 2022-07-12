@@ -16,7 +16,8 @@ export class ViewSchoolComponent implements OnInit {
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/school/getregister')
+    let body = {"provinceId": [],"districtId":[],"communeId":[]}
+    this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];
@@ -24,7 +25,8 @@ export class ViewSchoolComponent implements OnInit {
   }
 
   getRegisterUser(){
-    this.http.get(environment.baseUrl+'/school/getregister')
+    let body = {"provinceId": [],"districtId":[],"communeId":[]}
+    this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];

@@ -17,28 +17,37 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Province</label>
-                  <input type="text" class="form-control" id="province" name="province" ngModel>
+                  <label>Province Name</label>
+                  <select class="form-control" id="provinceId" name="provinceId" placeholder="d.ff" ngModel>
+                    <option hidden value="" selected disabled>Choose Province</option>
+                    <option *ngFor="let item of province;index as i" value="{{item.id}}">{{item.provinceName}}</option>
+                </select>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>District</label>
-                  <input type="text" class="form-control" id="district" name="district" ngModel>
+                  <label>District Name</label>
+                  <select class="form-control" id="districtId" name="districtId" placeholder="d.ff" ngModel>
+                    <option hidden value="" selected disabled>Choose District</option>
+                    <option *ngFor="let item of district;index as i" value="{{item.id}}">{{item.districtName}}</option>
+                </select>
                 </div>
               </div>
             </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label>School Code</label>
-                    <input type="text" class="form-control" id="idcode" name="idcode" ngModel>
+                    <label>Commune Name</label>
+                    <select class="form-control" id="communeId" name="communeId" placeholder="d.ff" ngModel>
+                      <option hidden value="" selected disabled>Choose Commune</option>
+                      <option *ngFor="let item of commune;index as i" value="{{item.id}}">{{item.commune}}</option>
+                  </select>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label>Commune</label>
-                    <input type="text" class="form-control" id="commune" name="commune" ngModel>
+                    <label>School Code</label>
+                    <input type="text" class="form-control" id="idcode" name="idcode" ngModel>
                   </div>
                 </div>
               </div>

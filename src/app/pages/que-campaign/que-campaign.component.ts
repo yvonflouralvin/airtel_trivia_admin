@@ -14,6 +14,8 @@ export class QueCampaignComponent implements OnInit {
 
   response: any
   campcode: any
+  totalque!: any
+  countQue!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
@@ -44,6 +46,19 @@ export class QueCampaignComponent implements OnInit {
     .subscribe((result)=>{
     console.log(result);
     this.campcode = result['result'];
+    });
+  }
+
+  selectCampaign(e:any){
+    console.log(e.target.value);
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+e.target.value)
+    .subscribe((result)=>{
+    console.log(result);
+    this.totalque = result['totalCount']['campaignsQuestions'].length;
+    console.log(this.totalque);
+    this.countQue = this.totalque+1;
+    Swal.fire('Question No.'+ this.countQue +' To Be Added!');
+    //this.campcode = result['result'];
     });
   }
 }

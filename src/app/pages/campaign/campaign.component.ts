@@ -32,15 +32,24 @@ export class CampaignComponent implements OnInit {
   districtArray: any[];
   communeArray: any[];
   //dropdownSettings = {};
+  provinceId: any[];
+  districtId: any[];
+  communeId: any[];
+
 
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/school/getregister')
-      .subscribe((result)=>{
-      console.log(result);
-      this.school = result['result'];
-      });
+
+     //this.onProvinceSelect();
+
+    // let body = {"provinceId": [this.provinceId],"districtId":[this.districtId],"communeId":[this.communeId]}
+    // console.log(body);
+    // this.http.post(environment.baseUrl+'/school/getregister', body)
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.school = result['result'];
+    //   });
 
 
       this.http.get(environment.baseUrl+'/user/allclasses')
@@ -55,7 +64,7 @@ export class CampaignComponent implements OnInit {
       this.province = result['result'];
       });
 
-      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      this.http.get(environment.baseUrl+'/district/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
       this.district = result['result'];
@@ -132,10 +141,42 @@ export class CampaignComponent implements OnInit {
   }
 
   onItemSelect(item: any) {
-    console.log(item);
+    console.log(item['id']);
+    // let body = {"provinceId": [item['id']],"districtId":[item['id']],"communeId":[item['id']]}
+    // console.log(body);
+    // this.http.post(environment.baseUrl+'/school/getregister', body)
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.school = result['result'];
+    //   });
   }
   onSelectAll(items: any) {
     console.log(items);
+  }
+
+  onProvinceSelect(provinceid: any) {
+    console.log(provinceid['id']);
+    this.provinceId = provinceid['id'];
+  }
+
+  onDistrictSelect(districtid: any) {
+    console.log(districtid['id']);
+    this.districtId = districtid['id'];
+  }
+
+  onCommuneSelect(communeid: any) {
+    console.log(communeid['id']);
+    this.communeId = communeid['id'];
+  }
+
+  chooseSchool(){
+     let body = {"provinceId": [this.provinceId],"districtId":[this.districtId],"communeId":[this.communeId]}
+    console.log(body);
+    this.http.post(environment.baseUrl+'/school/getregister', body)
+      .subscribe((result)=>{
+      console.log(result);
+      this.school = result['result'];
+      });
   }
 
   onSubmit(data: any){

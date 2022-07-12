@@ -4,6 +4,7 @@ import { environment } from 'environments/environment';
 import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
+//import { IDropdownSettings } from 'ng-multiselect-dropdown';
 
 @Component({
   selector: 'app-school',
@@ -11,11 +12,75 @@ import { ActivatedRoute, Router} from '@angular/router';
   styleUrls: ['./school.component.css']
 })
 export class SchoolComponent implements OnInit {
+  // provincedropdownSettings:IDropdownSettings;
+  // districtdropdownSettings:IDropdownSettings;
+  // communedropdownSettings:IDropdownSettings;
+  province: any= [];
+  district: any= [];
+  commune: any= [];
+  // provinceArray: any[];
+  // districtArray: any[];
+  // communeArray: any[];
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
+
+    this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.province = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/district/getAllDistrict')
+      .subscribe((result)=>{
+      console.log(result);
+      this.district = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      .subscribe((result)=>{
+      console.log(result);
+      this.commune = result['result'];
+      });
+
+    // this.provincedropdownSettings = {
+    //   singleSelection: false,
+    //   idField: 'id',
+    //   textField: 'provinceName',
+    //   selectAllText: 'Select All',
+    //   unSelectAllText: 'UnSelect All',
+    //   itemsShowLimit: 3,
+    //   allowSearchFilter: true
+    // };
+
+    // this.districtdropdownSettings = {
+    //   singleSelection: false,
+    //   idField: 'id',
+    //   textField: 'districtName',
+    //   selectAllText: 'Select All',
+    //   unSelectAllText: 'UnSelect All',
+    //   itemsShowLimit: 3,
+    //   allowSearchFilter: true
+    // };
+
+    // this.communedropdownSettings = {
+    //   singleSelection: false,
+    //   idField: 'id',
+    //   textField: 'commune',
+    //   selectAllText: 'Select All',
+    //   unSelectAllText: 'UnSelect All',
+    //   itemsShowLimit: 3,
+    //   allowSearchFilter: true
+    // };
   }
+
+  // onItemSelect(item: any) {
+  //   console.log(item);
+  // }
+  // onSelectAll(items: any) {
+  //   console.log(items);
+  // }
 
   onSubmit(data: any){
     if(data.schoolname!='' && data.schoolheadmaster!='' && data.schoolcontact!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= ''){
@@ -24,7 +89,7 @@ export class SchoolComponent implements OnInit {
     console.log(response);
     if(response.status==200){
       Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-      this.router.navigate(['view-school']);
+      //this.router.navigate(['view-school']);
     }
     else{
       Swal.fire('something went wrong');

@@ -28,6 +28,64 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
+                  <label>Province Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Province'"
+                    [settings]="provincedropdownSettings"
+                    [data]="province"
+                    [(ngModel)]="provinceArray"
+                    name="provinceArray"
+                    (onSelect)="onProvinceSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                  >
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>District Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose District'"
+                    [settings]="districtdropdownSettings"
+                    [data]="district"
+                    [(ngModel)]="districtArray"
+                    name="districtArray"
+                    (onSelect)="onDistrictSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                  >
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Commune Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Commune'"
+                    [settings]="communedropdownSettings"
+                    [data]="commune"
+                    [(ngModel)]="communeArray"
+                    name="communeArray"
+                    (onSelect)="onCommuneSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                  >
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Date</label>
+                  <!-- <mat-form-field> -->
+                    <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
+                    <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
+                    <mat-datepicker #date></mat-datepicker>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
                   <label>School Name</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose School'"
@@ -37,6 +95,7 @@
                     name="schoolArray"
                     (onSelect)="onItemSelect($event)"
                     (onSelectAll)="onSelectAll($event)"
+                    (click)="chooseSchool()"
                   >
                   </ng-multiselect-dropdown>
                 </div>
@@ -57,65 +116,6 @@
                 </div>
               </div>
             </div>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label>Province Name</label>
-                  <ng-multiselect-dropdown
-                    [placeholder]="'Choose Province'"
-                    [settings]="provincedropdownSettings"
-                    [data]="province"
-                    [(ngModel)]="provinceArray"
-                    name="schoolArray"
-                    (onSelect)="onItemSelect($event)"
-                    (onSelectAll)="onSelectAll($event)"
-                  >
-                  </ng-multiselect-dropdown>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label>District Name</label>
-                  <ng-multiselect-dropdown
-                    [placeholder]="'Choose District'"
-                    [settings]="districtdropdownSettings"
-                    [data]="district"
-                    [(ngModel)]="districtArray"
-                    name="classArray"
-                    (onSelect)="onItemSelect($event)"
-                    (onSelectAll)="onSelectAll($event)"
-                  >
-                  </ng-multiselect-dropdown>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label>Commune Name</label>
-                  <ng-multiselect-dropdown
-                    [placeholder]="'Choose Commune'"
-                    [settings]="communedropdownSettings"
-                    [data]="commune"
-                    [(ngModel)]="communeArray"
-                    name="classArray"
-                    (onSelect)="onItemSelect($event)"
-                    (onSelectAll)="onSelectAll($event)"
-                  >
-                  </ng-multiselect-dropdown>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label>Date</label>
-                  <!-- <mat-form-field> -->
-                    <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
-                    <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
-                    <mat-datepicker #date></mat-datepicker>
-                </div>
-              </div>
-            </div>
-
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
