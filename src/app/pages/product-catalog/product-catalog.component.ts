@@ -132,7 +132,9 @@ export class ProductCatalogComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       //this.router.navigate(['view-poll-question/'+this.campaign_code]);
-      location.reload();
+      //location.reload();
+      Swal.fire('Thankyou! Quiz Completed!');
+      this.router.navigate(['view-campaign']);
       });
   }
 
