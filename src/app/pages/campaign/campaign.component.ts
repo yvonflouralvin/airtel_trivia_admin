@@ -157,41 +157,40 @@ export class CampaignComponent implements OnInit {
   }
 
   onProvinceSelect(provinceid: any) {
-    console.log(provinceid['id']);
-    this.provinceId = provinceid['id'];
+    console.log(this.provinceArray);
+    this.provinceId =  _.pluck(this.provinceArray, 'id');
+    console.log(this.provinceId);
+  }
+
+  onProvinceDeSelect(provinceid: any){
+    console.log(this.provinceArray);
+    this.provinceId =  _.pluck(this.provinceArray, 'id');
   }
 
   onDistrictSelect(districtid: any) {
-    console.log(districtid['id']);
-    this.districtId = districtid['id'];
+    console.log(this.districtArray);
+    this.districtId =  _.pluck(this.districtArray, 'id');
+  }
+
+  onDistrictDeSelect(districtid: any){
+    console.log(this.districtArray);
+    this.districtId =  _.pluck(this.districtArray, 'id');
   }
 
   onCommuneSelect(communeid: any) {
-    console.log(communeid['id']);
-    this.communeId = communeid['id'];
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+    // this.Idcommeune = _.where(this.communeId,{});
+     console.log(this.communeId);
   }
 
-  // onProvinceSelect(provinceid: any) {
-  //   console.log(this.provinceArray);
-  //   //this.provinceId =  _.filter(this.provinceArray, function(a) { return a.id; }, []);
-  //   this.provinceId = this.provinceId['id'];
-  //   console.log(this.provinceId);
-  // }
-
-  // onDistrictSelect(districtid: any) {
-  //   console.log(this.districtArray);
-  //   this.districtId = this.districtArray;
-  // }
-
-  // onCommuneSelect(communeid: any) {
-  //   console.log(this.communeArray);
-  //   this.communeId = this.communeArray;
-  //   // this.Idcommeune = _.where(this.communeId,{});
-  //   // console.log(this.Idcommeune);
-  // }
+  onCommuneDeSelect(communeid: any){
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+  }
 
   chooseSchool(){
-     let body = {"provinceId": [this.provinceId],"districtId":[this.districtId],"communeId":[this.communeId]}
+     let body = {"provinceId": this.provinceId,"districtId":this.districtId,"communeId":this.communeId}
     console.log(body);
     this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
