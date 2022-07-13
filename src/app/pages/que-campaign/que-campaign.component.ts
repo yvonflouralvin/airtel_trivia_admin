@@ -58,7 +58,12 @@ export class QueCampaignComponent implements OnInit {
     this.totalque = result['totalCount']['campaignsQuestions'].length;
     console.log(this.totalque);
     this.countQue = this.totalque+1;
-    Swal.fire('Question No.'+ this.countQue +' To Be Added!');
+    if(this.countQue<=5){
+    Swal.fire('Question No.'+ this.countQue +' To Be Added as Normal Question For This Campaign!');
+    }
+    if(this.countQue>5){
+    Swal.fire('Question No.'+ this.countQue +' To Be Added as Bonus Question For This Campaign!');
+    }
     //this.campcode = result['result'];
     });
   }
