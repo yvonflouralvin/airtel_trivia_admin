@@ -148,6 +148,11 @@
       background-color: #4BB543 !important;
       color: #fff !important;
   }
+
+  /* .mat-button-toggle-checked .display{
+    background-color: #ee5711 !important;
+    color: #fff !important;
+  } */
   
   .select-option {
       line-height: 50px !important;
@@ -202,3 +207,8 @@
   /* #question{
     display: none !important;
   } */
+
+  .presenter_screen{
+    background-color: #ed1c24;
+    color: white;
+  }
