@@ -89,7 +89,7 @@ export class SchoolComponent implements OnInit {
     console.log(response);
     if(response.status==200){
       Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-      //this.router.navigate(['view-school']);
+      this.router.navigate(['view-school']);
     }
     else{
       Swal.fire('something went wrong');

@@ -50,7 +50,7 @@ export class ViewCategoryComponent implements OnInit {
   }).then(
     (isConfirm) => {
     if (isConfirm.value){
-      this.http.delete(environment.baseUrl+'/user/deletecategory/'+id,{observe: 'response'})
+      this.http.delete(environment.baseUrl+'/user/deletecategory?id='+id,{observe: 'response'})
     .subscribe((response)=>{
       console.log(response.status);
       if(response.status == 200){

@@ -5,6 +5,7 @@ import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import * as _ from 'underscore';
 
 @Component({
   selector: 'app-campaign',
@@ -36,6 +37,7 @@ export class CampaignComponent implements OnInit {
   districtId: any[];
   communeId: any[];
 
+  Idcommeune!: any
 
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -168,6 +170,25 @@ export class CampaignComponent implements OnInit {
     console.log(communeid['id']);
     this.communeId = communeid['id'];
   }
+
+  // onProvinceSelect(provinceid: any) {
+  //   console.log(this.provinceArray);
+  //   //this.provinceId =  _.filter(this.provinceArray, function(a) { return a.id; }, []);
+  //   this.provinceId = this.provinceId['id'];
+  //   console.log(this.provinceId);
+  // }
+
+  // onDistrictSelect(districtid: any) {
+  //   console.log(this.districtArray);
+  //   this.districtId = this.districtArray;
+  // }
+
+  // onCommuneSelect(communeid: any) {
+  //   console.log(this.communeArray);
+  //   this.communeId = this.communeArray;
+  //   // this.Idcommeune = _.where(this.communeId,{});
+  //   // console.log(this.Idcommeune);
+  // }
 
   chooseSchool(){
      let body = {"provinceId": [this.provinceId],"districtId":[this.districtId],"communeId":[this.communeId]}

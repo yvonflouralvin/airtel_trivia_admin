@@ -35,7 +35,7 @@ export class UpdateCategoryComponent implements OnInit {
 
   onSubmit(data: any){
     if(data.category_name!=''){
-      this.http.put(environment.baseUrl+'/user/updatecategory/'+ this.categoryid, data, {observe: 'response'})
+      this.http.put(environment.baseUrl+'/user/updatecategory?id='+ this.categoryid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){
