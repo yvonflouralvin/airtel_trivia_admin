@@ -60,6 +60,7 @@ import { ViewCommuneComponent } from './pages/view-commune/view-commune.componen
 import { UpdateCommuneComponent } from './pages/update-commune/update-commune.component';
 import { UpdateProvinceComponent } from './pages/update-province/update-province.component';
 import { UpdateDistrictComponent } from './pages/update-district/update-district.component';
+import { BonusComponent } from './pages/bonus/bonus.component';
 
 
 @NgModule({
@@ -102,6 +103,7 @@ import { UpdateDistrictComponent } from './pages/update-district/update-district
     UpdateCommuneComponent,
     UpdateProvinceComponent,
     UpdateDistrictComponent,
+    BonusComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

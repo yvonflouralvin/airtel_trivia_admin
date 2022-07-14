@@ -2,7 +2,7 @@
     <div class="col-md-12">
       <div class="card card-user">
         <div class="card-header">
-          <h5 class="card-title">Update Campaign Questions and Answer</h5>
+          <h1 class="card-title">Update Campaign Questions and Answer</h1>
         </div>
         <div class="card-body">
           <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
@@ -68,12 +68,16 @@
                         </select> -->
                     </div>
                 </div>
-                <!-- <div class="col-md-6">
-                    <div class="form-group">
-                        <label>Date</label>
-                        <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
-                    </div>
-                </div> -->
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Question Type</label>
+                    <!-- <input type="text" class="form-control" id="campaign_question_type" [ngModel]="questionType" name="campaign_question_type" ngModel> -->
+                    <select class="form-control" id="campaign_question_type" name="campaign_question_type" ngModel>
+                      <option selected disabled>Choose Question Type</option>
+                      <option *ngFor="let item of questionType;index as i" [selected]="item.name == selectedQuestionType"  value="{{item.name}}">{{item.name}}</option>
+                  </select>
+                  </div>
+                </div>
               </div>
             <div class="row">
               <div class="update ml-auto mr-auto">

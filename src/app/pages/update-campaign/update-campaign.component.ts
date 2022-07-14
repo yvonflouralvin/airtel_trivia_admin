@@ -22,6 +22,7 @@ export class UpdateCampaignComponent implements OnInit {
   class!: any
   SelectedSchool!: any
   SelectedClass!: any
+  SelectedCategory!: any
 
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -35,6 +36,7 @@ export class UpdateCampaignComponent implements OnInit {
        console.log(result);
        this.SelectedSchool = result['school_id'];
        this.SelectedClass = result['class_id'];
+       this.SelectedCategory = result['add_category_type'];
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
@@ -42,18 +44,18 @@ export class UpdateCampaignComponent implements OnInit {
       // this.response = result;
       });
 
-      this.http.get(environment.baseUrl+'/school/getregister')
-      .subscribe((result)=>{
-      console.log(result);
-      this.school = result['result'];
-      });
+      // this.http.get(environment.baseUrl+'/school/getregister')
+      // .subscribe((result)=>{
+      // console.log(result);
+      // this.school = result['result'];
+      // });
 
 
-      this.http.get(environment.baseUrl+'/user/allclasses')
-      .subscribe((result)=>{
-      console.log(result);
-      this.class = result['result'];
-      });
+      // this.http.get(environment.baseUrl+'/user/allclasses')
+      // .subscribe((result)=>{
+      // console.log(result);
+      // this.class = result['result'];
+      // });
   }
 
   onSubmit(data: any){

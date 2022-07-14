@@ -22,9 +22,10 @@
                         <!-- <app-title [title]="quiz.name" [subtitle]="quiz.description"></app-title> -->
                         <div id="headButtons" >
                             <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >0" (click)="updatePresenter()">Presenter</button>
+                            <!-- <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >5" (click)="updatePresenter()">Bonus Mellus</button> -->
                             <button class="btn btn-warning btn-lg" *ngIf="response.totalCount.presenter=='1' && totalque >0" (click)="quizStart()">Start Quiz</button>
-                            <div *ngIf="totalque == 0" >No Question Available! Please Add Questions</div>
-                            <div *ngIf="response.totalCount.presenter=='2'">THANKYOU! Quiz Completed!</div>
+                            <div *ngIf="totalque == 0" ><h1>No Question Available! Please Add Questions</h1></div>
+                            <div *ngIf="response.totalCount.presenter=='2'"><h1>THANKYOU! Quiz Completed!</h1></div>
                         </div>
                         <div id="question" class="d-flex flex-column question" *ngIf="question.campaign_status==1">
                         <!-- <div > -->

@@ -4,6 +4,7 @@ import { environment } from 'environments/environment';
 import { ActivatedRoute, Router} from '@angular/router';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import {Location} from '@angular/common';
+import { any } from 'underscore';
 
 
 @Component({
@@ -24,6 +25,12 @@ export class UpdateQueCampaignComponent implements OnInit {
   campaign_answer!: any
   date!: any
   campaigns!: any
+  selectedQuestionType!: any
+  questionType = [
+    {name: "Normal"},
+    {name: "Bonus"}
+  ]
+
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -44,6 +51,7 @@ export class UpdateQueCampaignComponent implements OnInit {
         this.campaign_value4 = result['campaign_value4'];
         this.campaign_answer = result['campaign_answer'];
         this.date = result['date'];
+        this.selectedQuestionType = result['campaign_question_type'];
       });
 
       this.http.get(environment.baseUrl+'/user/getcampaign')
