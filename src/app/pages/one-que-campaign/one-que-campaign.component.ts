@@ -1,0 +1,89 @@
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+import { FormControl } from '@angular/forms';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ActivatedRoute, Router} from '@angular/router';
+import * as _ from 'underscore';
+
+@Component({
+  selector: 'app-que-campaign',
+  templateUrl: './one-que-campaign.component.html',
+  styleUrls: ['./one-que-campaign.component.css']
+})
+export class OneQueCampaignComponent implements OnInit {
+
+  quizid: any
+  response: any
+  campcode: any
+  totalque!: any
+  countQue!: any
+  quetionTypeN="Normal";
+  quetionTypeB="Bounus";
+  campName!: any
+  campId!: any
+
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
+   }
+
+  onSubmit(data: any){
+    //data.date = new Date();
+    console.log(data);
+    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!='' && data.campaign_question_type!=''){
+      this.http.post(environment.baseUrl+'/campaign/question', data, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      if(response.status==200){
+        Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
+        //this.router.navigate(['campaign-que-add/'+this.quizid]);
+        window.location.reload();
+      }
+      else{
+        Swal.fire('something went wrong');
+      }
+    });
+  }
+    else{
+      Swal.fire('Please fill all the fields!');
+    }
+}
+
+  ngOnInit(): void {
+
+    //console.log(this.campaign_code);
+
+    this.quizid = this.actRoute.snapshot.params['id'];
+    console.log(this.quizid);
+
+    this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.quizid)
+    .subscribe((result)=>{
+    console.log(result);
+    this.campcode = result;
+    this.campName = this.campcode['campaign_code'];
+    this.campId = this.campcode['id'];
+    console.log(this.campId);
+    //this.campName = _.findWhere(result['result']['campaign_code'], {id: this.quizid})
+    console.log(this.campName);
+    });
+
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.quizid)
+    .subscribe((result)=>{
+    console.log(result);
+    this.totalque = result['totalCount']['campaignsQuestions'].length;
+    console.log(this.totalque);
+    this.countQue = this.totalque+1;
+    });
+
+  }
+
+  // selectCampaign(e:any){
+  //   console.log(e.target.value);
+  //   this.http.get(environment.baseUrl+'/campaign/totaldata?id='+e.target.value)
+  //   .subscribe((result)=>{
+  //   console.log(result);
+  //   this.totalque = result['totalCount']['campaignsQuestions'].length;
+  //   console.log(this.totalque);
+  //   this.countQue = this.totalque+1;
+  //   });
+  // }
+}

@@ -1,0 +1,103 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="card card-user">
+      <div class="card-header">
+        <h1 class="card-title">Add Campaign Questions and Answer</h1>
+      </div>
+      <div class="card-body">
+        <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+          <input type="hidden" class="form-control" [ngModel]="this.countQue" id="counter" name="counter" ngModel>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Campaign</label>
+                <input type="hidden" class="form-control" id="campaign_code" [ngModel]="campId" name="campaign_code" ngModel>
+                <input type="text" class="form-control" id="campaign_name" [ngModel]="campName" name="campaign_name" ngModel>
+                <!-- <select class="form-control" id="campaign_code" name="campaign_code" (change)="selectCampaign($event)" placeholder="d.ff" ngModel>
+                  <option hidden value="" selected disabled>Choose Campaign</option>
+                  <option *ngFor="let item of campcode;index as i" value="{{item.id}}">{{item.campaign_code}}</option>
+              </select> -->
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Questions <label *ngIf="this.countQue<=5">{{this.countQue}}</label><label *ngIf="this.countQue>5">Bonus Mellous</label></label>
+                <input type="text" class="form-control" id="campaign_question" name="campaign_question" ngModel>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Option 1</label>
+                <input type="text" class="form-control" id="campaign_value1" name="campaign_value1" ngModel>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Option 2</label>
+                <input type="text" class="form-control" id="campaign_value2" name="campaign_value2" ngModel>
+              </div>
+            </div>
+          </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Option 3</label>
+                  <input type="text" class="form-control" id="campaign_value3" name="campaign_value3" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Option 4</label>
+                  <input type="text" class="form-control" id="campaign_value4" name="campaign_value4" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Question Type</label>
+                  <input type="text" *ngIf="this.countQue<=5" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeN" name="campaign_question_type" ngModel>
+                  <input type="text" *ngIf="this.countQue>5" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeB" name="campaign_question_type" ngModel>
+                  <!-- <select class="form-control" id="campaign_question_type" name="campaign_question_type" placeholder="d.ff" aria-label="Default select example" ngModel>
+                    <option hidden value="" selected disabled>Select Question Type</option>
+                    <option *ngIf="this.countQue<=5" value="Normal">Normal</option>
+                    <option *ngIf="this.countQue>5" value="Bonus">Bonus</option>
+                </select> -->
+                </div>
+              </div>
+              <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Answer</label>
+                      <select class="form-control" id="campaign_answer" name="campaign_answer" aria-label="Default select example" placeholder="d.ff" ngModel>
+                          <option hidden value="" selected disabled>Select Answer</option>
+                          <option value="1">Option 1</option>
+                          <option value="2">Option 2</option>
+                          <option value="3">Option 3</option>
+                          <option value="4">Option 4</option>
+                      </select>
+                  </div>
+              </div>
+              <!-- <div class="col-md-6">
+                <div class="form-group">
+                  <label>Date</label>
+                    <input class="form-control"  id="date" name="date" matInput [matDatepicker]="picker" ngModel>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </div>
+            </div> -->
+            </div>
+          <div class="row">
+            <div class="update ml-auto mr-auto">
+              <button type="submit" class="btn btn-primary btn-round">Add Question</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+

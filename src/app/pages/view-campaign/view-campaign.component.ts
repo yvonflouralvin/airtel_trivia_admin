@@ -4,6 +4,8 @@ import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { data } from 'jquery';
+import * as _ from 'underscore';
+
 
 @Component({
   selector: 'app-view-campaign',
@@ -13,6 +15,8 @@ import { data } from 'jquery';
 export class ViewCampaignComponent implements OnInit {
 
   response: any=[];
+  cat1: any;
+  cat2: any;
 
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
@@ -21,6 +25,9 @@ export class ViewCampaignComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];
+      // this.cat1 = _.where(result['result'], {add_category_type: " TV show Campaign"});
+      // this.cat2 = _.where(result['result'], {add_category_type: "Inter-School or Inter-Class"});
+      // console.log(this.cat2);
       });
   }
 
@@ -125,6 +132,8 @@ export class ViewCampaignComponent implements OnInit {
      }
    });
  }
+
+
  
 
 }

@@ -33,9 +33,9 @@ export class CampaignComponent implements OnInit {
   districtArray: any[];
   communeArray: any[];
   //dropdownSettings = {};
-  provinceId: any[];
-  districtId: any[];
-  communeId: any[];
+  provinceId=[];
+  districtId=[];
+  communeId=[];
 
   Idcommeune!: any
 
@@ -190,7 +190,7 @@ export class CampaignComponent implements OnInit {
   }
 
   chooseSchool(){
-     let body = {"provinceId": this.provinceId,"districtId":this.districtId,"communeId":this.communeId}
+     let body = {"provinceId": this.provinceId,"districtId": this.districtId,"communeId": this.communeId}
     console.log(body);
     this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{

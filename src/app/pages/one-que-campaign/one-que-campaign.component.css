@@ -1,0 +1,5 @@
+.mat-datepicker-toggle{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -40px;
+}

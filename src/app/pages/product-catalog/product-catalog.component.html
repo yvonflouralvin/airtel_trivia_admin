@@ -7,9 +7,13 @@
                         <h4 class="card-title">Total Question</h4>
                         <h3 style="text-align: center;">{{totalque}}</h3>
                     </div>
-                    <div *ngIf="response.totalCount.presenter=='1' && totalque > 0">
-                        <h1 class="presenter_screen">Presenter Screen Visible</h1>
+                    <div *ngIf="response.totalCount.presenter=='1' && totalque > 0 && response.totalCount.bonus_status == 0">
+                        <h1>Presenter Screen Visible</h1>
                     </div>
+                    <div *ngIf="response.totalCount.presenter=='1' && totalque > 0 && response.totalCount.bonus_status > 0">
+                        <h1>Bonus Screen Visible</h1>
+                    </div>
+
                     <div class="dot"><span>{{display}}</span></div>
                     <div style="background-color: aliceblue;">
                         <h4 class="card-title">Total Attempt Question</h4>
@@ -21,13 +25,12 @@
                     <div class="d-flex flex-column align-items-center">
                         <!-- <app-title [title]="quiz.name" [subtitle]="quiz.description"></app-title> -->
                         <div id="headButtons" >
-                            <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >0" (click)="updatePresenter()">Presenter</button>
-                            <!-- <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >5" (click)="updatePresenter()">Bonus Mellus</button> -->
-                            <button class="btn btn-warning btn-lg" *ngIf="response.totalCount.presenter=='1' && totalque >0" (click)="quizStart()">Start Quiz</button>
+                            <button class="btn btn-success btn-lg" *ngIf="response.totalCount.presenter=='0' && totalque >0 && response.totalCount.bonus_status=='0'" (click)="updatePresenter()">Presenter</button>
+                            <button class="btn btn-warning btn-lg" *ngIf="response.totalCount.presenter=='1' && totalque >0 && response.totalCount.bonus_status=='0'" (click)="quizStart()">Start Quiz</button>
                             <div *ngIf="totalque == 0" ><h1>No Question Available! Please Add Questions</h1></div>
                             <div *ngIf="response.totalCount.presenter=='2'"><h1>THANKYOU! Quiz Completed!</h1></div>
                         </div>
-                        <div id="question" class="d-flex flex-column question" *ngIf="question.campaign_status==1">
+                        <div id="question" class="d-flex flex-column question" *ngIf="(question.campaign_status==1 && response.totalCount.bonus_status!=1)">
                         <!-- <div > -->
                         <div><h1>{{question.campaign_question}}</h1></div>
                         <mat-button-toggle-group class="mat-button-main"  id="addressType" name="addressType" aria-label="Font Style" ngModel>
@@ -37,9 +40,13 @@
                             <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 4}" value="Roots"><p class="select-option">{{question.campaign_value4}}</p></mat-button-toggle>
                         </mat-button-toggle-group>
                         <button id="result" (click)="displayResult()" class="btn btn-dark mx-auto m-4 btn-lg app-bg-light-purple">Display Result</button>
-                        <button id="next" *ngIf="totalque !== this.nextCounter" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button>
+                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter<5" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button>
+                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter==5" (click)="bonusQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Start Bonus Screen</button>
                         <button *ngIf="totalque==this.nextCounter" (click)="stopCampaign()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Stop</button>
                     <!-- </div> -->
+                    </div>
+                    <div *ngIf="question.campaign_status!=1 && response.totalCount.bonus_status==1">
+                        <button class="btn btn-success btn-lg" (click)="updateBonus()">End Bonus Question</button>
                     </div>
                     <!-- <div *ngIf="totalque==queCounter+1">
                         <h1>Thankyou For Playing!</h1>

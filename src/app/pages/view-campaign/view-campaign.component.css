@@ -6,3 +6,8 @@
 .active{
     padding: 2px 9px;
 }
+
+.filter{
+    display: flex;
+    padding: 10px;
+}

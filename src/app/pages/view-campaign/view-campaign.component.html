@@ -4,6 +4,13 @@
            <div class="card">
             <div class="card-header">
                 <h1 class="card-title">Campaign Detail</h1>
+                <div>
+                <select class="filter">
+                    <option selected>All</option>
+                    <option>TV show Campaign</option>
+                    <option>Inter-School or Inter-Class</option>
+                </select>
+                </div>
                 <a routerLink="/add-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign</button></a>
             </div>
             <div class="card-body">
@@ -37,8 +44,8 @@
                                 <td class="text-center">
                                     <!-- <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> |  -->
                                     <button class="btn-danger" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> |
-                                    <a [routerLink]="['/view-poll-question/' +campaign.id]"><button class="btn-info" type="button" mat-raised-button >View</button></a>
-                                    <!-- <a [routerLink]="['/bonus-mellous/' +campaign.id]"><button class="btn-success" type="button" mat-raised-button >Bonus</button></a>  -->
+                                    <a [routerLink]="['/view-poll-question/' +campaign.id]"><button class="btn-info" type="button" mat-raised-button >View</button></a> |
+                                    <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button class="btn-success" type="button" mat-raised-button >Add</button></a> 
                                 </td>
                             </tr>
                         </tbody>

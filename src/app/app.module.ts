@@ -61,6 +61,7 @@ import { UpdateCommuneComponent } from './pages/update-commune/update-commune.co
 import { UpdateProvinceComponent } from './pages/update-province/update-province.component';
 import { UpdateDistrictComponent } from './pages/update-district/update-district.component';
 import { BonusComponent } from './pages/bonus/bonus.component';
+import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campaign.component";
 
 
 @NgModule({
@@ -104,6 +105,7 @@ import { BonusComponent } from './pages/bonus/bonus.component';
     UpdateProvinceComponent,
     UpdateDistrictComponent,
     BonusComponent,
+    OneQueCampaignComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
