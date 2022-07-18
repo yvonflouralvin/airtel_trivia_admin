@@ -11,7 +11,7 @@
     display: flex;
     padding: 8px;
     margin-top: 10px;
-    background: darkblue;
-    color: white;
+    background: #e6e6eb;
+    /* color: white; */
     font-weight: 600;
 }
