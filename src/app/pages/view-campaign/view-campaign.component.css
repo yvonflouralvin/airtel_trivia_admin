@@ -9,5 +9,9 @@
 
 .filter{
     display: flex;
-    padding: 10px;
+    padding: 8px;
+    margin-top: 10px;
+    background: darkblue;
+    color: white;
+    font-weight: 600;
 }
