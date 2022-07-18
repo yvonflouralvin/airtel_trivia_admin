@@ -49,7 +49,7 @@ export class ProductCatalogComponent implements OnInit {
           headElement.style.display = 'none';
           // var questionElement =  document.getElementById("question") as HTMLElement;
           // questionElement.setAttribute ('style', 'display: block !important;');
-          this.timer(6);
+          this.timer(30);
         });
 
        
@@ -104,7 +104,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log(result);
       var resultElement =  document.getElementById("result") as HTMLElement;
     resultElement.style.display = 'none';
-    this.timer(5,1);
+    this.timer(15,1);
       });
     
 
@@ -118,7 +118,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log(response.body['success']);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(6);
+      this.timer(30);
       });
 
   }
@@ -155,7 +155,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log(result);
       //this.nextQue();
       this.campaignDetails();
-      this.timer(5,2);
+      this.timer(10,2);
       this.showBonus();
       });
   }
@@ -166,7 +166,7 @@ export class ProductCatalogComponent implements OnInit {
       .subscribe((result)=>{
         this.activequestion = 0;
         this.campaignDetails();
-        this.timer(6);
+        this.timer(30);
       });
   }
 
