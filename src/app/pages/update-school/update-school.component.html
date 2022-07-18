@@ -18,7 +18,7 @@
               <div class="col-md-6">
                 <div class="form-group">
                     <label>Select Province</label>
-                    <select class="form-control" [ngModel]="province" id="province_id" name="province_id" ngModel>
+                    <select class="form-control" [ngModel]="province" id="province_id" name="province_id">
                       <option selected disabled>Choose Province</option>
                       <option *ngFor="let item of province ;index as i" [selected]="item.id == Selectedprovince"
                         value="{{item.id}}">{{item.provinceName}}</option>
@@ -29,7 +29,7 @@
                 <div class="form-group">
                   <label>Select District</label>
                   <!-- <input type="text" class="form-control" [ngModel]="district" id="district" name="district" ngModel> -->
-                  <select class="form-control" [ngModel]="district" id="district_id" name="district_id" ngModel>
+                  <select class="form-control" [ngModel]="district" id="district_id" name="district_id">
                     <option selected disabled>Choose District</option>
                     <option *ngFor="let item of district ;index as i" [selected]="item.id == Selecteddistrict"
                       value="{{item.id}}">{{item.districtName}}</option>
