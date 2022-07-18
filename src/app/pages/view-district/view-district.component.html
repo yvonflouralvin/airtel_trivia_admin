@@ -12,15 +12,15 @@
                         <thead class="text-primary">
                             <th class="text-center">#</th>
                             <th class="text-center">District Name</th>
-                            <!-- <th class="text-center">Status</th> -->
+                            <th class="text-center">State Name</th>
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let district of response">
                                 <td class="text-center">{{district.id}}</td>
                                 <td class="text-center">{{district.districtName}}</td>
-                                <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
-                                <td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
+                                <td class="text-center">{{district?.province?.provinceName}}</td>
+                                <!--<td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
                                 <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-district/' +district.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="districtDelete(district.id)">Delete</button> 
