@@ -16,7 +16,7 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let province of response">
+                            <tr *ngFor="let province of response | paginate: { itemsPerPage: 10, currentPage: p }">
                                 <td class="text-center">{{province.id}}</td>
                                 <td class="text-center">{{province.provinceName}}</td>
                                 <!-- <td *ngIf="category.category_status == 1" class="text-center"><span class="badge bg-success">Active</span></td>
@@ -28,6 +28,7 @@
                             </tr>
                         </tbody>
                     </table>
+                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
                 </div>
             </div>
            </div>

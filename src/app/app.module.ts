@@ -12,6 +12,7 @@ import {MatRadioModule} from '@angular/material/radio';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 //import { NgCircleProgressModule } from 'ng-circle-progress-day-countdown';
+import {NgxPaginationModule} from 'ngx-pagination';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -126,7 +127,8 @@ import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campai
     MatInputModule,
     MatNativeDateModule,
     MatRadioModule,
-    MatButtonToggleModule
+    MatButtonToggleModule,
+    NgxPaginationModule
     //NotifierModule
   ],
   providers: [],

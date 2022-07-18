@@ -16,7 +16,7 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let class of response">
+                            <tr *ngFor="let class of response | paginate: { itemsPerPage: 10, currentPage: p }">
                                 <td class="text-center">{{class.id}}</td>
                                 <td class="text-center">{{class.class_name}}</td>
                                 <!-- <td *ngIf="class.class_status == 1" class="text-center"><span class="badge bg-success">{{class.class_status}}</span></td>
@@ -28,6 +28,7 @@
                             </tr>
                         </tbody>
                     </table>
+                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
                 </div>
             </div>
            </div>

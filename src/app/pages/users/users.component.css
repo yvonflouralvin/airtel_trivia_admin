@@ -1,0 +1,4 @@
+:host /deep/ .ngx-pagination {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -127,3 +127,8 @@
 .sidebar[data-active-color=warning] .nav li.active > a {
     color: #ed1c24 !important;
 }
+
+:host /deep/ .ngx-pagination {
+    display: flex;
+    justify-content: flex-end;
+}

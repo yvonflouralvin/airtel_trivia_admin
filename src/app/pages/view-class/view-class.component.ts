@@ -12,6 +12,7 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class ViewClassComponent implements OnInit {
 
   response: any= [];
+  p:any;
 
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 

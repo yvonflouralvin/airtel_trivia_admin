@@ -15,3 +15,8 @@
     /* color: white; */
     font-weight: 600;
 }
+
+:host /deep/ .ngx-pagination {
+    display: flex;
+    justify-content: flex-end;
+}

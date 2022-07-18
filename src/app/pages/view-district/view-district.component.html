@@ -16,7 +16,7 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let district of response">
+                            <tr *ngFor="let district of response | paginate: { itemsPerPage: 10, currentPage: p }">
                                 <td class="text-center">{{district.id}}</td>
                                 <td class="text-center">{{district.districtName}}</td>
                                 <td class="text-center">{{district?.province?.provinceName}}</td>
@@ -28,6 +28,7 @@
                             </tr>
                         </tbody>
                     </table>
+                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
                 </div>
             </div>
            </div>

@@ -18,6 +18,7 @@ export class ViewCampaignComponent implements OnInit {
   cat1: any;
   cat2: any;
   catType: any;
+  p: any;
 
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 

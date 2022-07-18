@@ -14,6 +14,7 @@ import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 export class ViewQuestionsComponent implements OnInit {
 
   response: any
+  p:any;
 
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
