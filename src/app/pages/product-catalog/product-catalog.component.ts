@@ -26,6 +26,7 @@ export class ProductCatalogComponent implements OnInit {
   queCounter = 0;
   counter = 1;
   nextCounter!: any
+  bonus=0;
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -85,6 +86,9 @@ export class ProductCatalogComponent implements OnInit {
         else if(type==1){
           this.showNext();
         }
+        else if(type==2){
+          this.showBonus();
+        }
       }
     }, 1000,type);
   }
@@ -126,6 +130,12 @@ export class ProductCatalogComponent implements OnInit {
         // nextElement.style.display = 'block';
   }
 
+  showBonus(){
+    this.bonus=1;
+        // var nextElement = document.getElementById("stop") as HTMLElement;
+        // nextElement.style.display = 'block';
+  }
+
   stopCampaign(){
     let body = {"presenter":"2", "campaignId" : this.campaign_code}
     this.http.put(environment.baseUrl+'/campaign/stopCampaign', body)
@@ -143,8 +153,10 @@ export class ProductCatalogComponent implements OnInit {
     this.http.post(environment.baseUrl+'/campaign/bonus-status?id='+this.campaign_code, body)
       .subscribe((result)=>{
       console.log(result);
+      //this.nextQue();
       this.campaignDetails();
-      this.timer(5,1);
+      this.timer(5,2);
+      this.showBonus();
       });
   }
 
@@ -152,8 +164,9 @@ export class ProductCatalogComponent implements OnInit {
     let body = { "bonusStatus":"3"}
     this.http.post(environment.baseUrl+'/campaign/bonus-status?id='+this.campaign_code, body)
       .subscribe((result)=>{
-      console.log(result);
-      this.nextQue();
+        this.activequestion = 0;
+        this.campaignDetails();
+        this.timer(6);
       });
   }
 

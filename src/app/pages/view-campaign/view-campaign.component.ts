@@ -17,6 +17,7 @@ export class ViewCampaignComponent implements OnInit {
   response: any=[];
   cat1: any;
   cat2: any;
+  catType: any;
 
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
@@ -33,6 +34,16 @@ export class ViewCampaignComponent implements OnInit {
 
   getAllCamp(){
     this.http.get(environment.baseUrl+'/user/getcampaign')
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['result'];
+      });
+  }
+
+  filterChange(e:any){
+    console.log(e.target.value);
+    this.catType = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result'];

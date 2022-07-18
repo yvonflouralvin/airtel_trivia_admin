@@ -17,7 +17,7 @@ export class QueCampaignComponent implements OnInit {
   totalque!: any
   countQue!: any
   quetionTypeN="Normal";
-  quetionTypeB="Bounus";
+  quetionTypeB="Bonus";
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }

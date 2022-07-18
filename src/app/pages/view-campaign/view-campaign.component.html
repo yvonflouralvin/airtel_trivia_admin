@@ -5,7 +5,7 @@
             <div class="card-header">
                 <h1 class="card-title">Campaign Detail</h1>
                 <div>
-                <select class="filter">
+                <select class="filter" (change)="filterChange($event)">
                     <option selected>All</option>
                     <option>TV show Campaign</option>
                     <option>Inter-School or Inter-Class</option>

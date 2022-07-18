@@ -30,7 +30,7 @@
                             <div *ngIf="totalque == 0" ><h1>No Question Available! Please Add Questions</h1></div>
                             <div *ngIf="response.totalCount.presenter=='2'"><h1>THANKYOU! Quiz Completed!</h1></div>
                         </div>
-                        <div id="question" class="d-flex flex-column question" *ngIf="(question.campaign_status==1 && response.totalCount.bonus_status!=1)">
+                        <div id="question" class="d-flex flex-column question" *ngIf="(question && question.campaign_status && question.campaign_status==1 && response.totalCount.bonus_status!=1)">
                         <!-- <div > -->
                         <div><h1>{{question.campaign_question}}</h1></div>
                         <mat-button-toggle-group class="mat-button-main"  id="addressType" name="addressType" aria-label="Font Style" ngModel>
@@ -45,7 +45,7 @@
                         <button *ngIf="totalque==this.nextCounter" (click)="stopCampaign()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Stop</button>
                     <!-- </div> -->
                     </div>
-                    <div *ngIf="question.campaign_status!=1 && response.totalCount.bonus_status==1">
+                    <div id="bonus" *ngIf="response.totalCount.bonus_status==1 && this.bonus==1">
                         <button class="btn btn-success btn-lg" (click)="updateBonus()">End Bonus Question</button>
                     </div>
                     <!-- <div *ngIf="totalque==queCounter+1">
