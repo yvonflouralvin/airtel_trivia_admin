@@ -8,7 +8,8 @@
                 <select class="filter" (change)="filterChange($event)">
                     <option selected>All</option>
                     <option>TV show Campaign</option>
-                    <option>Inter-School or Inter-Class</option>
+                    <option>Inter-School</option>
+                    <option>Inter-Class</option>
                 </select>
                 </div>
                 <a routerLink="/add-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign</button></a>
@@ -28,6 +29,7 @@
                             <th>School Contact</th> -->
                             <th class="text-center">Action</th>
                         </thead>
+                        <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                         <tbody>
                             <tr *ngFor="let campaign of response | paginate: { itemsPerPage: 10, currentPage: p }">
                                 <td class="text-center">{{campaign.id}}</td>

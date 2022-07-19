@@ -13,6 +13,7 @@ import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 //import { NgCircleProgressModule } from 'ng-circle-progress-day-countdown';
 import {NgxPaginationModule} from 'ngx-pagination';
+import { NgxLoaderModule } from '@tusharghoshbd/ngx-loader';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -63,6 +64,7 @@ import { UpdateProvinceComponent } from './pages/update-province/update-province
 import { UpdateDistrictComponent } from './pages/update-district/update-district.component';
 import { BonusComponent } from './pages/bonus/bonus.component';
 import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campaign.component";
+import { LoadingComponent } from "./loading";
 
 
 @NgModule({
@@ -106,7 +108,8 @@ import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campai
     UpdateProvinceComponent,
     UpdateDistrictComponent,
     BonusComponent,
-    OneQueCampaignComponent
+    OneQueCampaignComponent,
+    LoadingComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
@@ -128,7 +131,8 @@ import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campai
     MatNativeDateModule,
     MatRadioModule,
     MatButtonToggleModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    NgxLoaderModule
     //NotifierModule
   ],
   providers: [],

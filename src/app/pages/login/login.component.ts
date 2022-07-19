@@ -21,13 +21,13 @@ export class LoginComponent implements OnInit {
   //   if(data.email!='' && data.password!=''){
   //     this.http.post(environment.baseUrl+'/admin/login', data, {observe: 'response'})
   //     .subscribe((response)=>{
-  //     console.log(response);
+  //     console.log(response.status);
   //     if(response.status==200){
-  //       Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-  //       this.router.navigate(['dashboard']);
+  //       Swal.fire('Thank you...', 'Succesfully Login!', 'success');
+  //       //this.router.navigate(['dashboard']);
   //     }
   //     else{
-  //       Swal.fire('something went wrong');
+  //       Swal.fire('Invalid Email! Please Login With Valid Credentials!');
   //     }
   //   });
   // }

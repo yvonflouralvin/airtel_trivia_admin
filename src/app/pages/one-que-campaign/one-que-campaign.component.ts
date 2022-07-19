@@ -19,9 +19,10 @@ export class OneQueCampaignComponent implements OnInit {
   totalque!: any
   countQue!: any
   quetionTypeN="Normal";
-  quetionTypeB="Bounus";
+  quetionTypeB="Bonus";
   campName!: any
   campId!: any
+  bonusQuestion!: any;
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
@@ -36,7 +37,12 @@ export class OneQueCampaignComponent implements OnInit {
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
         //this.router.navigate(['campaign-que-add/'+this.quizid]);
-        window.location.reload();
+        //window.location.reload();
+        //this.getOneCamp();
+        //this.getQue();
+        this.router.navigateByUrl('/campaign-que-add', { skipLocationChange: true }).then(() => {
+          this.router.navigate(['campaign-que-add/'+this.quizid]);
+      }); 
       }
       else{
         Swal.fire('something went wrong');
@@ -49,7 +55,6 @@ export class OneQueCampaignComponent implements OnInit {
 }
 
   ngOnInit(): void {
-
     //console.log(this.campaign_code);
 
     this.quizid = this.actRoute.snapshot.params['id'];
@@ -72,8 +77,38 @@ export class OneQueCampaignComponent implements OnInit {
     this.totalque = result['totalCount']['campaignsQuestions'].length;
     console.log(this.totalque);
     this.countQue = this.totalque+1;
+    let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
+    this.bonusQuestion = bonusQues.length;
+    console.log(this.bonusQuestion);
+    if(this.bonusQuestion>=1){
+      this.router.navigate(['view-campaign']);
+    }
     });
 
+
+  }
+
+  getOneCamp(){
+    this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.quizid)
+    .subscribe((result)=>{
+    console.log(result);
+    this.campcode = result;
+    this.campName = this.campcode['campaign_code'];
+    this.campId = this.campcode['id'];
+    console.log(this.campId);
+    //this.campName = _.findWhere(result['result']['campaign_code'], {id: this.quizid})
+    console.log(this.campName);
+    });
+  }
+
+  getQue(){
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.quizid)
+    .subscribe((result)=>{
+    console.log(result);
+    this.totalque = result['totalCount']['campaignsQuestions'].length;
+    console.log(this.totalque);
+    this.countQue = this.totalque+1;
+    });
   }
 
   // selectCampaign(e:any){

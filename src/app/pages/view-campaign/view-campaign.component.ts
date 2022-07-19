@@ -20,9 +20,23 @@ export class ViewCampaignComponent implements OnInit {
   catType: any;
   p: any;
 
+  //loader 
+
+  show = false;
+  fullScreen = true;
+  template = ``
+
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
+
+    this.show = true;
+    this.fullScreen = true;
+    this.template = ``
+    setTimeout(() => {
+        this.show = false
+    }, 5000);
+
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);

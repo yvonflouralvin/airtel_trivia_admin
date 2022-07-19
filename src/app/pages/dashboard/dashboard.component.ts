@@ -8,10 +8,17 @@ import { AuthService } from 'app/auth.service';
 @Component({
     selector: 'dashboard-cmp',
     moduleId: module.id,
-    templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['./dashboard.component.css']
 })
 
 export class DashboardComponent implements OnInit{
+
+  users: any= [];
+  questionNornmal: any;
+  questionLive: any;
+  school: any;
+  p:any;
 
   // googlemaps
  // private map: google.maps.Map
@@ -22,7 +29,33 @@ export class DashboardComponent implements OnInit{
   public chartEmail;
   public chartHours;
 
+  constructor(private http:HttpClient) { }
+
     ngOnInit(){
+      this.http.get(environment.baseUrl+'/user/getregister')
+      .subscribe((result)=>{
+      console.log(result);
+      this.users = result['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/user/allquestion')
+      .subscribe((result)=>{
+      console.log(result);
+      this.questionNornmal = result['result'].length;
+      });
+
+      this.http.get(environment.baseUrl+'/campaign/allquestion')
+      .subscribe((result)=>{
+      console.log(result);
+      this.questionLive = result['result'].length;
+      });
+
+      let body = {"provinceId": [],"districtId":[],"communeId":[]}
+    this.http.post(environment.baseUrl+'/school/getregister', body)
+      .subscribe((result)=>{
+      console.log(result);
+      this.school = result['result'].length;
+      });
 
       // Loadingmaps
       // let loader = new Loader({

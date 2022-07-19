@@ -39,6 +39,8 @@ export class CampaignComponent implements OnInit {
 
   Idcommeune!: any
 
+  isLoading = false;
+
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
@@ -66,11 +68,11 @@ export class CampaignComponent implements OnInit {
       this.province = result['result'];
       });
 
-      this.http.get(environment.baseUrl+'/district/getAllDistrict')
-      .subscribe((result)=>{
-      console.log(result);
-      this.district = result['result'];
-      });
+      // this.http.get(environment.baseUrl+'/district/getAllDistrict')
+      // .subscribe((result)=>{
+      // console.log(result);
+      // this.district = result['result'];
+      // });
 
       this.http.get(environment.baseUrl+'/commune/getAllCommune')
       .subscribe((result)=>{
@@ -198,6 +200,24 @@ export class CampaignComponent implements OnInit {
       this.school = result['result'];
       });
   }
+
+  chooseDistrict(){
+    this.http.get(environment.baseUrl+'/district/getAllDistrict?provinceId='+this.provinceId)
+    .subscribe((result)=>{
+    console.log(result);
+    this.district = result['result'];
+    });
+  }
+
+  load() : void {
+    //console.log('gfsahgafdhfahg');
+    this.isLoading = true;
+    setTimeout( () => this.isLoading = false, 2000 );
+  }
+
+  async wait(ms: number): Promise<void> {
+		return new Promise<void>( resolve => setTimeout( resolve, ms) );
+	}
 
   onSubmit(data: any){
     console.log(data);
