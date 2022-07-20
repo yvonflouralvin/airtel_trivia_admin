@@ -35,7 +35,7 @@ export class DashboardComponent implements OnInit{
       this.http.get(environment.baseUrl+'/user/getregister')
       .subscribe((result)=>{
       console.log(result);
-      this.users = result['result'];
+      this.users = result['data'];
       });
 
       this.http.get(environment.baseUrl+'/user/allquestion')

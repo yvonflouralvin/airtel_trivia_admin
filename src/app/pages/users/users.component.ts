@@ -13,15 +13,31 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class UsersComponent implements OnInit {
 
   response: any= [];
-  p:any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any; 
 
   constructor(public user: UserService ,private http:HttpClient) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/user/getregister')
+
+    this.paginationApi(this.p);
+    // this.http.get(environment.baseUrl+'/user/getregister?page='+this.p+'&size='+this.itemsPerPage)
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.response = result['data']['result'];
+    //   this.totalItems = result['data']['totalItems'];
+    //   console.log(this.totalItems);
+    //   });
+  }
+
+  paginationApi(page:any){
+    this.http.get(environment.baseUrl+'/user/getregister?page='+page+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
+      this.totalItems = result['data']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 

@@ -45,7 +45,7 @@
                                 <td>{{question.option3}}</td>
                                 <td>{{question.option4}}</td> -->
                                 <td class="text-center">
-                                    <!-- <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> |  -->
+                                    <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> |
                                     <a [routerLink]="['/view-poll-question/' +campaign.id]"><button class="btn-info" type="button" mat-raised-button >View</button></a> |
                                     <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button class="btn-success" type="button" mat-raised-button >Add</button></a> 

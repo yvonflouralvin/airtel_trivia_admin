@@ -21,7 +21,7 @@
                             <th class="text-center">Date</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let user of response | paginate: { itemsPerPage: 10, currentPage: p }">
+                            <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{user.id}}</td>
                                 <td>{{user.participant_full_name}}</td>
                                 <td>{{user.participant_phone}}</td>
@@ -34,7 +34,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+                    <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
                 </div>
             </div>
            </div>
