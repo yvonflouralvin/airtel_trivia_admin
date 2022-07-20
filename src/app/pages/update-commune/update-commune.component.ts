@@ -34,7 +34,7 @@ export class UpdateCommuneComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.category_name!=''){
+    if(data.commune!=''){
       this.http.put(environment.baseUrl+'/commune/updateCommuneById/'+ this.communeid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

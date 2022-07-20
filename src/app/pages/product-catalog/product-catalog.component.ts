@@ -144,7 +144,10 @@ export class ProductCatalogComponent implements OnInit {
       //this.router.navigate(['view-poll-question/'+this.campaign_code]);
       //location.reload();
       Swal.fire('Thankyou! Quiz Completed!');
-      this.router.navigate(['view-campaign']);
+      //this.router.navigate(['view-campaign']);
+      this.router.navigateByUrl('/view-poll-question', { skipLocationChange: true }).then(() => {
+        this.router.navigate(['view-poll-question/'+this.campaign_code]);
+    });
       });
   }
 

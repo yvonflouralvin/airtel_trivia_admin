@@ -13,7 +13,7 @@ import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 //import { NgCircleProgressModule } from 'ng-circle-progress-day-countdown';
 import {NgxPaginationModule} from 'ngx-pagination';
-import { NgxLoaderModule } from '@tusharghoshbd/ngx-loader';
+//import { NgxLoaderModule } from '@tusharghoshbd/ngx-loader';
 
 import { SidebarModule } from './sidebar/sidebar.module';
 import { FooterModule } from './shared/footer/footer.module';
@@ -132,7 +132,7 @@ import { LoadingComponent } from "./loading";
     MatRadioModule,
     MatButtonToggleModule,
     NgxPaginationModule,
-    NgxLoaderModule
+    //NgxLoaderModule
     //NotifierModule
   ],
   providers: [],
