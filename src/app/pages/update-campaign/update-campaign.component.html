@@ -29,10 +29,21 @@
                 <div class="form-group">
                   <label>Province Name</label>
                   <!-- <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaign_desc" name="campaign_desc" ngModel> -->
-                  <select class="form-control" id="add_category_type" name="add_category_type" ngModel>
+                  <!-- <select class="form-control" id="add_category_type" name="add_category_type" ngModel>
                     <option selected disabled>Choose Province</option>
                     <option *ngFor="let item of categoryType;index as i" [selected]="item.name== SelectedCategory"  value="{{item.name}}">{{item.name}}</option>
-                </select>
+                </select> -->
+                <ng-multiselect-dropdown
+                    [placeholder]="'Choose Province'"
+                    [settings]="provincedropdownSettings"
+                    [data]="province"
+                    [(ngModel)]="provinceArray"
+                    name="provinceArray"
+                    (onSelect)="onProvinceSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (onDeSelect)="onProvinceDeSelect($event)"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
               <div class="col-md-6">

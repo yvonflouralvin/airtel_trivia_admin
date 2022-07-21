@@ -5,6 +5,7 @@ import { ActivatedRoute, Router} from '@angular/router';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import {Location} from '@angular/common';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import * as _ from 'underscore';
 
 @Component({
   selector: 'app-update-campaign',
@@ -12,11 +13,11 @@ import { IDropdownSettings } from 'ng-multiselect-dropdown';
   styleUrls: ['./update-campaign.component.css']
 })
 export class UpdateCampaignComponent implements OnInit {
-  // dropdownSettings:IDropdownSettings;
-  // classdropdownSettings:IDropdownSettings;
-  // provincedropdownSettings:IDropdownSettings;
-  // districtdropdownSettings:IDropdownSettings;
-  // communedropdownSettings:IDropdownSettings;
+  dropdownSettings:IDropdownSettings;
+  classdropdownSettings:IDropdownSettings;
+  provincedropdownSettings:IDropdownSettings;
+  districtdropdownSettings:IDropdownSettings;
+  communedropdownSettings:IDropdownSettings;
 
   school: any= [];
   class: any= [];
@@ -24,15 +25,15 @@ export class UpdateCampaignComponent implements OnInit {
   district: any= [];
   commune: any= [];
 
-  // dropdownList = [];
-  // schoolArray: any[];
-  // classArray: any[];
-  // provinceArray: any[];
-  // districtArray: any[];
-  // communeArray: any[];
-  // provinceId=[];
-  // districtId=[];
-  // communeId=[];
+  dropdownList = [];
+  schoolArray: any[];
+  classArray: any[];
+  provinceArray: any[];
+  districtArray: any[];
+  communeArray: any[];
+  provinceId=[];
+  districtId=[];
+  communeId=[];
 
   response: any
   campaignid: any
@@ -43,6 +44,7 @@ export class UpdateCampaignComponent implements OnInit {
   SelectedSchool!: any
   SelectedClass!: any
   SelectedCategory!: any
+  SelectedProvince = []
   categoryType = [
     {name: "TV Show Campaign"},
     {name: "Inter Class"},
@@ -63,6 +65,8 @@ export class UpdateCampaignComponent implements OnInit {
        this.SelectedClass = result['class_id'];
        this.SelectedCategory = result['add_category_type'];
        console.log(this.SelectedCategory);
+       this.SelectedProvince = result['campaignParticipatedProvinces'];
+       console.log(this.SelectedProvince);
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
@@ -70,74 +74,129 @@ export class UpdateCampaignComponent implements OnInit {
       // this.response = result;
       });
 
-      // this.http.get(environment.baseUrl+'/user/allclasses')
-      // .subscribe((result)=>{
-      // console.log(result);
-      // this.class = result['result'];
-      // });
+      this.http.get(environment.baseUrl+'/user/allclasses')
+      .subscribe((result)=>{
+      console.log(result);
+      this.class = result['result'];
+      });
 
-      // this.http.get(environment.baseUrl+'/province/getAllProvince')
-      // .subscribe((result)=>{
-      // console.log(result);
-      // this.province = result['result'];
-      // });
+      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      .subscribe((result)=>{
+      console.log(result);
+      this.province = result['result'];
+      });
 
-      // this.http.get(environment.baseUrl+'/commune/getAllCommune')
-      // .subscribe((result)=>{
-      // console.log(result);
-      // this.commune = result['result'];
-      // });
+      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      .subscribe((result)=>{
+      console.log(result);
+      this.commune = result['result'];
+      });
 
-      // this.dropdownSettings = {
-      //   singleSelection: false,
-      //   idField: 'id',
-      //   textField: 'schoolname',
-      //   selectAllText: 'Select All',
-      //   unSelectAllText: 'UnSelect All',
-      //   itemsShowLimit: 3,
-      //   allowSearchFilter: true
-      // };
+      this.dropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'schoolname',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
 
-      // this.classdropdownSettings = {
-      //   singleSelection: false,
-      //   idField: 'id',
-      //   textField: 'class_name',
-      //   selectAllText: 'Select All',
-      //   unSelectAllText: 'UnSelect All',
-      //   itemsShowLimit: 3,
-      //   allowSearchFilter: true
-      // };
+      this.classdropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'class_name',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
 
-      // this.provincedropdownSettings = {
-      //   singleSelection: false,
-      //   idField: 'id',
-      //   textField: 'provinceName',
-      //   selectAllText: 'Select All',
-      //   unSelectAllText: 'UnSelect All',
-      //   itemsShowLimit: 3,
-      //   allowSearchFilter: true
-      // };
+      this.provincedropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'provinceName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
 
-      // this.districtdropdownSettings = {
-      //   singleSelection: false,
-      //   idField: 'id',
-      //   textField: 'districtName',
-      //   selectAllText: 'Select All',
-      //   unSelectAllText: 'UnSelect All',
-      //   itemsShowLimit: 3,
-      //   allowSearchFilter: true
-      // };
+      this.districtdropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'districtName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
 
-      // this.communedropdownSettings = {
-      //   singleSelection: false,
-      //   idField: 'id',
-      //   textField: 'commune',
-      //   selectAllText: 'Select All',
-      //   unSelectAllText: 'UnSelect All',
-      //   itemsShowLimit: 3,
-      //   allowSearchFilter: true
-      // };
+      this.communedropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'commune',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
 
+  }
+
+  onSelectAll(items: any) {
+    console.log(items);
+  }
+
+  onProvinceSelect(provinceid: any) {
+    console.log(this.provinceArray);
+    this.provinceId =  _.pluck(this.provinceArray, 'id');
+    console.log(this.provinceId);
+  }
+
+  onProvinceDeSelect(provinceid: any){
+    console.log(this.provinceArray);
+    this.provinceId =  _.pluck(this.provinceArray, 'id');
+  }
+
+  onDistrictSelect(districtid: any) {
+    console.log(this.districtArray);
+    this.districtId =  _.pluck(this.districtArray, 'id');
+  }
+
+  onDistrictDeSelect(districtid: any){
+    console.log(this.districtArray);
+    this.districtId =  _.pluck(this.districtArray, 'id');
+  }
+
+  onCommuneSelect(communeid: any) {
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+    // this.Idcommeune = _.where(this.communeId,{});
+     console.log(this.communeId);
+  }
+
+  onCommuneDeSelect(communeid: any){
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+  }
+
+  chooseSchool(){
+     let body = {"provinceId": this.provinceId,"districtId": this.districtId,"communeId": this.communeId}
+    console.log(body);
+    this.http.post(environment.baseUrl+'/school/getregister', body)
+      .subscribe((result)=>{
+      console.log(result);
+      this.school = result['result'];
+      });
+  }
+
+  chooseDistrict(){
+    this.http.get(environment.baseUrl+'/district/getAllDistrict?provinceId='+this.provinceId)
+    .subscribe((result)=>{
+    console.log(result);
+    this.district = result['result'];
+    });
   }
 
   onSubmit(data: any){
