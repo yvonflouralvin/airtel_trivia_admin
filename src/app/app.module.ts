@@ -65,6 +65,7 @@ import { UpdateDistrictComponent } from './pages/update-district/update-district
 import { BonusComponent } from './pages/bonus/bonus.component';
 import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campaign.component";
 import { LoadingComponent } from "./loading";
+import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campaign.component';
 
 
 @NgModule({
@@ -109,7 +110,8 @@ import { LoadingComponent } from "./loading";
     UpdateDistrictComponent,
     BonusComponent,
     OneQueCampaignComponent,
-    LoadingComponent
+    LoadingComponent,
+    PreviewCampaignComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
