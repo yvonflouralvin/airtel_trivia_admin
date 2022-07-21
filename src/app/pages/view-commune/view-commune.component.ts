@@ -12,15 +12,31 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class ViewCommuneComponent implements OnInit {
 
   response: any= [];
-  p:any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any;
 
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/commune/getAllCommune')
+
+    this.paginationApi(this.p);
+
+    // this.http.get(environment.baseUrl+'/commune/getAllCommune')
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.response = result['result'];
+    //   });
+  }
+
+  paginationApi(page:any){
+    let pages = page-1;
+    this.http.get(environment.baseUrl+'/commune/getAllCommune?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
+      this.totalItems = result['data']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 

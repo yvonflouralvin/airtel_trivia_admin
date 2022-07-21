@@ -12,16 +12,33 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class ViewSchoolComponent implements OnInit {
 
   response: any= [];
-  p:any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any;
 
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
+
+    this.paginationApi(this.p);
+
+    // let body = {"provinceId": [],"districtId":[],"communeId":[]}
+    // this.http.post(environment.baseUrl+'/school/getregister', body)
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.response = result['result'];
+    //   });
+  }
+
+  paginationApi(page:any){
+    let pages = page-1;
     let body = {"provinceId": [],"districtId":[],"communeId":[]}
-    this.http.post(environment.baseUrl+'/school/getregister', body)
+    this.http.post(environment.baseUrl+'/school/getregister?page='+pages+'&size='+this.itemsPerPage, body)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
+      this.totalItems = result['data']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 

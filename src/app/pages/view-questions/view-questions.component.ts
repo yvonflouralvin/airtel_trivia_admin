@@ -14,16 +14,32 @@ import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 export class ViewQuestionsComponent implements OnInit {
 
   response: any
-  p:any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any;
 
   constructor(private http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/user/allquestion')
-    .subscribe((result)=>{
-    console.log(result);
-    this.response = result['result'];
-    });
+
+    this.paginationApi(this.p);
+
+    // this.http.get(environment.baseUrl+'/user/allquestion')
+    // .subscribe((result)=>{
+    // console.log(result);
+    // this.response = result['result'];
+    // });
+  }
+
+  paginationApi(page:any){
+    let pages = page-1;
+    this.http.get(environment.baseUrl+'/user/allquestion?page='+pages+'&size='+this.itemsPerPage)
+      .subscribe((result)=>{
+      console.log(result);
+      this.response = result['data']['result'];
+      this.totalItems = result['data']['totalItems'];
+      console.log(this.totalItems);
+      });
   }
 
   getAllQue(){
