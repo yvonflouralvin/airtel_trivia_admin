@@ -45,6 +45,8 @@ export class UpdateCampaignComponent implements OnInit {
   SelectedClass!: any
   SelectedCategory!: any
   SelectedProvince = []
+  SelectedDistrict = []
+  SelectedCommune = []
   categoryType = [
     {name: "TV Show Campaign"},
     {name: "Inter Class"},
@@ -61,12 +63,21 @@ export class UpdateCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.campaignid)
       .subscribe((result)=>{
        console.log(result);
-       this.SelectedSchool = result['school_id'];
-       this.SelectedClass = result['class_id'];
+       //this.SelectedSchool = result['school_id'];
+       //this.SelectedClass = result['class_id'];
        this.SelectedCategory = result['add_category_type'];
        console.log(this.SelectedCategory);
-       this.SelectedProvince = result['campaignParticipatedProvinces'];
-       console.log(this.SelectedProvince);
+       let province = _.pluck(result['campaignParticipatedProvinces'], 'province');
+       this.SelectedProvince = _.pluck(province, 'provinceName');
+       let district = _.pluck(result['campaignParticipatedDistricts'], 'district');
+       this.SelectedDistrict = _.pluck(district, 'districtName');
+       let commune = _.pluck(result['campaignParticipatedCommunes'], 'commune');
+       this.SelectedCommune = _.pluck(commune, 'commune');
+       let school = _.pluck(result['campaignParticipatedSchools'], 'school');
+       this.SelectedSchool = _.pluck(school, 'schoolName');
+      //  let class = _.pluck(result['campaignParticipatedClasses'], 'class');
+      //  this.SelectedClass = _.pluck(class, 'className');
+       console.log(this.SelectedCommune);
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
@@ -142,6 +153,17 @@ export class UpdateCampaignComponent implements OnInit {
         allowSearchFilter: true
       };
 
+  }
+
+  onItemSelect(item: any) {
+    console.log(item['id']);
+    // let body = {"provinceId": [item['id']],"districtId":[item['id']],"communeId":[item['id']]}
+    // console.log(body);
+    // this.http.post(environment.baseUrl+'/school/getregister', body)
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.school = result['result'];
+    //   });
   }
 
   onSelectAll(items: any) {

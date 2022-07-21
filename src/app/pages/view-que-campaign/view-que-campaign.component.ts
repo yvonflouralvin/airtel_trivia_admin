@@ -12,15 +12,30 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 export class ViewQueCampaignComponent implements OnInit {
 
   response: any= [];
-  p:any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any;
 
   constructor(public http:HttpClient,private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/campaign/allquestion')
+
+    this.paginationApi(this.p);
+    // this.http.get(environment.baseUrl+'/campaign/allquestion')
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.response = result['result'];
+    //   });
+  }
+
+  paginationApi(page:any){
+    let pages = page-1;
+    this.http.get(environment.baseUrl+'/campaign/allquestion?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 
