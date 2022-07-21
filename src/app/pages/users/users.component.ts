@@ -32,7 +32,8 @@ export class UsersComponent implements OnInit {
   }
 
   paginationApi(page:any){
-    this.http.get(environment.baseUrl+'/user/getregister?page='+page+'&size='+this.itemsPerPage)
+    let pages = page-1;
+    this.http.get(environment.baseUrl+'/user/getregister?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['data']['result'];

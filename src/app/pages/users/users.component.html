@@ -23,14 +23,14 @@
                         <tbody>
                             <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{user.id}}</td>
-                                <td>{{user.participant_full_name}}</td>
-                                <td>{{user.participant_phone}}</td>
+                                <td>{{user?.participant_full_name}}</td>
+                                <td>{{user?.participant_phone}}</td>
                                 <!-- <td class="text-center"><img class="product-image-width" src="assets/img/almondlogo.png" alt=""></td> -->
-                                <td class="text-center">{{user.participant_category}}</td>
-                                <td class="text-center">{{user.participant_class}}</td>
-                                <td class="text-center">{{user.code_school}}</td>
+                                <td class="text-center">{{user?.participant_category}}</td>
+                                <td class="text-center">{{user?.participant_class}}</td>
+                                <td class="text-center">{{user?.code_school}}</td>
                                 <!-- <td class="text-center">{{user.}}</td> -->
-                                <td class="text-center">{{user.date}}</td>
+                                <td class="text-center">{{user?.date}}</td>
                             </tr>
                         </tbody>
                     </table>
