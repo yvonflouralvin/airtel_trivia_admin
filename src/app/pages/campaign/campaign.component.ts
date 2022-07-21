@@ -59,13 +59,13 @@ export class CampaignComponent implements OnInit {
       this.http.get(environment.baseUrl+'/user/allclasses')
       .subscribe((result)=>{
       console.log(result);
-      this.class = result['result'];
+      this.class = result['data']['result'];
       });
 
       this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['result'];
+      this.province = result['data']['result'];
       });
 
       // this.http.get(environment.baseUrl+'/district/getAllDistrict')
@@ -77,7 +77,7 @@ export class CampaignComponent implements OnInit {
       this.http.get(environment.baseUrl+'/commune/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
-      this.commune = result['result'];
+      this.commune = result['data']['result'];
       });
 
       // this.dropdownList = [
@@ -197,7 +197,7 @@ export class CampaignComponent implements OnInit {
     this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
       console.log(result);
-      this.school = result['result'];
+      this.school = result['data']['result'];
       });
   }
 
@@ -205,7 +205,7 @@ export class CampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/district/getAllDistrict?provinceId='+this.provinceId)
     .subscribe((result)=>{
     console.log(result);
-    this.district = result['result'];
+    this.district = result['data']['result'];
     });
   }
 

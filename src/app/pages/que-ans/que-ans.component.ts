@@ -44,7 +44,7 @@ export class QueAnsComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcategory')
     .subscribe((result)=>{
     console.log(result);
-    this.categorycode = result['result'];
+    this.categorycode = result['data']['result'];
     });
   }
 }

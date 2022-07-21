@@ -73,11 +73,11 @@ export class UpdateCampaignComponent implements OnInit {
        this.SelectedDistrict = _.pluck(district, 'districtName');
        let commune = _.pluck(result['campaignParticipatedCommunes'], 'commune');
        this.SelectedCommune = _.pluck(commune, 'commune');
-       let school = _.pluck(result['campaignParticipatedSchools'], 'school');
-       this.SelectedSchool = _.pluck(school, 'schoolName');
-      //  let class = _.pluck(result['campaignParticipatedClasses'], 'class');
-      //  this.SelectedClass = _.pluck(class, 'className');
-       console.log(this.SelectedCommune);
+       let classes = _.pluck(result['campaignParticipatedClasses'], 'class');
+       this.SelectedClass = _.pluck(classes, 'class_name');
+       let school = _.pluck(result['campaignsParticipatedSchools'], 'school');
+       this.SelectedSchool = _.pluck(school, 'schoolname');
+       console.log(this.SelectedSchool);
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
@@ -88,19 +88,19 @@ export class UpdateCampaignComponent implements OnInit {
       this.http.get(environment.baseUrl+'/user/allclasses')
       .subscribe((result)=>{
       console.log(result);
-      this.class = result['result'];
+      this.class = result['data']['result'];
       });
 
       this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['result'];
+      this.province = result['data']['result'];
       });
 
       this.http.get(environment.baseUrl+'/commune/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
-      this.commune = result['result'];
+      this.commune = result['data']['result'];
       });
 
       this.dropdownSettings = {
@@ -209,7 +209,7 @@ export class UpdateCampaignComponent implements OnInit {
     this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
       console.log(result);
-      this.school = result['result'];
+      this.school = result['data']['result'];
       });
   }
 
@@ -217,7 +217,7 @@ export class UpdateCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/district/getAllDistrict?provinceId='+this.provinceId)
     .subscribe((result)=>{
     console.log(result);
-    this.district = result['result'];
+    this.district = result['data']['result'];
     });
   }
 
