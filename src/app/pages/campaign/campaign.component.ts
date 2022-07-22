@@ -62,10 +62,10 @@ export class CampaignComponent implements OnInit {
       this.class = result['data']['result'];
       });
 
-      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['data']['result'];
+      this.province = result['result'];
       });
 
       // this.http.get(environment.baseUrl+'/district/getAllDistrict')
@@ -74,7 +74,7 @@ export class CampaignComponent implements OnInit {
       // this.district = result['result'];
       // });
 
-      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
       this.commune = result['data']['result'];
