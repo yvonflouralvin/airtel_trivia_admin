@@ -63,7 +63,7 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
+      this.response = result['data'];
       });
   }
 
@@ -96,7 +96,7 @@ export class ViewCampaignComponent implements OnInit {
       }).then(
         (isConfirm) => {
         if (isConfirm.value){
-          let body = {"campaign_status":"0"}
+          let body = {"campaign_status":"2"}
            this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
           .subscribe((response)=>{
             console.log(response);
