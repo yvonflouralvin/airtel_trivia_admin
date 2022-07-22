@@ -141,6 +141,15 @@ export class ViewCampaignComponent implements OnInit {
     });
   }
 
+  reset(id: any){
+    let body = {"campId" : id}
+    this.http.post(environment.baseUrl+'/reset/campaign', body, {observe: 'response'})
+        .subscribe((response)=>{
+          console.log(response);
+          this.getAllCamp();
+          });
+  }
+
   campaignDelete(id:any){
     Swal.fire({
      title: "Are you sure?",

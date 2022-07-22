@@ -37,7 +37,7 @@
                                 <td class="text-center">{{campaign.campaign_desc}}</td>
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
-                                <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
+                                <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
                                 <td class="text-center">{{campaign.add_category_type}}</td>
                                 <!-- <td class="text-center">{{campaign.class_id}}</td> -->
                                 <td class="text-center">{{campaign.date}}</td>
