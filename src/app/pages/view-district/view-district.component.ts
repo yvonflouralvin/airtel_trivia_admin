@@ -40,11 +40,11 @@ export class ViewDistrictComponent implements OnInit {
   }
 
 
-  getCategory(){
+  getDistrict(){
     this.http.get(environment.baseUrl+'/district/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 
@@ -72,7 +72,7 @@ export class ViewDistrictComponent implements OnInit {
       console.log(response.status);
       if(response.status == 200){
       Swal.fire("Deleted!", "Your data has been deleted.", "success");
-      this.getCategory();
+      this.getDistrict();
       }
       else{
       Swal.fire("Oops!","something went wrong","error");

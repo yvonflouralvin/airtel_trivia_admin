@@ -43,7 +43,7 @@ export class ViewClassComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/allclasses')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 

@@ -43,7 +43,7 @@ export class ViewProvinceComponent implements OnInit {
     this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 

@@ -31,7 +31,7 @@
                         </thead>
                         <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                         <tbody>
-                            <tr *ngFor="let campaign of response | paginate: { itemsPerPage: 10, currentPage: p }">
+                            <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{campaign.id}}</td>
                                 <td class="text-center">{{campaign.campaign_code}}</td>
                                 <td class="text-center">{{campaign.campaign_desc}}</td>
@@ -53,7 +53,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+                    <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
                 </div>
             </div>
            </div>

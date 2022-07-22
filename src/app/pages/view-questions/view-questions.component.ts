@@ -46,7 +46,7 @@ export class ViewQuestionsComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/allquestion')
     .subscribe((result)=>{
     console.log(result);
-    this.response = result['result'];
+    this.response = result['data']['result'];
     });
   }
 

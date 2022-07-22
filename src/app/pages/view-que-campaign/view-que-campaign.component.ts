@@ -43,7 +43,7 @@ export class ViewQueCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/campaign/allquestion')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 

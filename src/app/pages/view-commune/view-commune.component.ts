@@ -40,11 +40,11 @@ export class ViewCommuneComponent implements OnInit {
       });
   }
 
-  getCategory(){
+  getCommune(){
     this.http.get(environment.baseUrl+'/commune/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 
@@ -72,7 +72,7 @@ export class ViewCommuneComponent implements OnInit {
       console.log(response.status);
       if(response.status == 200){
       Swal.fire("Deleted!", "Your data has been deleted.", "success");
-      this.getCategory();
+      this.getCommune();
       }
       else{
       Swal.fire("Oops!","something went wrong","error");
