@@ -43,6 +43,7 @@ import { UpdateProvinceComponent } from 'app/pages/update-province/update-provin
 import { UpdateDistrictComponent } from 'app/pages/update-district/update-district.component';
 import { BonusComponent } from 'app/pages/bonus/bonus.component';
 import { OneQueCampaignComponent } from 'app/pages/one-que-campaign/one-que-campaign.component';
+import { PreviewCampaignComponent } from 'app/pages/preview-campaign/preview-campaign.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -89,5 +90,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-commune', component:ViewCommuneComponent },
     { path: 'update-commune/:id', component:UpdateCommuneComponent },
     { path: 'bonus-mellous/:id', component:BonusComponent },
-    { path: 'campaign-que-add/:id', component:OneQueCampaignComponent }
+    { path: 'campaign-que-add/:id', component:OneQueCampaignComponent },
+    { path: 'preview-campaign/:id', component:PreviewCampaignComponent }
 ];

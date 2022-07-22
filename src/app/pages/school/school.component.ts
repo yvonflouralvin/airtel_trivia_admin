@@ -29,19 +29,19 @@ export class SchoolComponent implements OnInit {
     this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['result'];
+      this.province = result['data']['result'];
       });
 
       this.http.get(environment.baseUrl+'/district/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
-      this.district = result['result'];
+      this.district = result['data']['result'];
       });
 
       this.http.get(environment.baseUrl+'/commune/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
-      this.commune = result['result'];
+      this.commune = result['data']['result'];
       });
 
     // this.provincedropdownSettings = {

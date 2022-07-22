@@ -21,7 +21,7 @@ export class DistrictComponent implements OnInit {
     this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['result'];
+      this.province = result['data']['result'];
       });
   }
 

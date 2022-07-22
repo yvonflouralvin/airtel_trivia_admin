@@ -37,8 +37,13 @@
                     [placeholder]="'Choose Province'"
                     [settings]="provincedropdownSettings"
                     [data]="province"
+<<<<<<< HEAD
                     [(ngModel)]="provinceArray"
                     name="provinceArray",
+=======
+                    [(ngModel)]="SelectedProvince"
+                    name="provinceArray"
+>>>>>>> 05431b8474b3c0271d5917c68551569fd5042f2d
                     (onSelect)="onProvinceSelect($event)"
                     (onSelectAll)="onSelectAll($event)"
                     (onDeSelect)="onProvinceDeSelect($event)"
@@ -49,31 +54,79 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>District Name</label>
-                  <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose District'"
+                    [settings]="districtdropdownSettings"
+                    [data]="district"
+                    [(ngModel)]="SelectedDistrict"
+                    name="districtArray"
+                    (onSelect)="onDistrictSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (onDeSelect)="onDistrictDeSelect($event)"
+                    (click)="chooseDistrict()"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
             </div>
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Desc</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaign_desc" name="campaign_desc" ngModel>
+                  <label>Commune Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Commune'"
+                    [settings]="communedropdownSettings"
+                    [data]="commune"
+                    [(ngModel)]="SelectedCommune"
+                    name="communeArray"
+                    (onSelect)="onCommuneSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (onDeSelect)="onCommuneDeSelect($event)"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Date</label>
-                  <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
+                  <label>School Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose School'"
+                    [settings]="dropdownSettings"
+                    [data]="school"
+                    [(ngModel)]="SelectedSchool"
+                    name="schoolArray"
+                    (onSelect)="onItemSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (click)="chooseSchool()"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
             </div>
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
+                  <label>Class Name</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Class'"
+                    [settings]="classdropdownSettings"
+                    [data]="class"
+                    [(ngModel)]="SelectedClass"
+                    name="classArray"
+                    (onSelect)="onItemSelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                  >
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
                   <label>Campaign Desc</label>
                   <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaign_desc" name="campaign_desc" ngModel>
                 </div>
               </div>
+            </div>
+            <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Date</label>

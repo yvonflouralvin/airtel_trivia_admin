@@ -18,7 +18,9 @@ export class ViewCampaignComponent implements OnInit {
   cat1: any;
   cat2: any;
   catType: any;
-  p: any;
+  p:number=1;
+  itemsPerPage = 10;
+  totalItems : any;
 
   //loader 
 
@@ -30,6 +32,8 @@ export class ViewCampaignComponent implements OnInit {
 
   ngOnInit(): void {
 
+    this.paginationApi(this.p);
+
     // this.show = true;
     // this.fullScreen = true;
     // this.template = ``
@@ -37,13 +41,21 @@ export class ViewCampaignComponent implements OnInit {
     //     this.show = false
     // }, 5000);
 
-    this.http.get(environment.baseUrl+'/user/getcampaign')
+    // this.http.get(environment.baseUrl+'/user/getcampaign')
+    //   .subscribe((result)=>{
+    //   console.log(result);
+    //   this.response = result['result'];
+    //   });
+  }
+
+  paginationApi(page:any){
+    let pages = page-1;
+    this.http.get(environment.baseUrl+'/user/getcampaign?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
-      // this.cat1 = _.where(result['result'], {add_category_type: " TV show Campaign"});
-      // this.cat2 = _.where(result['result'], {add_category_type: "Inter-School or Inter-Class"});
-      // console.log(this.cat2);
+      this.response = result['data']['result'];
+      this.totalItems = result['data']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 
@@ -51,7 +63,7 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 
