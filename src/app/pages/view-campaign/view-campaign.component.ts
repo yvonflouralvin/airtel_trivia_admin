@@ -63,7 +63,7 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['data']['result'];
       });
   }
 
