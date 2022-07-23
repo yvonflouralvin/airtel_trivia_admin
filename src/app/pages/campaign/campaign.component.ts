@@ -56,10 +56,10 @@ export class CampaignComponent implements OnInit {
     //   });
 
 
-      this.http.get(environment.baseUrl+'/user/allclasses')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllClass')
       .subscribe((result)=>{
       console.log(result);
-      this.class = result['data']['result'];
+      this.class = result['result'];
       });
 
       this.http.get(environment.baseUrl+'/fetchListBy/getAllProvince')
@@ -77,7 +77,7 @@ export class CampaignComponent implements OnInit {
       this.http.get(environment.baseUrl+'/fetchListBy/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
-      this.commune = result['data']['result'];
+      this.commune = result['result'];
       });
 
       // this.dropdownList = [
@@ -194,18 +194,18 @@ export class CampaignComponent implements OnInit {
   chooseSchool(){
      let body = {"provinceId": this.provinceId,"districtId": this.districtId,"communeId": this.communeId}
     console.log(body);
-    this.http.post(environment.baseUrl+'/school/getregister', body)
+    this.http.post(environment.baseUrl+'/fetchListBy/getAllSchool', body)
       .subscribe((result)=>{
       console.log(result);
-      this.school = result['data']['result'];
+      this.school = result['result'];
       });
   }
 
   chooseDistrict(){
-    this.http.get(environment.baseUrl+'/district/getAllDistrict?provinceId='+this.provinceId)
+    this.http.get(environment.baseUrl+'/fetchListBy/getAllDistrict?provinceId='+this.provinceId)
     .subscribe((result)=>{
     console.log(result);
-    this.district = result['data']['result'];
+    this.district = result['result'];
     });
   }
 

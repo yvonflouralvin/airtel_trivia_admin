@@ -15,12 +15,20 @@ import * as _ from 'underscore';
 export class ViewCampaignComponent implements OnInit {
 
   response: any=[];
+  responses: any=[];
   cat1: any;
   cat2: any;
   catType: any;
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
+  selectedPage!: any
+
+  //category-type-pagination
+  pp:number=1;
+  itemsPerPages = 10;
+  totalItemss : any;
+  
 
   //loader 
 
@@ -50,7 +58,8 @@ export class ViewCampaignComponent implements OnInit {
 
   paginationApi(page:any){
     let pages = page-1;
-    this.http.get(environment.baseUrl+'/user/getcampaign?page='+pages+'&size='+this.itemsPerPage)
+    this.selectedPage = pages;
+    this.http.get(environment.baseUrl+'/user/getcampaign?page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['data']['result'];
@@ -67,14 +76,23 @@ export class ViewCampaignComponent implements OnInit {
       });
   }
 
+  paginationApifilter(page:any){
+    let pages = page-1;
+  this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType+'&page='+pages+'&size='+this.itemsPerPage)
+    .subscribe((result)=>{
+    console.log(result);
+    this.responses = result['result']['result'];
+    this.totalItemss = result['result']['totalItems'];
+      console.log(this.totalItemss);
+    });
+  }
+
   filterChange(e:any){
+    console.log('filter')
     console.log(e.target.value);
     this.catType = decodeURIComponent(e.target.value);
-    this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType)
-      .subscribe((result)=>{
-      console.log(result);
-      this.response = result['result'];
-      });
+    this.paginationApifilter(this.pp);
+   
   }
 
   statusOne(id: any){

@@ -30,7 +30,7 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
-                        <tbody>
+                        <tbody *ngIf="!this.catType">
                             <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{campaign.id}}</td>
                                 <td class="text-center">{{campaign.campaign_code}}</td>
@@ -52,8 +52,31 @@
                                 </td>
                             </tr>
                         </tbody>
+                        <tbody *ngIf="this.catType">
+                            <tr *ngFor="let campaign of responses | paginate: { itemsPerPage: itemsPerPages, currentPage: pp, totalItems: totalItemss }">
+                                <td class="text-center">{{campaign.id}}</td>
+                                <td class="text-center">{{campaign.campaign_code}}</td>
+                                <td class="text-center">{{campaign.campaign_desc}}</td>
+                                <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
+                                <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
+                                <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
+                                <td class="text-center">{{campaign.add_category_type}}</td>
+                                <!-- <td class="text-center">{{campaign.class_id}}</td> -->
+                                <td class="text-center">{{campaign.date}}</td>
+                                <!--<td>{{question.option3}}</td>
+                                <td>{{question.option3}}</td>
+                                <td>{{question.option4}}</td> -->
+                                <td class="text-center">
+                                    <button class="btn-warning" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button> | 
+                                    <button class="btn-danger" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> |
+                                    <a [routerLink]="['/view-poll-question/' +campaign.id]"><button class="btn-info" type="button" mat-raised-button >View</button></a> |
+                                    <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button class="btn-success" type="button" mat-raised-button >Add</button></a> 
+                                </td>
+                            </tr>
+                        </tbody>
                     </table>
-                    <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
+                    <pagination-controls *ngIf="!this.catType" (pageChange)="paginationApi((p = $event))"></pagination-controls>
+                    <pagination-controls *ngIf="this.catType" (pageChange)="paginationApifilter((pp = $event))"></pagination-controls>
                 </div>
             </div>
            </div>
