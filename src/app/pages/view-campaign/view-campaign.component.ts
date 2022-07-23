@@ -59,20 +59,22 @@ export class ViewCampaignComponent implements OnInit {
   paginationApi(page:any){
     let pages = page-1;
     this.selectedPage = pages;
-    this.http.get(environment.baseUrl+'/user/getcampaign?page='+this.selectedPage+'&size='+this.itemsPerPage)
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All&page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
-      this.totalItems = result['data']['totalItems'];
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
       console.log(this.totalItems);
       });
   }
 
   getAllCamp(){
-    this.http.get(environment.baseUrl+'/user/getcampaign')
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data'];
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 
@@ -184,7 +186,7 @@ export class ViewCampaignComponent implements OnInit {
      .subscribe((response)=>{
        console.log(response.status);
        if(response.status == 200){
-       Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
+       Swal.fire("Deleted!", "Your file has been deleted.", "success");
        this.getAllCamp();
        }
        else{
@@ -193,7 +195,7 @@ export class ViewCampaignComponent implements OnInit {
      })
      }
      else{
-       Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+       Swal.fire("Cancelled", "Your file is safe :)", "error");
      }
    });
  }
