@@ -15,12 +15,20 @@ import * as _ from 'underscore';
 export class ViewCampaignComponent implements OnInit {
 
   response: any=[];
+  responses: any=[];
   cat1: any;
   cat2: any;
   catType: any;
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
+  selectedPage!: any
+
+  //category-type-pagination
+  pp:number=1;
+  itemsPerPages = 10;
+  totalItemss : any;
+  
 
   //loader 
 
@@ -50,31 +58,43 @@ export class ViewCampaignComponent implements OnInit {
 
   paginationApi(page:any){
     let pages = page-1;
-    this.http.get(environment.baseUrl+'/user/getcampaign?page='+pages+'&size='+this.itemsPerPage)
+    this.selectedPage = pages;
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All&page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
-      this.totalItems = result['data']['totalItems'];
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
       console.log(this.totalItems);
       });
   }
 
   getAllCamp(){
-    this.http.get(environment.baseUrl+'/user/getcampaign')
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
+      console.log(this.totalItems);
       });
   }
 
+  paginationApifilter(page:any){
+    let pages = page-1;
+  this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType+'&page='+pages+'&size='+this.itemsPerPage)
+    .subscribe((result)=>{
+    console.log(result);
+    this.responses = result['result']['result'];
+    this.totalItemss = result['result']['totalItems'];
+      console.log(this.totalItemss);
+    });
+  }
+
   filterChange(e:any){
+    console.log('filter')
     console.log(e.target.value);
     this.catType = decodeURIComponent(e.target.value);
-    this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType)
-      .subscribe((result)=>{
-      console.log(result);
-      this.response = result['result'];
-      });
+    this.paginationApifilter(this.pp);
+   
   }
 
   statusOne(id: any){
@@ -96,7 +116,7 @@ export class ViewCampaignComponent implements OnInit {
       }).then(
         (isConfirm) => {
         if (isConfirm.value){
-          let body = {"campaign_status":"0"}
+          let body = {"campaign_status":"2"}
            this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
           .subscribe((response)=>{
             console.log(response);
@@ -141,6 +161,15 @@ export class ViewCampaignComponent implements OnInit {
     });
   }
 
+  reset(id: any){
+    let body = {"campId" : id}
+    this.http.post(environment.baseUrl+'/reset/campaign', body, {observe: 'response'})
+        .subscribe((response)=>{
+          console.log(response);
+          this.getAllCamp();
+          });
+  }
+
   campaignDelete(id:any){
     Swal.fire({
      title: "Are you sure?",
@@ -157,7 +186,7 @@ export class ViewCampaignComponent implements OnInit {
      .subscribe((response)=>{
        console.log(response.status);
        if(response.status == 200){
-       Swal.fire("Deleted!", "Your imaginary file has been deleted.", "success");
+       Swal.fire("Deleted!", "Your file has been deleted.", "success");
        this.getAllCamp();
        }
        else{
@@ -166,7 +195,7 @@ export class ViewCampaignComponent implements OnInit {
      })
      }
      else{
-       Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+       Swal.fire("Cancelled", "Your file is safe :)", "error");
      }
    });
  }
