@@ -20,6 +20,7 @@ import { FooterModule } from './shared/footer/footer.module';
 import { NavbarModule} from './shared/navbar/navbar.module';
 import { FixedPluginModule} from './shared/fixedplugin/fixedplugin.module';
 //import { NotifierModule } from 'angular-notifier';
+import {MatListModule} from '@angular/material/list';
 
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routing';
@@ -134,6 +135,7 @@ import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campa
     MatRadioModule,
     MatButtonToggleModule,
     NgxPaginationModule,
+    MatListModule
     //NgxLoaderModule
     //NotifierModule
   ],
