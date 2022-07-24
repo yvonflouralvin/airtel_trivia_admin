@@ -59,17 +59,26 @@ export class PreviewCampaignComponent implements OnInit {
   category_type: any
 
 
-  // communeType: Commune[] = [
-  //   {
-  //     name: 'Commune-A',
-  //   },
-  //   {
-  //     name: 'Commune-B',
-  //   },
-  //   {
-  //     name: 'Commune-C',
-  //   },
-  // ];
+  id = [
+    {
+      id: '1',
+    },
+    {
+      id: '2',
+    },
+    {
+      id: '3',
+    },
+    {
+      id: '4',
+    },
+    {
+      id: '5',
+    },
+    {
+      id: '6',
+    },
+  ];
 
 
   // provinceType: Province[] = [
