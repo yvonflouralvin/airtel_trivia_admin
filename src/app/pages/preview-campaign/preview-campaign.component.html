@@ -2,13 +2,69 @@
     <div class="row">
         <div class="col-md-12">
             <div class="card">
-                <div class="camp-title"><h1 class="ctitle">{{response.totalCount.campaign_code}}</h1></div>
+                <div class="camp-title"><h1 class="ctitle">{{response.totalCount?.campaign_code}}</h1></div>
                 <div class="card-header">
                 </div>
                 <div class="card-body">
-                    <div class="d-flex flex-column align-items-center">
-                        <div id="headButtons" >
-                            
+                    <div class="d-flex flex-column">
+                        <div>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Commune Name</p>
+                                        <ul class="list-group" *ngFor="let commune of communeType">
+                                            <li class="list-group-item">{{commune?.name}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Province Name</p>
+                                        <ul class="list-group" *ngFor="let province of provinceType">
+                                            <li class="list-group-item">{{province?.name}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">District Name</p>
+                                        <ul class="list-group" *ngFor="let district of districtList">
+                                            <li class="list-group-item">{{district?.name}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-4">
+                                        <p class="text-muted">School Name</p>
+                                        <ul class="list-group" *ngFor="let school of schoolList">
+                                            <li class="list-group-item">{{school?.name}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Class Name</p>
+                                        <ul class="list-group" *ngFor="let class of classList">
+                                            <li class="list-group-item">{{class?.name}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-12">
+                                        <div class="card-body">
+                                            <div class="table-responsive table-bordered">
+                                                <table class="table">
+                                                    <thead class="text-primary">
+                                                        <th class="text-center">#</th>
+                                                        <th class="text-center">Question</th>
+                                                    </thead>
+                                                    <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
+                                                    <tbody>
+                                                        <tr *ngFor="let question of questionList">
+                                                            <td class="text-center">{{question.id}}</td>
+                                                            <td class="text-center">{{question.name}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
