@@ -11,35 +11,46 @@
                             <div class="container">
                                 <div class="row">
                                     <div class="col-md-4">
-                                        <p class="text-muted">Commune Name</p>
-                                        <ul class="list-group" *ngFor="let commune of communeType">
-                                            <li class="list-group-item">{{commune?.name}}</li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-md-4">
                                         <p class="text-muted">Province Name</p>
-                                        <ul class="list-group" *ngFor="let province of provinceType">
-                                            <li class="list-group-item">{{province?.name}}</li>
+                                        <ul class="list-group" *ngFor="let province of SelectedProvince">
+                                            <li class="list-group-item">{{province}}</li>
                                         </ul>
                                     </div>
                                     <div class="col-md-4">
                                         <p class="text-muted">District Name</p>
-                                        <ul class="list-group" *ngFor="let district of districtList">
-                                            <li class="list-group-item">{{district?.name}}</li>
+                                        <ul class="list-group" *ngFor="let district of SelectedDistrict">
+                                            <li class="list-group-item">{{district}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Commune Name</p>
+                                        <ul class="list-group" *ngFor="let commune of SelectedCommune">
+                                            <li class="list-group-item">{{commune}}</li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="row mt-4 mb-4">
                                     <div class="col-md-4">
                                         <p class="text-muted">School Name</p>
-                                        <ul class="list-group" *ngFor="let school of schoolList">
-                                            <li class="list-group-item">{{school?.name}}</li>
+                                        <ul class="list-group" *ngFor="let school of SelectedSchool">
+                                            <li class="list-group-item">{{school}}</li>
                                         </ul>
                                     </div>
                                     <div class="col-md-4">
                                         <p class="text-muted">Class Name</p>
-                                        <ul class="list-group" *ngFor="let class of classList">
-                                            <li class="list-group-item">{{class?.name}}</li>
+                                        <ul class="list-group" *ngFor="let class of SelectedClass">
+                                            <li class="list-group-item">{{class}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Campaign Description</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{campaign_desc}}</li>
+                                        </ul>
+                                        <br/>
+                                        <p class="text-muted">Category Type</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{category_type}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -51,12 +62,14 @@
                                                     <thead class="text-primary">
                                                         <th class="text-center">#</th>
                                                         <th class="text-center">Question</th>
+                                                        <th class="text-center">Type</th>
                                                     </thead>
                                                     <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                                                     <tbody>
-                                                        <tr *ngFor="let question of questionList">
+                                                        <tr *ngFor="let question of question">
                                                             <td class="text-center">{{question.id}}</td>
-                                                            <td class="text-center">{{question.name}}</td>
+                                                            <td class="text-center">{{question.campaign_question}}</td>
+                                                            <td class="text-center">{{question.campaign_question_type}}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
