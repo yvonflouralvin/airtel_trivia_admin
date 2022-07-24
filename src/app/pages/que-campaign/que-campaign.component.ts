@@ -4,6 +4,7 @@ import { environment } from 'environments/environment';
 import { FormControl } from '@angular/forms';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
+import * as _ from 'underscore';
 
 @Component({
   selector: 'app-que-campaign',
@@ -18,6 +19,7 @@ export class QueCampaignComponent implements OnInit {
   countQue!: any
   quetionTypeN="Normal";
   quetionTypeB="Bonus";
+  bonusQuestion!: any;
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
@@ -60,6 +62,12 @@ export class QueCampaignComponent implements OnInit {
     this.totalque = result['totalCount']['campaignsQuestions'].length;
     console.log(this.totalque);
     this.countQue = this.totalque+1;
+    let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
+    this.bonusQuestion = bonusQues.length;
+    console.log(this.bonusQuestion);
+    if(this.bonusQuestion>=1){
+      this.router.navigate(['view-que-campaign']);
+    }
     // if(this.countQue<=5){
     // Swal.fire('Question No.'+ this.countQue +' To Be Added as Normal Question For This Campaign!');
     // }
