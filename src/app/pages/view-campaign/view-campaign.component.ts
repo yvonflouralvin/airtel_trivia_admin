@@ -69,7 +69,7 @@ export class ViewCampaignComponent implements OnInit {
   }
 
   getAllCamp(){
-    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All')
+    this.http.get(environment.baseUrl+'/campaign/category-type?catType=All&page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
       this.response = result['result']['result'];

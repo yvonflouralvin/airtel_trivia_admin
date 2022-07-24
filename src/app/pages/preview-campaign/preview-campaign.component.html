@@ -62,13 +62,17 @@
                                                     <thead class="text-primary">
                                                         <th class="text-center">#</th>
                                                         <th class="text-center">Question</th>
+                                                        <th class="text-center">Options</th>
+                                                        <th class="text-center">Answer</th>
                                                         <th class="text-center">Type</th>
                                                     </thead>
                                                     <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                                                     <tbody>
                                                         <tr *ngFor="let question of question">
-                                                            <td class="text-center">{{question.id}}</td>
+                                                            <td class="text-center">{{question.counter}}</td>
                                                             <td class="text-center">{{question.campaign_question}}</td>
+                                                            <td class="text-center"><p>{{question.campaign_value1}}</p><p>{{question.campaign_value2}}</p><p>{{question.campaign_value3}}</p><p>{{question.campaign_value4}}</p></td>
+                                                            <td class="text-center">{{question.campaign_answer}}</td>
                                                             <td class="text-center">{{question.campaign_question_type}}</td>
                                                         </tr>
                                                     </tbody>
