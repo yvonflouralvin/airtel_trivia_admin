@@ -10,14 +10,15 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Name</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_code" id="campaign_code" name="campaign_code" ngModel>
+                  <input type="hidden" class="form-control" [ngModel]="campaignid" id="campId" name="campId" ngModel>
+                  <input type="text" class="form-control" [ngModel]="campaign_code" id="campaignCode" name="campaignCode" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Add Category Type</label>
                   <!-- <input type="text" class="form-control" [ngModel]="SelectedCategory" id="add_category_type" name="add_category_type" ngModel> -->
-                  <select class="form-control" id="add_category_type" name="add_category_type" ngModel>
+                  <select class="form-control" id="addCategoryType" name="addCategoryType" ngModel>
                     <option selected disabled>Choose Category</option>
                     <option *ngFor="let item of categoryType;index as i" [selected]="item.name== SelectedCategory"  value="{{item.name}}">{{item.name}}</option>
                 </select>
@@ -117,7 +118,7 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Desc</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaign_desc" name="campaign_desc" ngModel>
+                  <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaignDesc" name="campaignDesc" ngModel>
                 </div>
               </div>
             </div>

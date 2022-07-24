@@ -223,7 +223,7 @@ export class UpdateCampaignComponent implements OnInit {
 
   onSubmit(data: any){
     if(data.campaign_code!='' && data.campaign_desc!='' && data.campaign_status!='' && data.date!=""){
-      this.http.put(environment.baseUrl+'/user/updatecampaigns/'+ this.campaignid, data, {observe: 'response'})
+      this.http.put(environment.baseUrl+'/update/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){
