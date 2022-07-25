@@ -58,7 +58,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Answer</label>
-                        <input type="text" class="form-control" [ngModel]="campaign_answer" id="campaign_answer" name="campaign_answer" ngModel>
+                        <!-- <input type="text" class="form-control" [ngModel]="campaign_answer" id="campaign_answer" name="campaign_answer" ngModel> -->
                         <!-- <select class="form-control" [ngModel]="answer_value" id="answer_value" name="answer_value" aria-label="Default select example" ngModel>
                             <option selected disabled>Select Answer</option>
                             <option value="1">Option 1</option>
@@ -66,16 +66,20 @@
                             <option value="3">Option 3</option>
                             <option value="4">Option 4</option>
                         </select> -->
+                        <select class="form-control" id="campaign_answer" name="campaign_answer" [ngModel]="campaign_question_type"  ngModel>
+                      <option selected disabled>Choose Answer</option>
+                      <option *ngFor="let item of options;index as i" [selected]="item.value== campaign_answer"  value="{{item.value}}">{{item.name}}</option>
+                  </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Question Type</label>
-                    <!-- <input type="text" class="form-control" id="campaign_question_type" [ngModel]="questionType" name="campaign_question_type" ngModel> -->
-                    <select class="form-control" id="campaign_question_type" name="campaign_question_type" [ngModel]="campaign_question_type"  ngModel>
+                    <input type="text" class="form-control" id="campaign_question_type" [ngModel]="selectedQuestionType" name="campaign_question_type" ngModel [readonly]="true">
+                    <!-- <select class="form-control" id="campaign_question_type" name="campaign_question_type" [ngModel]="campaign_question_type"  ngModel>
                       <option selected disabled>Choose Question Type</option>
                       <option *ngFor="let item of questionType;index as i" [selected]="item.name == selectedQuestionType"  value="{{item.name}}">{{item.name}}</option>
-                  </select>
+                  </select> -->
                   </div>
                 </div>
               </div>

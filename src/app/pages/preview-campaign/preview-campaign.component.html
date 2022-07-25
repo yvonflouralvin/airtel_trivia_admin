@@ -73,7 +73,10 @@
                                                             <td class="text-center">{{question.counter}}</td>
                                                             <td class="text-center">{{question.campaign_question}}</td>
                                                             <td class="text-center"><p>{{question.campaign_value1}}</p><p>{{question.campaign_value2}}</p><p>{{question.campaign_value3}}</p><p>{{question.campaign_value4}}</p></td>
-                                                            <td class="text-center">{{question.campaign_answer}}</td>
+                                                            <td *ngIf="question.campaign_answer==1" class="text-center">{{question.campaign_value1}}</td>
+                                                            <td *ngIf="question.campaign_answer==2" class="text-center">{{question.campaign_value2}}</td>
+                                                            <td *ngIf="question.campaign_answer==3" class="text-center">{{question.campaign_value3}}</td>
+                                                            <td *ngIf="question.campaign_answer==4" class="text-center">{{question.campaign_value4}}</td>
                                                             <td class="text-center">{{question.campaign_question_type}}</td>
                                                             <td class="text-center"><a [routerLink]="['/update-que-campaign/' +question.id]"><img src="assets/img/pen.svg"></a></td>
                                                         </tr>

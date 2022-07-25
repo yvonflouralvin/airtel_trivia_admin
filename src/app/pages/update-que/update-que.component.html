@@ -11,7 +11,7 @@
                 <div class="form-group">
                   <label>Category</label>
                   <!-- <input type="text" class="form-control" [ngModel]="quiz_code" id="category_id" name="category_id" ngModel> -->
-                  <select class="form-control" id="category_id" name="category_id" ngModel>
+                  <select class="form-control" id="category_id" name="category_id" [ngModel]="selectedCategory" ngModel>
                     <option selected disabled>Choose Category</option>
                     <option *ngFor="let item of categories;index as i" [selected]="item.id == selectedCategory"  value="{{item.id}}">{{item.category_name}}</option>
                 </select>
@@ -58,7 +58,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Answer</label>
-                        <input type="text" class="form-control" [ngModel]="answer_value" id="answer_value" name="answer_value" ngModel>
+                        <!-- <input type="text" class="form-control" [ngModel]="answer_value" id="answer_value" name="answer_value" ngModel> -->
                         <!-- <select class="form-control" [ngModel]="answer_value" id="answer_value" name="answer_value" aria-label="Default select example" ngModel>
                             <option selected disabled>Select Answer</option>
                             <option value="1">Option 1</option>
@@ -66,6 +66,10 @@
                             <option value="3">Option 3</option>
                             <option value="4">Option 4</option>
                         </select> -->
+                        <select class="form-control" id="answer_value" name="answer_value" [ngModel]="answer_value"  ngModel>
+                          <option selected disabled>Choose Answer</option>
+                          <option *ngFor="let item of options;index as i" [selected]="item.value== answer_value"  value="{{item.value}}">{{item.name}}</option>
+                      </select>
                     </div>
                 </div>
               </div>

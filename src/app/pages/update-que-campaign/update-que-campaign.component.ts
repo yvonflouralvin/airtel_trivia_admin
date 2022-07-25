@@ -30,6 +30,12 @@ export class UpdateQueCampaignComponent implements OnInit {
     {name: "Normal"},
     {name: "Bonus"}
   ]
+  options = [
+    {value: "1", name: "Option 1"},
+    {value: "2", name: "Option 2"},
+    {value: "3", name: "Option 3"},
+    {value: "4", name: "Option 4"}
+  ]
   campaign_question_type!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }

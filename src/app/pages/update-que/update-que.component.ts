@@ -24,6 +24,12 @@ export class UpdateQueComponent implements OnInit {
   category_id!: any
   categories!: any
   selectedCategory!: any
+  options = [
+    {value: "1", name: "Option 1"},
+    {value: "2", name: "Option 2"},
+    {value: "3", name: "Option 3"},
+    {value: "4", name: "Option 4"}
+  ]
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -36,20 +42,20 @@ export class UpdateQueComponent implements OnInit {
       .subscribe((result)=>{
        console.log(result);
         //this.response = result;
-        this.selectedCategory = result['category_id'];
+        this.selectedCategory = result['result']['category_id'];
         console.log(this.selectedCategory);
-        this.quiz_question = result['quiz_question'];
-        this.quiz_value1 = result['quiz_value1'];
-        this.quiz_value2 = result['quiz_value2'];
-        this.quiz_value3 = result['quiz_value3'];
-        this.quiz_value4 = result['quiz_value4'];
-        this.answer_value = result['answer_value'];
+        this.quiz_question = result['result']['quiz_question'];
+        this.quiz_value1 = result['result']['quiz_value1'];
+        this.quiz_value2 = result['result']['quiz_value2'];
+        this.quiz_value3 = result['result']['quiz_value3'];
+        this.quiz_value4 = result['result']['quiz_value4'];
+        this.answer_value = result['result']['answer_value'];
       });
 
       this.http.get(environment.baseUrl+'/user/getcategory')
       .subscribe((result)=>{
       console.log(result);
-      this.categories = result['result'];
+      this.categories = result['data']['result'];
       console.log(this.categories);
       });
   }
