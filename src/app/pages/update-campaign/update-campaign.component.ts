@@ -49,8 +49,8 @@ export class UpdateCampaignComponent implements OnInit {
   SelectedCommune = []
   categoryType = [
     {name: "TV Show Campaign"},
-    {name: "Inter Class"},
-    {name: "Inter School"}
+    {name: "Inter-Class"},
+    {name: "Inter-School"}
   ]
   addCategoryType!: any
 
