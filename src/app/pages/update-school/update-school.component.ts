@@ -40,25 +40,27 @@ export class UpdateSchoolComponent implements OnInit {
         this.Selectedprovince = this.response['province_id'];
         console.log(this.Selectedprovince);
         this.Selecteddistrict = this.response['district_id'];
+        console.log(this.Selecteddistrict);
         this.idcode = this.response['idcode'];
         this.Selectedcommune = this.response['commune_id'];
+        console.log(this.Selectedcommune);
         this.schoolheadmaster = this.response['schoolheadmaster'];
         this.schoolcontact = this.response['schoolcontact'];
       });
 
-      this.http.get(environment.baseUrl+'/province/getAllProvince')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
       this.province = result['result'];
       });
 
-      this.http.get(environment.baseUrl+'/district/getAllDistrict')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllDistrict')
       .subscribe((result)=>{
       console.log(result);
       this.district = result['result'];
       });
 
-      this.http.get(environment.baseUrl+'/commune/getAllCommune')
+      this.http.get(environment.baseUrl+'/fetchListBy/getAllCommune')
       .subscribe((result)=>{
       console.log(result);
       this.commune = result['result'];

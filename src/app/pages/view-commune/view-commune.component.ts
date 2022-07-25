@@ -72,7 +72,8 @@ export class ViewCommuneComponent implements OnInit {
       console.log(response.status);
       if(response.status == 200){
       Swal.fire("Deleted!", "Your data has been deleted.", "success");
-      this.getCommune();
+      //this.getCommune();
+      this.paginationApi(this.p);
       }
       else{
       Swal.fire("Oops!","something went wrong","error");

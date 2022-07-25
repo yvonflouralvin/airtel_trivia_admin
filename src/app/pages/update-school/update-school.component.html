@@ -18,7 +18,7 @@
               <div class="col-md-6">
                 <div class="form-group">
                     <label>Select Province</label>
-                    <select class="form-control" [ngModel]="province" id="province_id" name="province_id">
+                    <select class="form-control" [ngModel]="Selectedprovince" id="province_id" name="province_id">
                       <option selected disabled>Choose Province</option>
                       <option *ngFor="let item of province ;index as i" [selected]="item.id == Selectedprovince"
                         value="{{item.id}}">{{item.provinceName}}</option>
@@ -29,7 +29,7 @@
                 <div class="form-group">
                   <label>Select District</label>
                   <!-- <input type="text" class="form-control" [ngModel]="district" id="district" name="district" ngModel> -->
-                  <select class="form-control" [ngModel]="district" id="district_id" name="district_id">
+                  <select class="form-control" [ngModel]="Selecteddistrict" id="district_id" name="district_id">
                     <option selected disabled>Choose District</option>
                     <option *ngFor="let item of district ;index as i" [selected]="item.id == Selecteddistrict"
                       value="{{item.id}}">{{item.districtName}}</option>
@@ -48,7 +48,7 @@
                   <div class="form-group">
                     <label>Commune</label>
                     <!-- <input type="text" class="form-control" [ngModel]="commune" id="commune" name="commune" ngModel> -->
-                    <select class="form-control" [ngModel]="commune" id="commune_id" name="commune_id" ngModel>
+                    <select class="form-control" [ngModel]="Selectedcommune" id="commune_id" name="commune_id" ngModel>
                       <option selected disabled>Choose Commune</option>
                       <option *ngFor="let item of commune ;index as i" [selected]="item.id == Selectedcommune"
                         value="{{item.id}}">{{item.commune}}</option>
