@@ -25,12 +25,12 @@
                             <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{question.id}}</td>
                                 <td class="text-center">{{question?.campaign?.campaign_code}}</td>
-                                <td class="text-center">{{question.campaign_question}}</td>
-                                <td class="text-center">{{question.campaign_value1}}</td>
-                                <td class="text-center">{{question.campaign_value2}}</td>
-                                <td class="text-center">{{question.campaign_value3}}</td>
-                                <td class="text-center">{{question.campaign_value4}}</td>
-                                <td class="text-center">{{question.campaign_answer}}</td>
+                                <td class="text-center">{{question?.campaign_question}}</td>
+                                <td class="text-center">{{question?.campaign_value1}}</td>
+                                <td class="text-center">{{question?.campaign_value2}}</td>
+                                <td class="text-center">{{question?.campaign_value3}}</td>
+                                <td class="text-center">{{question?.campaign_value4}}</td>
+                                <td class="text-center">{{question?.campaign_answer}}</td>
                                 <td *ngIf="question.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Disable</button></td>
                                 <td *ngIf="question.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="question.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive" (click)="statusZero(campaign.id)">Attempted</button></td>

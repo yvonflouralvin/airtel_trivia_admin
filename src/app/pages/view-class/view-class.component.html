@@ -17,8 +17,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let class of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
-                                <td class="text-center">{{class.id}}</td>
-                                <td class="text-center">{{class.class_name}}</td>
+                                <td class="text-center">{{class?.id}}</td>
+                                <td class="text-center">{{class?.class_name}}</td>
                                 <!-- <td *ngIf="class.class_status == 1" class="text-center"><span class="badge bg-success">{{class.class_status}}</span></td>
                                 <td *ngIf="class.class_status == 0" class="text-center"><span class="badge bg-danger">{{class.class_status}}</span></td> -->
                                 <td class="text-center">

@@ -22,14 +22,14 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
-                                <td class="text-center">{{question.id}}</td>
+                                <td class="text-center">{{question?.id}}</td>
                                 <td class="text-center">{{question?.category?.category_name}}</td>
-                                <td class="text-center">{{question.quiz_question}}</td>
-                                <td class="text-center">{{question.quiz_value1}}</td>
-                                <td class="text-center">{{question.quiz_value2}}</td>
-                                <td class="text-center">{{question.quiz_value3}}</td>
-                                <td class="text-center">{{question.quiz_value4}}</td>
-                                <td class="text-center">{{question.answer_value}}</td>
+                                <td class="text-center">{{question?.quiz_question}}</td>
+                                <td class="text-center">{{question?.quiz_value1}}</td>
+                                <td class="text-center">{{question?.quiz_value2}}</td>
+                                <td class="text-center">{{question?.quiz_value3}}</td>
+                                <td class="text-center">{{question?.quiz_value4}}</td>
+                                <td class="text-center">{{question?.answer_value}}</td>
                                 <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-que/' +question.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="quizDelete(question.id)">Delete</button> 

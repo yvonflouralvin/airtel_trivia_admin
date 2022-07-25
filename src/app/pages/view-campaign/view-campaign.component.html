@@ -32,14 +32,14 @@
                         <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                         <tbody *ngIf="!this.catType">
                             <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
-                                <td class="text-center">{{campaign.id}}</td>
-                                <td class="text-center">{{campaign.campaign_code}}</td>
-                                <td class="text-center">{{campaign.campaign_desc}}</td>
+                                <td class="text-center">{{campaign?.id}}</td>
+                                <td class="text-center">{{campaign?.campaign_code}}</td>
+                                <td class="text-center">{{campaign?.campaign_desc}}</td>
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
                                 <td class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
-                                <td class="text-center">{{campaign.add_category_type}}</td>
+                                <td class="text-center">{{campaign?.add_category_type}}</td>
                                 <td class="text-center"><a [routerLink]="['/preview-campaign/' +campaign.id]"><button class="btn-secondary" type="button" mat-raised-button >Preview</button></a></td>
                                 <!--<td>{{question.option3}}</td>
                                 <td>{{question.option3}}</td>
@@ -54,14 +54,14 @@
                         </tbody>
                         <tbody *ngIf="this.catType">
                             <tr *ngFor="let campaign of responses | paginate: { itemsPerPage: itemsPerPages, currentPage: pp, totalItems: totalItemss }">
-                                <td class="text-center">{{campaign.id}}</td>
-                                <td class="text-center">{{campaign.campaign_code}}</td>
-                                <td class="text-center">{{campaign.campaign_desc}}</td>
+                                <td class="text-center">{{campaign?.id}}</td>
+                                <td class="text-center">{{campaign?.campaign_code}}</td>
+                                <td class="text-center">{{campaign?.campaign_desc}}</td>
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
                                 <td class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
-                                <td class="text-center">{{campaign.add_category_type}}</td>
+                                <td class="text-center">{{campaign?.add_category_type}}</td>
                                 <!-- <td class="text-center">{{campaign.class_id}}</td> -->
                                 <td class="text-center">
                                     <a [routerLink]="['/preview-campaign/' +campaign.id]"><button class="btn-secondary" type="button" mat-raised-button >Preview</button></a>

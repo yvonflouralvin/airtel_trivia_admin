@@ -17,8 +17,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let district of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
-                                <td class="text-center">{{district.id}}</td>
-                                <td class="text-center">{{district.districtName}}</td>
+                                <td class="text-center">{{district?.id}}</td>
+                                <td class="text-center">{{district?.districtName}}</td>
                                 <td class="text-center">{{district?.province?.provinceName}}</td>
                                 <!--<td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
                                 <td class="text-center">
