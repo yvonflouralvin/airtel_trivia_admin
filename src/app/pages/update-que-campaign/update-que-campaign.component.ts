@@ -30,7 +30,7 @@ export class UpdateQueCampaignComponent implements OnInit {
     {name: "Normal"},
     {name: "Bonus"}
   ]
-
+  campaign_question_type!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -57,13 +57,13 @@ export class UpdateQueCampaignComponent implements OnInit {
       this.http.get(environment.baseUrl+'/user/getcampaign')
       .subscribe((result)=>{
       console.log(result);
-      this.campaigns = result['result'];
+      this.campaigns = result['data'];
       });
   }
 
   onSubmit(data: any){
     console.log(data);
-    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!= ''){
+    if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!= '' &&data.campaign_question_type!=''){
       this.http.put(environment.baseUrl+'/campaign/updatequestion/'+ this.quizid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
