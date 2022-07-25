@@ -30,7 +30,7 @@
                                 <td class="text-center">{{user?.participant_class}}</td>
                                 <td class="text-center">{{user?.code_school}}</td>
                                 <!-- <td class="text-center">{{user.}}</td> -->
-                                <td class="text-center">{{user?.date}}</td>
+                                <td class="text-center">{{user?.date | date: 'short'}}</td>
                             </tr>
                         </tbody>
                     </table>

@@ -24,7 +24,7 @@ export class UpdateCampaignComponent implements OnInit {
   province: any= [];
   district: any= [];
   commune: any= [];
-
+  classes: any= [];
   dropdownList = [];
   schoolArray: any[];
   classArray: any[];
@@ -52,6 +52,7 @@ export class UpdateCampaignComponent implements OnInit {
     {name: "Inter Class"},
     {name: "Inter School"}
   ]
+  addCategoryType!: any
 
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -67,17 +68,20 @@ export class UpdateCampaignComponent implements OnInit {
        //this.SelectedClass = result['class_id'];
        this.SelectedCategory = result['add_category_type'];
        console.log(this.SelectedCategory);
-       let province = _.pluck(result['campaignParticipatedProvinces'], 'province');
-       this.SelectedProvince = _.pluck(province, 'provinceName');
-       let district = _.pluck(result['campaignParticipatedDistricts'], 'district');
-       this.SelectedDistrict = _.pluck(district, 'districtName');
-       let commune = _.pluck(result['campaignParticipatedCommunes'], 'commune');
-       this.SelectedCommune = _.pluck(commune, 'commune');
-       let classes = _.pluck(result['campaignParticipatedClasses'], 'class');
-       this.SelectedClass = _.pluck(classes, 'class_name');
-       let school = _.pluck(result['campaignsParticipatedSchools'], 'school');
-       this.SelectedSchool = _.pluck(school, 'schoolname');
-       console.log(this.SelectedSchool);
+      //let province = _.pluck(result['campaignParticipatedProvinces'], 'province');
+      //let province = _.where(result['campaignParticipatedProvinces'], {campaign_id: this.campaignid});
+       //this.SelectedProvince = _.pluck(province, 'provinceName');
+       this.SelectedProvince = _.pluck(result['campaignParticipatedProvinces'], 'province');
+       //let district = _.pluck(result['campaignParticipatedDistricts'], 'district');
+       //this.SelectedDistrict = _.pluck(district, 'districtName');
+       this.SelectedDistrict = _.pluck(result['campaignParticipatedDistricts'], 'district');
+       this.SelectedCommune = _.pluck(result['campaignParticipatedCommunes'], 'commune');
+       //this.SelectedCommune = _.pluck(commune, 'commune');
+       this.SelectedClass = _.pluck(result['campaignParticipatedClasses'], 'class');
+       //this.SelectedClass = _.pluck(classes, 'class_name');
+       this.SelectedSchool = _.pluck(result['campaignsParticipatedSchools'], 'school');
+       //this.SelectedSchool = _.pluck(school, 'schoolname');
+       console.log(this.SelectedCommune);
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
@@ -170,37 +174,46 @@ export class UpdateCampaignComponent implements OnInit {
     console.log(items);
   }
 
+  onSchoolDeSelect(provinceid: any){
+    console.log(this.SelectedSchool);
+    this.provinceId =  _.pluck(this.SelectedSchool, 'id');
+  }
+  onClassDeSelect(provinceid: any){
+    console.log(this.SelectedClass);
+    this.provinceId =  _.pluck(this.SelectedClass, 'id');
+  }
+
   onProvinceSelect(provinceid: any) {
-    console.log(this.provinceArray);
-    this.provinceId =  _.pluck(this.provinceArray, 'id');
+    console.log(this.SelectedProvince);
+    this.provinceId =  _.pluck(this.SelectedProvince, 'id');
     console.log(this.provinceId);
   }
 
   onProvinceDeSelect(provinceid: any){
-    console.log(this.provinceArray);
-    this.provinceId =  _.pluck(this.provinceArray, 'id');
+    console.log(this.SelectedProvince);
+    this.provinceId =  _.pluck(this.SelectedProvince, 'id');
   }
 
   onDistrictSelect(districtid: any) {
-    console.log(this.districtArray);
-    this.districtId =  _.pluck(this.districtArray, 'id');
+    console.log(this.SelectedDistrict);
+    this.districtId =  _.pluck(this.SelectedDistrict, 'id');
   }
 
   onDistrictDeSelect(districtid: any){
-    console.log(this.districtArray);
-    this.districtId =  _.pluck(this.districtArray, 'id');
+    console.log(this.SelectedDistrict);
+    this.districtId =  _.pluck(this.SelectedDistrict, 'id');
   }
 
   onCommuneSelect(communeid: any) {
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
+    console.log(this.SelectedCommune);
+    this.communeId =  _.pluck(this.SelectedCommune, 'id');
     // this.Idcommeune = _.where(this.communeId,{});
      console.log(this.communeId);
   }
 
   onCommuneDeSelect(communeid: any){
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
+    console.log(this.SelectedCommune);
+    this.communeId =  _.pluck(this.SelectedCommune, 'id');
   }
 
   chooseSchool(){
@@ -222,7 +235,7 @@ export class UpdateCampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.campaign_code!='' && data.campaign_desc!='' && data.campaign_status!='' && data.date!=""){
+    if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!=""){
       this.http.put(environment.baseUrl+'/update/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
