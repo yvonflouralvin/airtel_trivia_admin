@@ -18,8 +18,8 @@
                         <tbody>
                             <tr *ngFor="let district of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{district?.id}}</td>
-                                <td class="text-center">{{district?.districtName}}</td>
-                                <td class="text-center">{{district?.province?.provinceName}}</td>
+                                <td class="text-center">{{district?.districtName | titlecase}}</td>
+                                <td class="text-center">{{district?.province?.provinceName | titlecase}}</td>
                                 <!--<td *ngIf="category.category_status == 0" class="text-center"><span class="badge bg-danger">Inactive</span></td> -->
                                 <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-district/' +district.id]">Edit</button> | 

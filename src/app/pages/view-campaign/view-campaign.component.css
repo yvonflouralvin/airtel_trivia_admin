@@ -5,6 +5,11 @@
 
 .active{
     padding: 2px 9px;
+    color: white;
+}
+
+.inactive{
+  color: white;
 }
 
 .filter{

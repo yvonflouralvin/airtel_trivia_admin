@@ -11,23 +11,23 @@
                     <table class="table">
                         <thead class="text-primary">
                             <th class="text-center">#</th>
-                            <th class="text-center">School Name</th>
-                            <th class="text-center">School Code</th>
+                            <th class="text-center">Name</th>
+                            <th class="text-center">Code</th>
                             <th class="text-center">Province</th>
                             <th class="text-center">District</th>
                             <th class="text-center">Commune</th>
-                            <th class="text-center">School Head Master</th>
-                            <th class="text-center">School Contact</th>
+                            <th class="text-center">Head Master</th>
+                            <th class="text-center">Contact</th>
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let school of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{school?.id}}</td>
-                                <td class="text-center">{{school?.schoolname?school?.schoolname:null}}</td>
+                                <td class="text-center">{{school?.schoolname?school?.schoolname:null | titlecase}}</td>
                                 <td class="text-center">{{school?.idcode?school?.idcode:null}}</td>
-                                <td class="text-center">{{school?.province?.provinceName?school?.province?.provinceName:null}}</td>
-                                <td class="text-center">{{school?.district?.districtName?school?.district?.districtName:null}}</td>
-                                <td class="text-center">{{school?.commune?.commune?school?.commune.commune:null}}</td>
+                                <td class="text-center">{{school?.province?.provinceName?school?.province?.provinceName:null | titlecase}}</td>
+                                <td class="text-center">{{school?.district?.districtName?school?.district?.districtName:null | titlecase}}</td>
+                                <td class="text-center">{{school?.commune?.commune?school?.commune.commune:null | titlecase}}</td>
                                 <td class="text-center">{{school?.schoolheadmaster?school?.schoolheadmaster:null}}</td>
                                 <td class="text-center">{{school?.schoolcontact?school?.schoolcontact:null}}</td>
                                 <td class="text-center">
