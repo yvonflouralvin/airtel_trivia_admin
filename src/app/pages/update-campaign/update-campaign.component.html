@@ -18,7 +18,7 @@
                 <div class="form-group">
                   <label>Add Category Type</label>
                   <!-- <input type="text" class="form-control" [ngModel]="SelectedCategory" id="add_category_type" name="add_category_type" ngModel> -->
-                  <select class="form-control" id="addCategoryType" name="addCategoryType" [ngModel]="addCategoryType" ngModel>
+                  <select class="form-control" id="addCategoryType" name="addCategoryType" [ngModel]="SelectedCategory" ngModel>
                     <option selected disabled>Choose Category</option>
                     <option *ngFor="let item of categoryType;index as i" [selected]="item.name == SelectedCategory"  value="{{item.name}}">{{item.name}}</option>
                 </select>
@@ -114,13 +114,29 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Date</label>
-                  <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
+                  <label>Teacher Category</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Teacher Category'"
+                    [settings]="teacherCategorydropdownSettings"
+                    [data]="teacherCategory"
+                    [(ngModel)]="teacherCategoryArray"
+                    name="teacherCategoryArray"
+                    (onSelect)="onteacherCategorySelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (onDeSelect)="onteacherCategoryDeSelect($event)"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
             </div>
             <div class="row">
-              <div class="col-md-12">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Campaign Date</label>
+                  <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Desc</label>
                   <input type="text" class="form-control" [ngModel]="campaign_desc" id="campaignDesc" name="campaignDesc" ngModel>

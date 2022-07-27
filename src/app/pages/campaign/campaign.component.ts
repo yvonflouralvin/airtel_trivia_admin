@@ -18,6 +18,7 @@ export class CampaignComponent implements OnInit {
   provincedropdownSettings:IDropdownSettings;
   districtdropdownSettings:IDropdownSettings;
   communedropdownSettings:IDropdownSettings;
+  teacherCategorydropdownSettings:IDropdownSettings;
   notifier: any;
   school: any= [];
   class: any= [];
@@ -32,6 +33,8 @@ export class CampaignComponent implements OnInit {
   provinceArray: any[];
   districtArray: any[];
   communeArray: any[];
+  teacherCategoryArray: any[];
+  teacherCategory!: any
   //dropdownSettings = {};
   provinceId=[];
   districtId=[];
@@ -141,6 +144,16 @@ export class CampaignComponent implements OnInit {
         allowSearchFilter: true
       };
 
+      this.teacherCategorydropdownSettings = {
+        singleSelection: false,
+        idField: 'id',
+        textField: 'commune',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
 
   }
 
@@ -187,6 +200,18 @@ export class CampaignComponent implements OnInit {
   }
 
   onCommuneDeSelect(communeid: any){
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+  }
+
+  onteacherCategorySelect(communeid: any) {
+    console.log(this.communeArray);
+    this.communeId =  _.pluck(this.communeArray, 'id');
+    // this.Idcommeune = _.where(this.communeId,{});
+     console.log(this.communeId);
+  }
+
+  onteacherCategoryDeSelect(communeid: any){
     console.log(this.communeArray);
     this.communeId =  _.pluck(this.communeArray, 'id');
   }

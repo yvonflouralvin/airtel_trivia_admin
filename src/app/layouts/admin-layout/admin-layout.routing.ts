@@ -44,6 +44,9 @@ import { UpdateDistrictComponent } from 'app/pages/update-district/update-distri
 import { BonusComponent } from 'app/pages/bonus/bonus.component';
 import { OneQueCampaignComponent } from 'app/pages/one-que-campaign/one-que-campaign.component';
 import { PreviewCampaignComponent } from 'app/pages/preview-campaign/preview-campaign.component';
+import { TeacherCategoryComponent } from 'app/pages/teacher-category/teacher-category.component';
+import { ViewTeacherCategoryComponent } from 'app/pages/view-teacher-category/view-teacher-category.component';
+import { UpdateTeacherCategoryComponent } from 'app/pages/update-teacher-category/update-teacher-category.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -91,5 +94,8 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'update-commune/:id', component:UpdateCommuneComponent },
     { path: 'bonus-mellous/:id', component:BonusComponent },
     { path: 'campaign-que-add/:id', component:OneQueCampaignComponent },
-    { path: 'preview-campaign/:id', component:PreviewCampaignComponent }
+    { path: 'preview-campaign/:id', component:PreviewCampaignComponent },
+    { path: 'add-teacher-category', component:TeacherCategoryComponent },
+    { path: 'view-teacher-category', component:ViewTeacherCategoryComponent },
+    { path: 'update-teacher-category', component:UpdateTeacherCategoryComponent }
 ];

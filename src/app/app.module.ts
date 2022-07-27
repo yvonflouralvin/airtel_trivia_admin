@@ -67,6 +67,9 @@ import { BonusComponent } from './pages/bonus/bonus.component';
 import { OneQueCampaignComponent } from "./pages/one-que-campaign/one-que-campaign.component";
 import { LoadingComponent } from "./loading";
 import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campaign.component';
+import { TeacherCategoryComponent } from './pages/teacher-category/teacher-category.component';
+import { ViewTeacherCategoryComponent } from './pages/view-teacher-category/view-teacher-category.component';
+import { UpdateTeacherCategoryComponent } from './pages/update-teacher-category/update-teacher-category.component';
 
 
 @NgModule({
@@ -112,7 +115,10 @@ import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campa
     BonusComponent,
     OneQueCampaignComponent,
     LoadingComponent,
-    PreviewCampaignComponent
+    PreviewCampaignComponent,
+    TeacherCategoryComponent,
+    ViewTeacherCategoryComponent,
+    UpdateTeacherCategoryComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

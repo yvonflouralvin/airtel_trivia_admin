@@ -176,6 +176,18 @@ export class SidebarComponent implements OnInit {
           ]
           },
         { 
+          dropClass: 'fa fa-chevron-down',
+          urlClass: 'hideurl',
+          name: 'Teacher Category',
+          iconClass: 'fa fa-graduation-cap',
+          active: false,
+          url: '',
+          submenu: [
+              { name: 'Add Category', url: '/airtel_trivia_admin/dist/#/add-teacher-category' },
+              { name: 'View Category', url: '/airtel_trivia_admin/dist/#/view-teacher-category' },
+          ]
+          },
+        { 
         dropClass: 'fa fa-chevron-down',
         urlClass: 'hideurl',
         name: 'Category',

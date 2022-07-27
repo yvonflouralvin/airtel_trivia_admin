@@ -1,0 +1,66 @@
+<div class="row">
+    <div class="col-md-12">
+      <div class="card card-user">
+        <div class="card-header">
+          <h1 class="card-title">Add Teacher Category</h1>
+        </div>
+        <div class="card-body">
+          <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Teacher Category</label>
+                  <input type="text" class="form-control" id="class_name" name="class_name" ngModel>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Province</label>
+                  <input type="text" class="form-control" id="province" name="province" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>District</label>
+                  <input type="text" class="form-control" id="district" name="district" ngModel>
+                </div>
+              </div>
+            </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Commune</label>
+                    <input type="text" class="form-control" id="commune" name="commune" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Head Master</label>
+                    <input type="text" class="form-control" id="head_master" name="head_master" ngModel>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>School Contact</label>
+                    <input type="text" class="form-control" id="school_contact" name="school_contact" ngModel>
+                  </div>
+                </div>
+              </div> -->
+            <div class="row">
+              <div class="update ml-auto mr-auto">
+                <button type="submit" class="btn btn-primary btn-round">Add Teacher Category</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+

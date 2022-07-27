@@ -81,11 +81,18 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Date</label>
-                  <!-- <mat-form-field> -->
-                    <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
-                    <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
-                    <mat-datepicker #date></mat-datepicker>
+                  <label>Teacher Category</label>
+                  <ng-multiselect-dropdown
+                    [placeholder]="'Choose Teacher Category'"
+                    [settings]="teacherCategorydropdownSettings"
+                    [data]="teacherCategory"
+                    [(ngModel)]="teacherCategoryArray"
+                    name="teacherCategoryArray"
+                    (onSelect)="onteacherCategorySelect($event)"
+                    (onSelectAll)="onSelectAll($event)"
+                    (onDeSelect)="onteacherCategoryDeSelect($event)"
+                  >
+                  </ng-multiselect-dropdown>
                 </div>
               </div>
             </div>
@@ -123,7 +130,16 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-md-12">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Date</label>
+                  <!-- <mat-form-field> -->
+                    <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
+                    <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
+                    <mat-datepicker #date></mat-datepicker>
+                </div>
+              </div>
+              <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Desc</label>
                   <input type="text" class="form-control" id="campaignDesc" name="campaignDesc" ngModel>

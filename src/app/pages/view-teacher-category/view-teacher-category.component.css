@@ -1,0 +1,9 @@
+.card-header{
+    display: flex;
+    justify-content: space-between;
+}
+
+:host /deep/ .ngx-pagination {
+    display: flex;
+    justify-content: flex-end;
+}
