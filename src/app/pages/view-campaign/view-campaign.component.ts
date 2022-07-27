@@ -19,6 +19,7 @@ export class ViewCampaignComponent implements OnInit {
   cat1: any;
   cat2: any;
   catType: any;
+  campaignStatus!: any
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
@@ -169,6 +170,11 @@ export class ViewCampaignComponent implements OnInit {
           this.getAllCamp();
           });
   }
+
+  // view(id: any){
+  //   this.campaignStatus = _.pluck(this.response, 'campaign_status');
+  //   console.log(this.campaignStatus);
+  // }
 
   campaignDelete(id:any){
     Swal.fire({
