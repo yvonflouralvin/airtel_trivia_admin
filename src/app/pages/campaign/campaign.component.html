@@ -87,10 +87,9 @@
                     [settings]="teacherCategorydropdownSettings"
                     [data]="teacherCategory"
                     [(ngModel)]="teacherCategoryArray"
-                    name="teacherCategoryArray"
-                    (onSelect)="onteacherCategorySelect($event)"
+                    name="teacherArray"
+                    (onSelect)="onItemSelect($event)"
                     (onSelectAll)="onSelectAll($event)"
-                    (onDeSelect)="onteacherCategoryDeSelect($event)"
                   >
                   </ng-multiselect-dropdown>
                 </div>

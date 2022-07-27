@@ -97,5 +97,5 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'preview-campaign/:id', component:PreviewCampaignComponent },
     { path: 'add-teacher-category', component:TeacherCategoryComponent },
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent },
-    { path: 'update-teacher-category', component:UpdateTeacherCategoryComponent }
+    { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent }
 ];

@@ -71,6 +71,12 @@ export class CampaignComponent implements OnInit {
       this.province = result['result'];
       });
 
+      this.http.get(environment.baseUrl+'/fetchListBy/allCategory')
+      .subscribe((result)=>{
+      console.log(result);
+      this.teacherCategory = result['result'];
+      });
+
       // this.http.get(environment.baseUrl+'/district/getAllDistrict')
       // .subscribe((result)=>{
       // console.log(result);
@@ -147,7 +153,7 @@ export class CampaignComponent implements OnInit {
       this.teacherCategorydropdownSettings = {
         singleSelection: false,
         idField: 'id',
-        textField: 'commune',
+        textField: 'teacher_category_name',
         selectAllText: 'Select All',
         unSelectAllText: 'UnSelect All',
         itemsShowLimit: 3,
@@ -204,17 +210,17 @@ export class CampaignComponent implements OnInit {
     this.communeId =  _.pluck(this.communeArray, 'id');
   }
 
-  onteacherCategorySelect(communeid: any) {
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
-    // this.Idcommeune = _.where(this.communeId,{});
-     console.log(this.communeId);
-  }
+  // onteacherCategorySelect(communeid: any) {
+  //   console.log(this.communeArray);
+  //   this.communeId =  _.pluck(this.communeArray, 'id');
+  //   // this.Idcommeune = _.where(this.communeId,{});
+  //    console.log(this.communeId);
+  // }
 
-  onteacherCategoryDeSelect(communeid: any){
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
-  }
+  // onteacherCategoryDeSelect(communeid: any){
+  //   console.log(this.communeArray);
+  //   this.communeId =  _.pluck(this.communeArray, 'id');
+  // }
 
   chooseSchool(){
      let body = {"provinceId": this.provinceId,"districtId": this.districtId,"communeId": this.communeId}

@@ -18,13 +18,13 @@ export class TeacherCategoryComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.class_name!=''){
-      this.http.post(environment.baseUrl+'/', data, {observe: 'response'})
+    if(data.teacherCategory!=''){
+      this.http.post(environment.baseUrl+'/teacher/category', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
-        this.router.navigate(['view-class']);
+        this.router.navigate(['view-teacher-category']);
       }
       else{
         Swal.fire('something went wrong');

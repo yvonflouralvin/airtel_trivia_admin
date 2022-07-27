@@ -30,20 +30,20 @@ export class ViewTeacherCategoryComponent implements OnInit {
 
   paginationApi(page:any){
     let pages = page-1;
-    this.http.get(environment.baseUrl+'/user/allclasses?page='+pages+'&size='+this.itemsPerPage)
+    this.http.get(environment.baseUrl+'/teacher/allcategory?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
-      this.totalItems = result['data']['totalItems'];
-      console.log(this.totalItems);
+      this.response = result['result']['result'];
+      this.totalItems = result['result']['totalItems'];
+      console.log(this.response);
       });
   }
 
   getClass(){
-    this.http.get(environment.baseUrl+'/user/allclasses')
+    this.http.get(environment.baseUrl+'/teacher/allcategory')
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['data']['result'];
+      this.response = result['result']['result'];
       });
   }
 
@@ -54,7 +54,7 @@ export class ViewTeacherCategoryComponent implements OnInit {
    });
   }
 
-  classDelete(id:any){
+  tcategoryDelete(id:any){
    Swal.fire({
     title: "Are you sure?",
     text: "You will not be able to recover this data!",
@@ -66,7 +66,7 @@ export class ViewTeacherCategoryComponent implements OnInit {
   }).then(
     (isConfirm) => {
     if (isConfirm.value){
-      this.http.delete(environment.baseUrl+'/user/deleteclasses/'+id,{observe: 'response'})
+      this.http.delete(environment.baseUrl+'/teacher/deleteCategoryById?id='+id,{observe: 'response'})
     .subscribe((response)=>{
       console.log(response.status);
       if(response.status == 200){

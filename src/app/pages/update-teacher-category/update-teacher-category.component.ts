@@ -14,7 +14,7 @@ export class UpdateTeacherCategoryComponent implements OnInit {
 
   classid: any
   response: any
-  class_name!: any
+  category_name!: any
   //class_status!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -24,18 +24,18 @@ export class UpdateTeacherCategoryComponent implements OnInit {
     this.classid = this.actRoute.snapshot.params['id'];
     console.log(this.classid);
 
-    this.http.get(environment.baseUrl+'/user/classesbyId/'+this.classid)
+    this.http.get(environment.baseUrl+'/teacher/GetCategoryById?id='+this.classid)
       .subscribe((result)=>{
        console.log(result);
-        this.response = result;
-        this.class_name = this.response['class_name'];
+        this.response = result['result'];
+        this.category_name = this.response['teacher_category_name'];
         //this.class_status = this.response['class_status'];
       });
   }
 
   onSubmit(data: any){
-    if(data.class_name!=''){
-      this.http.put(environment.baseUrl+'/user/updateclasses/'+ this.classid, data, {observe: 'response'})
+    if(data.teacherCategory!=''){
+      this.http.put(environment.baseUrl+'/teacher/updateCategory?id='+ this.classid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
       if(response.status==200){

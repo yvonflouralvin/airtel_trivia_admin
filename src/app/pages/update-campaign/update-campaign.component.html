@@ -119,9 +119,9 @@
                     [placeholder]="'Choose Teacher Category'"
                     [settings]="teacherCategorydropdownSettings"
                     [data]="teacherCategory"
-                    [(ngModel)]="teacherCategoryArray"
-                    name="teacherCategoryArray"
-                    (onSelect)="onteacherCategorySelect($event)"
+                    [(ngModel)]="SelectedTeacherCategory"
+                    name="teacherArray"
+                    (onSelect)="onItemSelect($event)"
                     (onSelectAll)="onSelectAll($event)"
                     (onDeSelect)="onteacherCategoryDeSelect($event)"
                   >

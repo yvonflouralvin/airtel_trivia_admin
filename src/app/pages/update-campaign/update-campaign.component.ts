@@ -37,6 +37,7 @@ export class UpdateCampaignComponent implements OnInit {
   provinceId=[];
   districtId=[];
   communeId=[];
+  categoryId=[];
 
   response: any
   campaignid: any
@@ -50,6 +51,7 @@ export class UpdateCampaignComponent implements OnInit {
   SelectedProvince = []
   SelectedDistrict = []
   SelectedCommune = []
+  SelectedTeacherCategory = []
   categoryType = [
     {name: "TV Show Campaign"},
     {name: "Inter-Class"},
@@ -83,6 +85,7 @@ export class UpdateCampaignComponent implements OnInit {
        this.SelectedClass = _.pluck(result['campaignParticipatedClasses'], 'class');
        //this.SelectedClass = _.pluck(classes, 'class_name');
        this.SelectedSchool = _.pluck(result['campaignsParticipatedSchools'], 'school');
+       this.SelectedTeacherCategory = _.pluck(result['campaignParticipatedTeachers'], 'teacherCategory');
        //this.SelectedSchool = _.pluck(school, 'schoolname');
        console.log(this.SelectedCommune);
        this.campaign_code = result['campaign_code'];
@@ -108,6 +111,12 @@ export class UpdateCampaignComponent implements OnInit {
       .subscribe((result)=>{
       console.log(result);
       this.commune = result['data']['result'];
+      });
+
+      this.http.get(environment.baseUrl+'/fetchListBy/allCategory')
+      .subscribe((result)=>{
+      console.log(result);
+      this.teacherCategory = result['result'];
       });
 
       this.dropdownSettings = {
@@ -163,7 +172,7 @@ export class UpdateCampaignComponent implements OnInit {
       this.teacherCategorydropdownSettings = {
         singleSelection: false,
         idField: 'id',
-        textField: 'commune',
+        textField: 'teacher_category_name',
         selectAllText: 'Select All',
         unSelectAllText: 'UnSelect All',
         itemsShowLimit: 3,
@@ -229,16 +238,16 @@ export class UpdateCampaignComponent implements OnInit {
     this.communeId =  _.pluck(this.SelectedCommune, 'id');
   }
 
-  onteacherCategorySelect(communeid: any) {
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
-    // this.Idcommeune = _.where(this.communeId,{});
-     console.log(this.communeId);
-  }
+  // onteacherCategorySelect(communeid: any) {
+  //   console.log(this.communeArray);
+  //   this.communeId =  _.pluck(this.communeArray, 'id');
+  //   // this.Idcommeune = _.where(this.communeId,{});
+  //    console.log(this.communeId);
+  // }
 
   onteacherCategoryDeSelect(communeid: any){
-    console.log(this.communeArray);
-    this.communeId =  _.pluck(this.communeArray, 'id');
+    console.log(this.SelectedTeacherCategory);
+    this.categoryId =  _.pluck(this.SelectedTeacherCategory, 'id');
   }
 
   chooseSchool(){
