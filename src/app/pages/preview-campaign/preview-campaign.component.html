@@ -43,14 +43,37 @@
                                         </ul>
                                     </div>
                                     <div class="col-md-4">
+                                        <p class="text-muted">Teacher Category Name</p>
+                                        <ul class="list-group" *ngFor="let teacher of teacherCategory">
+                                            <li class="list-group-item">{{teacher}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-6">
                                         <p class="text-muted">Campaign Description</p>
                                         <ul class="list-group">
                                             <li class="list-group-item">{{campaign_desc}}</li>
                                         </ul>
-                                        <br/>
+                                    </div>
+                                    <div class="col-md-6">
                                         <p class="text-muted">Category Type</p>
                                         <ul class="list-group">
                                             <li class="list-group-item">{{category_type}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-6">
+                                        <p class="text-muted">Total Normal Question</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{normalQue}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="text-muted">Total Bonus Question</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{bonusQue}}</li>
                                         </ul>
                                     </div>
                                 </div>

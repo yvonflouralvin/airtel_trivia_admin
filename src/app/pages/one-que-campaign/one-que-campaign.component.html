@@ -23,7 +23,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">
-                <label>Questions <label *ngIf="this.countQue<=5">{{this.countQue}}</label><label *ngIf="this.countQue>5">Bonus Mallus</label></label>
+                <label>Questions <label *ngIf="this.countQue<=normalQue">{{this.countQue}}</label><label *ngIf="this.countQue>normalQue">Bonus Mallus</label></label>
                 <input type="text" class="form-control" id="campaign_question" name="campaign_question" ngModel>
               </div>
             </div>
@@ -60,8 +60,8 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Question Type</label>
-                  <input type="text" *ngIf="this.countQue<=5" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeN" name="campaign_question_type" ngModel [readonly]="true">
-                  <input type="text" *ngIf="this.countQue>5" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeB" name="campaign_question_type" ngModel [readonly]="true">
+                  <input type="text" *ngIf="this.countQue<=normalQue" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeN" name="campaign_question_type" ngModel [readonly]="true">
+                  <input type="text" *ngIf="this.countQue>normalQue" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeB" name="campaign_question_type" ngModel [readonly]="true">
                   <!-- <select class="form-control" id="campaign_question_type" name="campaign_question_type" placeholder="d.ff" aria-label="Default select example" ngModel>
                     <option hidden value="" selected disabled>Select Question Type</option>
                     <option *ngIf="this.countQue<=5" value="Normal">Normal</option>

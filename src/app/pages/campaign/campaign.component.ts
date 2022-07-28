@@ -253,7 +253,7 @@ export class CampaignComponent implements OnInit {
   onSubmit(data: any){
     console.log(data);
     data.date = new Date();
-    if(data.addCategoryType && data.campaignDesc!='' && data.campaignCode!='' && data.date!='' && data.schoolArray!='' && data.classArray!=''){
+    if(data.addCategoryType && data.campaignDesc!='' && data.campaignCode!='' && data.date!='' && data.schoolArray!='' && data.classArray!='' && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!=''){
       this.http.post(environment.baseUrl+'/campaign/campaign-participated', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

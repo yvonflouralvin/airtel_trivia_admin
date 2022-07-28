@@ -132,6 +132,20 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
+                  <label>Total Normal Question</label>
+                    <input type="text" class="form-control" [ngModel]="normalQue" id="noOfNormalQuestion" name="noOfNormalQuestion" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Total Bonus Question</label>
+                  <input type="text" class="form-control" [ngModel]="bonusQue" id="noOfBonusQuestion" name="noOfBonusQuestion" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
                   <label>Campaign Date</label>
                   <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
                 </div>

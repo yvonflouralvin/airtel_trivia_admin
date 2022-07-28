@@ -58,7 +58,8 @@ export class UpdateCampaignComponent implements OnInit {
     {name: "Inter-School"}
   ]
   addCategoryType!: any
-
+  normalQue!: any
+  bonusQue!:any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -91,6 +92,8 @@ export class UpdateCampaignComponent implements OnInit {
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.campaign_status = result['campaign_status'];
+        this.normalQue = result['no_of_normal_question'];
+        this.bonusQue = result['no_of_bonus_question'];
         this.date = result['date'];
       // this.response = result;
       });
@@ -269,7 +272,7 @@ export class UpdateCampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
-    if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!=""){
+    if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!="" && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!=''){
       this.http.put(environment.baseUrl+'/update/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

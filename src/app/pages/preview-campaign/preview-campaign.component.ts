@@ -57,7 +57,9 @@ export class PreviewCampaignComponent implements OnInit {
   campaign_status!: any
   date!: any
   category_type: any
-
+  teacherCategory: any
+  normalQue!: any
+  bonusQue!: any
 
   id = [
     {
@@ -180,11 +182,15 @@ export class PreviewCampaignComponent implements OnInit {
        this.SelectedClass = _.pluck(classes, 'class_name');
        let school = _.pluck(result['campaignsParticipatedSchools'], 'school');
        this.SelectedSchool = _.pluck(school, 'schoolname');
+       let teacher = _.pluck(result['campaignParticipatedTeachers'], 'teacherCategory');
+       this.teacherCategory = _.pluck(teacher, 'teacher_category_name');
        console.log(this.SelectedProvince);
        this.campaign_code = result['campaign_code'];
         this.campaign_desc = result['campaign_desc'];
         this.category_type = result['add_category_type'];
         this.campaign_status = result['campaign_status'];
+        this.normalQue = result['no_of_normal_question'];
+        this.bonusQue = result['no_of_bonus_question'];
         this.date = result['date'];
       // this.response = result;
       });

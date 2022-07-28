@@ -20,6 +20,8 @@ export class QueCampaignComponent implements OnInit {
   quetionTypeN="Normal";
   quetionTypeB="Bonus";
   bonusQuestion!: any;
+  normalQue!: any
+  bonusQue!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
@@ -65,7 +67,9 @@ export class QueCampaignComponent implements OnInit {
     let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
     this.bonusQuestion = bonusQues.length;
     console.log(this.bonusQuestion);
-    if(this.bonusQuestion>=1){
+    this.normalQue = result['totalCount']['no_of_normal_question'];
+    this.bonusQue = result['totalCount']['no_of_bonus_question'];
+    if(this.bonusQuestion>=this.bonusQue){
       this.router.navigate(['view-que-campaign']);
     }
     // if(this.countQue<=5){

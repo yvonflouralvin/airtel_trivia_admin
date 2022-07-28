@@ -131,6 +131,20 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
+                  <label>Total Normal Question</label>
+                    <input type="number" class="form-control" id="noOfNormalQuestion" name="noOfNormalQuestion" ngModel>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Total Bonus Question</label>
+                  <input type="number" class="form-control" id="noOfBonusQuestion" name="noOfBonusQuestion" ngModel>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
                   <label>Date</label>
                   <!-- <mat-form-field> -->
                     <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
@@ -145,30 +159,6 @@
                 </div>
               </div>
             </div>
-              <!--<div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label>Commune</label>
-                    <input type="text" class="form-control" id="commune" name="commune" ngModel>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label>School Head Master</label>
-                    <input type="text" class="form-control" id="head_master" name="head_master" ngModel>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label>School Contact</label>
-                    <input type="text" class="form-control" id="school_contact" name="school_contact" ngModel>
-                  </div>
-                </div>
-              </div> -->
             <div class="row">
               <div class="update ml-auto mr-auto">
                 <button type="submit" class="btn btn-primary btn-round">Add Campaign</button>
