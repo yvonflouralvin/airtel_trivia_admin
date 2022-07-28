@@ -35,26 +35,26 @@ export class DashboardComponent implements OnInit{
       this.http.get(environment.baseUrl+'/user/getregister')
       .subscribe((result)=>{
       console.log(result);
-      this.users = result['data'];
+      this.users = result['data']['totalItems'];
       });
 
       this.http.get(environment.baseUrl+'/user/allquestion')
       .subscribe((result)=>{
       console.log(result);
-      this.questionNornmal = result['data'];
+      this.questionNornmal = result['data']['totalItems'];
       });
 
       this.http.get(environment.baseUrl+'/campaign/allquestion')
       .subscribe((result)=>{
       console.log(result);
-      this.questionLive = result['result'];
+      this.questionLive = result['result']['totalItems'];
       });
 
       let body = {"provinceId": [],"districtId":[],"communeId":[]}
     this.http.post(environment.baseUrl+'/school/getregister', body)
       .subscribe((result)=>{
       console.log(result);
-      this.school = result['data'];
+      this.school = result['data']['totalItems'];
       });
 
       // Loadingmaps
