@@ -27,6 +27,8 @@ export class ProductCatalogComponent implements OnInit {
   counter = 1;
   nextCounter!: any
   bonus=0;
+  normalQues!: any
+  bonusQues!: any
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -49,7 +51,7 @@ export class ProductCatalogComponent implements OnInit {
           headElement.style.display = 'none';
           // var questionElement =  document.getElementById("question") as HTMLElement;
           // questionElement.setAttribute ('style', 'display: block !important;');
-          this.timer(30);
+          this.timer(10);
         });
 
        
@@ -104,7 +106,8 @@ export class ProductCatalogComponent implements OnInit {
       console.log(result);
       var resultElement =  document.getElementById("result") as HTMLElement;
     resultElement.style.display = 'none';
-    this.timer(15,1);
+    this.timer(5,1);
+    // this.timer(5,2);
       });
     
 
@@ -118,7 +121,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log(response.body['success']);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(30);
+      this.timer(10);
       });
 
   }
@@ -169,7 +172,7 @@ export class ProductCatalogComponent implements OnInit {
       .subscribe((result)=>{
         this.activequestion = 0;
         this.campaignDetails();
-        this.timer(30);
+        this.timer(10);
       });
   }
 
@@ -185,6 +188,8 @@ export class ProductCatalogComponent implements OnInit {
       this.response = result;
       this.question = result['totalCount']['campaignsQuestions'];
       this.totalque = result['totalCount']['campaignsQuestions'].length;
+      this.normalQues = result['totalCount']['no_of_normal_question'];
+      this.bonusQues = result['totalCount']['no_of_bonus_question'];
       });
   }
 
@@ -201,6 +206,8 @@ export class ProductCatalogComponent implements OnInit {
       console.log(this.queCounter);
       // = result['totalCount']['campaignsQuestions'];
       this.totalque = result['totalCount']['campaignsQuestions'].length;
+      this.normalQues = result['totalCount']['no_of_normal_question'];
+      this.bonusQues = result['totalCount']['no_of_bonus_question'];
       });
   }
 
