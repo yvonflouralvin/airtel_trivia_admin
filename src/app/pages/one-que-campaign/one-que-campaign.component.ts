@@ -70,7 +70,10 @@ export class OneQueCampaignComponent implements OnInit {
     this.campId = this.campcode['id'];
     this.normalQue = this.campcode['no_of_normal_question'];
     this.bonusQue = this.campcode['no_of_bonus_question'];
-    console.log(this.campId);
+    console.log(this.bonusQue);
+    if(this.bonusQuestion>=this.bonusQue){
+      this.router.navigate(['view-campaign']);
+    }
     //this.campName = _.findWhere(result['result']['campaign_code'], {id: this.quizid})
     console.log(this.campName);
     });
@@ -84,9 +87,9 @@ export class OneQueCampaignComponent implements OnInit {
     let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
     this.bonusQuestion = bonusQues.length;
     console.log(this.bonusQuestion);
-    if(this.bonusQuestion>=this.bonusQue){
-      this.router.navigate(['view-campaign']);
-    }
+    // if(this.bonusQuestion>=this.bonusQue){
+    //   this.router.navigate(['view-campaign']);
+    // }
     });
 
 
