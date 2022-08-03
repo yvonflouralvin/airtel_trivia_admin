@@ -70,6 +70,7 @@ import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campa
 import { TeacherCategoryComponent } from './pages/teacher-category/teacher-category.component';
 import { ViewTeacherCategoryComponent } from './pages/view-teacher-category/view-teacher-category.component';
 import { UpdateTeacherCategoryComponent } from './pages/update-teacher-category/update-teacher-category.component';
+import { environment } from 'environments/environment';
 import { SocketService } from "./services/socket.service";
 import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 
