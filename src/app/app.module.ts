@@ -70,7 +70,15 @@ import { PreviewCampaignComponent } from './pages/preview-campaign/preview-campa
 import { TeacherCategoryComponent } from './pages/teacher-category/teacher-category.component';
 import { ViewTeacherCategoryComponent } from './pages/view-teacher-category/view-teacher-category.component';
 import { UpdateTeacherCategoryComponent } from './pages/update-teacher-category/update-teacher-category.component';
+import { SocketService } from "./services/socket.service";
+import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 
+const config: SocketIoConfig = {
+url: environment.socketUrl, // socket server url;
+options: {
+// transports: ['websocket']
+}
+}
 
 @NgModule({
   declarations: [
@@ -141,11 +149,12 @@ import { UpdateTeacherCategoryComponent } from './pages/update-teacher-category/
     MatRadioModule,
     MatButtonToggleModule,
     NgxPaginationModule,
-    MatListModule
-    //NgxLoaderModule
-    //NotifierModule
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
+    MatListModule,
+    SocketIoModule.forRoot(config), 
+//NgxLoaderModule
+//NotifierModule
+],
+providers: [SocketService],
+bootstrap: [AppComponent]
 })
 export class AppModule { }
