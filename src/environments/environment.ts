@@ -5,5 +5,6 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'http://150.242.74.155:3006/api/v1'
+  baseUrl: 'https://atechnosmedia.com:3006/api/v1',
+  socketUrl:'https://atechnosmedia.com:3006'
 };
