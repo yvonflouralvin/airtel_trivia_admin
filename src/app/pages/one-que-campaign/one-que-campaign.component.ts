@@ -25,6 +25,7 @@ export class OneQueCampaignComponent implements OnInit {
   bonusQuestion!: any;
   normalQue!: any
   bonusQue!: any
+  bonusCounter!:any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
@@ -86,7 +87,8 @@ export class OneQueCampaignComponent implements OnInit {
     this.countQue = this.totalque+1;
     let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
     this.bonusQuestion = bonusQues.length;
-    console.log(this.bonusQuestion);
+    this.bonusCounter = this.bonusQuestion+1;
+    console.log(this.bonusCounter);
     // if(this.bonusQuestion>=this.bonusQue){
     //   this.router.navigate(['view-campaign']);
     // }
