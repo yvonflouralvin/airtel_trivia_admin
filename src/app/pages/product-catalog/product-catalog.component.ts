@@ -28,6 +28,8 @@ export class ProductCatalogComponent implements OnInit {
   nextCounter!: any
   bonus=0;
   // presenter!: any
+  normalQues!: any
+  bonusQues!: any
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private SocketService:SocketService) { }
 
@@ -60,7 +62,7 @@ export class ProductCatalogComponent implements OnInit {
           headElement.style.display = 'none';
           // var questionElement =  document.getElementById("question") as HTMLElement;
           // questionElement.setAttribute ('style', 'display: block !important;');
-          this.timer(10);
+          this.timer(30);
         });
 
        
@@ -121,7 +123,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======quizStartData======',result);
       var resultElement =  document.getElementById("result") as HTMLElement;
     resultElement.style.display = 'none';
-    this.timer(5,1);
+    this.timer(15,1);
       });
     
 
@@ -142,7 +144,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======nextQuestion======',result);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(10);
+      this.timer(30);
       });
 
   }
@@ -247,6 +249,8 @@ export class ProductCatalogComponent implements OnInit {
       this.response = result['data'];
       this.question = result['data']['campaignsQuestions'];
       this.totalque = result['data']['campaignsQuestions'].length;
+      this.normalQues = result['data']['no_of_normal_question'];
+      this.bonusQues = result['data']['no_of_bonus_question'];
       console.log(this.totalque);
     },(error) =>{
       console.log('======campaignData error======',error)
@@ -278,6 +282,8 @@ export class ProductCatalogComponent implements OnInit {
       this.queCounter = attemptedQuestion.length;
       console.log(this.queCounter);
       this.totalque = result['data']['campaignsQuestions'].length;
+      this.normalQues = result['data']['no_of_normal_question'];
+      this.bonusQues = result['data']['no_of_bonus_question'];
       console.log(this.totalque);
     },(error) =>{
       console.log('======campaignData error======',error)
