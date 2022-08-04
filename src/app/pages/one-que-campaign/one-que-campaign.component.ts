@@ -63,10 +63,34 @@ export class OneQueCampaignComponent implements OnInit {
     this.quizid = this.actRoute.snapshot.params['id'];
     console.log(this.quizid);
 
-    this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.quizid)
+    // this.http.get(environment.baseUrl+'/user/getonecampaign/'+this.quizid)
+    // .subscribe((result)=>{
+    // console.log(result);
+    // this.campcode = result;
+    // this.campName = this.campcode['campaign_code'];
+    // this.campId = this.campcode['id'];
+    // this.normalQue = this.campcode['no_of_normal_question'];
+    // this.bonusQue = this.campcode['no_of_bonus_question'];
+    // console.log(this.bonusQue);
+    // if(this.bonusQuestion>=this.bonusQue){
+    //   this.router.navigate(['view-campaign']);
+    // }
+    // //this.campName = _.findWhere(result['result']['campaign_code'], {id: this.quizid})
+    // console.log(this.campName);
+    // });
+
+    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.quizid)
     .subscribe((result)=>{
     console.log(result);
-    this.campcode = result;
+    this.campcode = result['totalCount'];
+    this.totalque = result['totalCount']['campaignsQuestions'].length;
+    console.log(this.totalque);
+    this.countQue = this.totalque+1;
+    let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
+    this.bonusQuestion = bonusQues.length;
+    this.bonusCounter = this.bonusQuestion+1;
+    console.log(this.bonusCounter);
+
     this.campName = this.campcode['campaign_code'];
     this.campId = this.campcode['id'];
     this.normalQue = this.campcode['no_of_normal_question'];
@@ -75,20 +99,6 @@ export class OneQueCampaignComponent implements OnInit {
     if(this.bonusQuestion>=this.bonusQue){
       this.router.navigate(['view-campaign']);
     }
-    //this.campName = _.findWhere(result['result']['campaign_code'], {id: this.quizid})
-    console.log(this.campName);
-    });
-
-    this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.quizid)
-    .subscribe((result)=>{
-    console.log(result);
-    this.totalque = result['totalCount']['campaignsQuestions'].length;
-    console.log(this.totalque);
-    this.countQue = this.totalque+1;
-    let bonusQues = _.where(result['totalCount']['campaignsQuestions'], {campaign_question_type: "Bonus"});
-    this.bonusQuestion = bonusQues.length;
-    this.bonusCounter = this.bonusQuestion+1;
-    console.log(this.bonusCounter);
     // if(this.bonusQuestion>=this.bonusQue){
     //   this.router.navigate(['view-campaign']);
     // }
