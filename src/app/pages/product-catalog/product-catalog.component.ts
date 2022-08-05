@@ -27,6 +27,8 @@ export class ProductCatalogComponent implements OnInit {
   counter = 1;
   nextCounter!: any
   bonus=0;
+  leaderboard=0;
+  bonusScreen=0;
   // presenter!: any
   normalQues!: any
   bonusQues!: any
@@ -62,7 +64,7 @@ export class ProductCatalogComponent implements OnInit {
           headElement.style.display = 'none';
           // var questionElement =  document.getElementById("question") as HTMLElement;
           // questionElement.setAttribute ('style', 'display: block !important;');
-          this.timer(30);
+          this.timer(10);
         });
 
        
@@ -102,6 +104,9 @@ export class ProductCatalogComponent implements OnInit {
         else if(type==2){
           this.showBonus();
         }
+        else if(type==3){
+          this.showBonusScreen();
+        }
       }
     }, 1000,type);
   }
@@ -123,10 +128,25 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======quizStartData======',result);
       var resultElement =  document.getElementById("result") as HTMLElement;
     resultElement.style.display = 'none';
-    this.timer(15,1);
+    this.timer(5,1);
       });
     
 
+  }
+
+ showLeaderboard(data){
+  if(data){
+    this.leaderboard =1;
+    this.SocketService.showLeaderboard();
+    // this.campaignDetails();
+    // this.timer(10);
+  }else{
+    this.leaderboard =1;
+    this.SocketService.showLeaderboard();
+    this.timer(10,3);
+
+  }
+ 
   }
 
   nextQue(){
@@ -144,7 +164,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======nextQuestion======',result);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(30);
+      this.timer(10);
       });
 
   }
@@ -185,6 +205,10 @@ export class ProductCatalogComponent implements OnInit {
       });
   }
 
+  showBonusScreen(){
+    this.bonusScreen = 1;
+  }
+
   bonusQue(){
     // console.log('ghjg');
     const payload = {
@@ -208,23 +232,20 @@ export class ProductCatalogComponent implements OnInit {
   }
 
   updateBonus(){
+    console.log('comg on bonus');
     const payload = {
       campaign_code:this.campaign_code,
       bonusStatus: "3"
     }
 
+    console.log('comg on bonus 1');
     this.SocketService.bonusStatus('3',this.campaign_code);
-    this.SocketService.bonusStatusData().subscribe((result: any) => {
-      console.log('======bonusStatusData======',result);
-
-    // let body = { "bonusStatus":"3"}
-    // this.http.post(environment.baseUrl+'/campaign/bonus-status?id='+this.campaign_code, body)
-    //   .subscribe((result)=>{
-      this.activequestion = 0;
-        this.nextQue();
-        // this.campaignDetails();
-        // this.timer(10);
-      });
+    console.log('comg on bonus 2');
+     console.log('comg on bonus 3');
+     this.leaderboard=3;
+     this.activequestion = 0;
+      this.nextQue();
+     
   }
 
   

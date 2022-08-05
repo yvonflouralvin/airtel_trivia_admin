@@ -45,6 +45,10 @@ export class SocketService {
     this.socket.emit('stopCampaign',{presenter:presenter,campaignId:campaign_code})
   }
 
+  showLeaderboard(){
+    this.socket.emit('showLeaderboard')
+  }
+
 
   // listen event
 
