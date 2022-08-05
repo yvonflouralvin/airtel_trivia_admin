@@ -137,7 +137,7 @@ export class ProductCatalogComponent implements OnInit {
  showLeaderboard(data){
   if(data){
     this.leaderboard =1;
-    this.SocketService.showLeaderboard();
+    this.SocketService.generateLeaderboard(this.campaign_code);
     // this.campaignDetails();
     // this.timer(10);
   }else{

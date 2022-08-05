@@ -49,6 +49,10 @@ export class SocketService {
     this.socket.emit('showLeaderboard')
   }
 
+  generateLeaderboard(campaign_code){
+    this.socket.emit('generateLeaderboard',{campaignId:campaign_code})
+  }
+
 
   // listen event
 
