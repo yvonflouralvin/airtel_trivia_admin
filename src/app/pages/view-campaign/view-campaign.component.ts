@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { data } from 'jquery';
 import * as _ from 'underscore';
-
+import { ActivatedRoute, Router} from '@angular/router';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-view-campaign',
@@ -37,7 +38,7 @@ export class ViewCampaignComponent implements OnInit {
   // fullScreen = true;
   // template = ``
 
-  constructor(private http:HttpClient,private dialog: MatDialog) { }
+  constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
 
@@ -56,6 +57,7 @@ export class ViewCampaignComponent implements OnInit {
     //   this.response = result['result'];
     //   });
   }
+  
 
   paginationApi(page:any){
     let pages = page-1;
@@ -63,6 +65,8 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/campaign/category-type?catType=All&page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
+      this.router.navigate(['view-campaign'], { queryParams: { page: page }, queryParamsHandling: 'merge' });
+      //this.router.navigate(['view-campaign/'+page]);
       this.response = result['result']['result'];
       this.totalItems = result['result']['totalItems'];
       console.log(this.totalItems);
@@ -84,11 +88,14 @@ export class ViewCampaignComponent implements OnInit {
   this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType+'&page='+pages+'&size='+this.itemsPerPage)
     .subscribe((result)=>{
     console.log(result);
+    this.router.navigate(['view-campaign'], { queryParams: { page: page } });
+    //this.router.navigate(['view-campaign/'+page]);
     this.responses = result['result']['result'];
     this.totalItemss = result['result']['totalItems'];
       console.log(this.totalItemss);
     });
   }
+
 
   filterChange(e:any){
     console.log('filter')
