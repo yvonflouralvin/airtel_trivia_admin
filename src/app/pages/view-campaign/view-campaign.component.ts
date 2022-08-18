@@ -3,10 +3,10 @@ import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http'
 import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
-import { data } from 'jquery';
+import { data, param } from 'jquery';
 import * as _ from 'underscore';
 import { ActivatedRoute, Router} from '@angular/router';
-import { map } from 'rxjs/operators';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-view-campaign',
@@ -38,7 +38,15 @@ export class ViewCampaignComponent implements OnInit {
   // fullScreen = true;
   // template = ``
 
-  constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router) { }
+  constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location) {
+   
+  //   this.actRoute.queryParams.subscribe(param => {
+  //     console.log(param.page);
+
+  //  this.paginationApi(param.page);
+  //  this.paginationApifilter(param.page);
+  //   });
+   }
 
   ngOnInit(): void {
 
@@ -65,11 +73,12 @@ export class ViewCampaignComponent implements OnInit {
     this.http.get(environment.baseUrl+'/campaign/category-type?catType=All&page='+this.selectedPage+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.router.navigate(['view-campaign'], { queryParams: { page: page }, queryParamsHandling: 'merge' });
       //this.router.navigate(['view-campaign/'+page]);
       this.response = result['result']['result'];
       this.totalItems = result['result']['totalItems'];
       console.log(this.totalItems);
+
+      this.router.navigate(['view-campaign'], { queryParams: { page: page }, queryParamsHandling: 'merge' });
       });
   }
 
@@ -88,11 +97,11 @@ export class ViewCampaignComponent implements OnInit {
   this.http.get(environment.baseUrl+'/campaign/category-type?catType='+this.catType+'&page='+pages+'&size='+this.itemsPerPage)
     .subscribe((result)=>{
     console.log(result);
-    this.router.navigate(['view-campaign'], { queryParams: { page: page } });
     //this.router.navigate(['view-campaign/'+page]);
     this.responses = result['result']['result'];
     this.totalItemss = result['result']['totalItems'];
       console.log(this.totalItemss);
+      this.router.navigate(['view-campaign'], { queryParams: { page: page }, queryParamsHandling: 'merge' });
     });
   }
 
@@ -200,7 +209,8 @@ export class ViewCampaignComponent implements OnInit {
        console.log(response.status);
        if(response.status == 200){
        Swal.fire("Deleted!", "Your file has been deleted.", "success");
-       this.paginationApi(this.p);
+       //this.paginationApi(this.p);
+       this._location.back();
        }
        else{
        Swal.fire("Oops!","something went wrong","error");

@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ActivatedRoute, Router} from '@angular/router';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-view-province',
@@ -16,11 +18,17 @@ export class ViewProvinceComponent implements OnInit {
   itemsPerPage = 10;
   totalItems : any;
 
-  constructor(public http:HttpClient,private dialog: MatDialog) { }
+  constructor(public http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
 
-    this.paginationApi(this.p);
+    this.actRoute.queryParams.subscribe(param => {
+      console.log(param.page);
+   
+      this.paginationApi(param.page);
+       });
+
+    //this.paginationApi(this.p);
     // this.http.get(environment.baseUrl+'/province/getAllProvince')
     //   .subscribe((result)=>{
     //   console.log(result);
@@ -33,6 +41,7 @@ export class ViewProvinceComponent implements OnInit {
     this.http.get(environment.baseUrl+'/province/getAllProvince?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
+      this.router.navigate(['view-province'], { queryParams: { page: page }, queryParamsHandling: 'merge' });
       this.response = result['data']['result'];
       this.totalItems = result['data']['totalItems'];
       console.log(this.totalItems);

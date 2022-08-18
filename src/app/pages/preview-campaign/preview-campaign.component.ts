@@ -5,6 +5,7 @@ import { FormControl } from '@angular/forms';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
 import * as _ from 'underscore';
+import {Location} from '@angular/common';
 // import {MatListModule} from '@angular/material/list';
 
 
@@ -150,7 +151,7 @@ export class PreviewCampaignComponent implements OnInit {
 
   
  
-  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
 
@@ -195,6 +196,10 @@ export class PreviewCampaignComponent implements OnInit {
       // this.response = result;
       });
 
+  }
+
+  backClicked() {
+    this._location.back();
   }
 
   
