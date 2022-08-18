@@ -47,6 +47,7 @@ import { PreviewCampaignComponent } from 'app/pages/preview-campaign/preview-cam
 import { TeacherCategoryComponent } from 'app/pages/teacher-category/teacher-category.component';
 import { ViewTeacherCategoryComponent } from 'app/pages/view-teacher-category/view-teacher-category.component';
 import { UpdateTeacherCategoryComponent } from 'app/pages/update-teacher-category/update-teacher-category.component';
+import { ViewUserDetailsComponent } from 'app/pages/view-user-details/view-user-details.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -97,5 +98,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'preview-campaign/:id', component:PreviewCampaignComponent },
     { path: 'add-teacher-category', component:TeacherCategoryComponent },
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent },
-    { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent }
+    { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent },
+    { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent}
 ];

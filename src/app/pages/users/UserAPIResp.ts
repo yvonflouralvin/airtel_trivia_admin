@@ -1,7 +1,7 @@
-import { User } from "./User"
+// import { User } from "./User"
 
-export class UserApiResp{
-    respCode!: number
-    message!: string
-    data!: []
-  }
+// export class UserApiResp{
+//     respCode!: number
+//     message!: string
+//     data!: []
+//   }

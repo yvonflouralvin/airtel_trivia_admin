@@ -1,0 +1,155 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="camp-title">
+                    <h1 class="ctitle">User Details</h1>
+                </div>
+                <div class="card-header">
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-column">
+                        <div>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p class="text-muted">User Id</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.id}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">User Name</p>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{this.response.participant_full_name}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Phone Number</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.participant_phone}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-3">
+                                        <p class="text-muted">Category Name</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.participant_category}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="text-muted">Class Name</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.participant_class}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="text-muted">School Code</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.school.idcode}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="text-muted">School Name</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response.school.schoolname}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Commune</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response?.school?.commune?.commune}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">District Name</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{this.response?.school?.district?.districtName}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted">Province Name</p>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{this.response?.school?.province?.provinceName}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-12">
+                                        <p class="text-muted">Campaign Participated:</p>
+                                        <!-- <ul class="list-group" *ngFor="let loop of usersByNum[16]"> -->
+                                            <table class="list-group-item">
+                                                <tr>
+                                                    <th class="col-md-4">Campaign Id</th>
+                                                    <th class="col-md-4">Campaign Code</th>
+                                                    <th class="col-md-4">Campaign Category Type</th>
+                                                </tr>
+                                                <tr *ngFor="let loop of this.response.userCampaignsParticipateds">
+                                                    <td class="col-md-4">{{loop.campaign.id}}</td>
+                                                    <td class="col-md-4">{{loop.campaign.campaign_code}}</td>
+                                                    <td class="col-md-4">{{loop.campaign.add_category_type}}</td>
+                                                </tr>
+                                            </table>
+                                            <!-- <li class="list-group-item">Id/Code- {{usersByNum[16][0].campaign.id}} - {{usersByNum[16][0].campaign.campaign_code}}</li> -->
+                                            <!-- <li class="list-group-item">Id- <{{loop.campaign.id}}> , Code- <{{loop.campaign.campaign_code}}> , Category Type- <{{loop.campaign.add_category_type}}></li> -->
+                                        <!-- </ul> -->
+                                    </div>
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-6" *ngFor="let loop of this.response.userPoints">
+                                        <p class="text-muted">User Total Points</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">{{loop.total_points}}</li>
+                                        </ul>
+                                    </div>
+                                    <!-- <div class="col-md-6">
+                                        <p class="text-muted">Total Bonus Question</p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">bonusQue</li>
+                                        </ul>
+                                    </div> -->
+                                </div>
+                                <!-- <div class="row mt-4 mb-4">
+                                    <div class="col-md-12">
+                                        <div class="card-body">
+                                            <div class="table-responsive table-bordered">
+                                                <table class="table">
+                                                    <thead class="text-primary">
+                                                        <th class="text-center">#</th>
+                                                        <th class="text-center">Question</th>
+                                                        <th class="text-center">Options</th>
+                                                        <th class="text-center">Answer</th>
+                                                        <th class="text-center">Type</th>
+                                                        <th class="text-center">Edit</th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let question of question">
+                                                            <td class="text-center">{{question.counter}}</td>
+                                                            <td class="text-center">{{question.campaign_question}}</td>
+                                                            <td class="text-center"><p>{{question.campaign_value1}}</p><p>{{question.campaign_value2}}</p><p>{{question.campaign_value3}}</p><p>{{question.campaign_value4}}</p></td>
+                                                            <td *ngIf="question.campaign_answer==1" class="text-center">{{question.campaign_value1}}</td>
+                                                            <td *ngIf="question.campaign_answer==2" class="text-center">{{question.campaign_value2}}</td>
+                                                            <td *ngIf="question.campaign_answer==3" class="text-center">{{question.campaign_value3}}</td>
+                                                            <td *ngIf="question.campaign_answer==4" class="text-center">{{question.campaign_value4}}</td>
+                                                            <td class="text-center">{{question.campaign_question_type}}</td>
+                                                            <td class="text-center"><a [routerLink]="['/update-que-campaign/' +question.id]"><img src="assets/img/pen.svg"></a></td>
+                                                        </tr>
+                                                        
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

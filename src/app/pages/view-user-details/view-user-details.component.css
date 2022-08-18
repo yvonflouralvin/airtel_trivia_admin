@@ -1,0 +1,10 @@
+.camp-title{
+    display: flex;
+    justify-content: center;
+    background-color: #ed1c24;
+    color: white;
+  }
+
+  .ctitle{
+    margin-top: 10px;
+  }

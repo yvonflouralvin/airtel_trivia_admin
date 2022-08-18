@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import { UserService } from 'app/sidebar/user.service';
-import { UserApiResp } from './UserAPIResp';
+// import { UserApiResp } from './UserAPIResp';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Component({

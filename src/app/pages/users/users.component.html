@@ -19,6 +19,7 @@
                             <th class="text-center">School Code</th>
                             <!-- <th class="text-center">Participant Function</th> -->
                             <th class="text-center">Date</th>
+                            <th class="text-center">Show</th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
@@ -31,6 +32,8 @@
                                 <td class="text-center">{{user?.code_school}}</td>
                                 <!-- <td class="text-center">{{user.}}</td> -->
                                 <td class="text-center">{{user?.date | date: 'short'}}</td>
+                                <td class="text-center"><a [routerLink]="['/view-user-details/' +user.participant_phone]"><button class="btn-secondary" type="button" mat-raised-button >View</button></a></td>
+                                <!-- <td class="text-center"><a><button (click)="viewUsers();" class="btn-secondary" type="button" mat-raised-button >View</button></a></td> -->
                             </tr>
                         </tbody>
                     </table>
