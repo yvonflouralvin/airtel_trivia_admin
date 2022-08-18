@@ -43,6 +43,8 @@ export class CampaignComponent implements OnInit {
   Idcommeune!: any
 
   isLoading = false;
+  clicked = false;
+  p:number=1;
 
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -250,13 +252,16 @@ export class CampaignComponent implements OnInit {
 		return new Promise<void>( resolve => setTimeout( resolve, ms) );
 	}
 
+
   onSubmit(data: any){
+    this.clicked=true;
     console.log(data);
     data.date = new Date();
     if(data.addCategoryType && data.campaignDesc!='' && data.campaignCode!='' && data.date!='' && data.schoolArray!='' && data.classArray!='' && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!=''){
       this.http.post(environment.baseUrl+'/campaign/campaign-participated', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
+    
       if(response.status==200){
         Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
         this.router.navigate(['view-campaign']);
@@ -264,6 +269,7 @@ export class CampaignComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{
