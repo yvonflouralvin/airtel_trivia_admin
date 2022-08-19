@@ -17,7 +17,7 @@ export class ViewUserDetailsComponent implements OnInit {
 
   response: any = [];
   // data1: any;
-  usersByNum:Array<any> = [];
+  // usersByNum:Array<any> = [];
   user_details: ViewUser[] = [];
   public obj: object =null;
 
