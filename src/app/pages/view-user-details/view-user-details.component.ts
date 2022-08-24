@@ -16,6 +16,8 @@ import { any, result } from 'underscore';
 export class ViewUserDetailsComponent implements OnInit {
 
   response: any = [];
+  responses: any = [];
+  user_id:  any = [];
   // data1: any;
   // usersByNum:Array<any> = [];
   user_details: ViewUser[] = [];
@@ -49,12 +51,31 @@ export class ViewUserDetailsComponent implements OnInit {
       .subscribe((data) => {
         console.log(data);
          this.response = data['result'];
-         console.log(this.response.userCampaignsParticipateds);
+         console.log(this.response.userPoints);
+         this.user_id = this.response.id;
+
+         this.http.get(environment.baseUrl + '/user/user-points?user_id='+this.user_id)
+      .subscribe((data) => {
+        console.log(data);
+         this.responses = data['UserPoints']['SUM(`total_points`)'];
+         console.log(this.responses);
+
+      });
 
         // const viewUserApiResp = data as ViewUserApiResp
         // this.usersByNum = Object.values(viewUserApiResp.result)
         // console.log(this.usersByNum)
       });
   }
+
+  // getUserPoints() {
+  //   this.http.get(environment.baseUrl + '/user/user-points?'+this.user_id)
+  //     .subscribe((data) => {
+  //       console.log(data);
+  //        this.response = data['result'];
+  //        console.log(this.response.userPoints);
+
+  //     });
+  // }
 
 }

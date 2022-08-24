@@ -86,21 +86,23 @@
                                                     <th class="col-md-4">Campaign Id</th>
                                                     <th class="col-md-4">Campaign Code</th>
                                                     <th class="col-md-4">Campaign Category Type</th>
+                                                    <th class="col-md-4">Points</th>
                                                 </tr>
-                                                <tr *ngFor="let loop of this.response.userCampaignsParticipateds">
-                                                    <td class="col-md-4">{{loop.campaign.id}}</td>
+                                                <tr *ngFor="let loop of this.response.userPoints">
+                                                    <td class="col-md-4">{{loop.campaign_id}}</td>
                                                     <td class="col-md-4">{{loop.campaign.campaign_code}}</td>
                                                     <td class="col-md-4">{{loop.campaign.add_category_type}}</td>
+                                                    <td class="col-md-4">{{loop.total_points}}</td>
                                                 </tr>
                                             </table>
                                             
                                     </div>
                                 </div>
                                 <div class="row mt-4 mb-4">
-                                    <div class="col-md-6" *ngFor="let loop of this.response.userPoints">
+                                    <div class="col-md-6">
                                         <p class="text-muted">User Total Points</p>
                                         <ul class="list-group">
-                                            <li class="list-group-item">{{loop.total_points}}</li>
+                                            <li class="list-group-item">{{this.responses}}</li>
                                         </ul>
                                     </div>
                                 </div>
