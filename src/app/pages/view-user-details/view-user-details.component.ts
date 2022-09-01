@@ -57,7 +57,7 @@ export class ViewUserDetailsComponent implements OnInit {
          this.http.get(environment.baseUrl + '/user/user-points?user_id='+this.user_id)
       .subscribe((data) => {
         console.log(data);
-         this.responses = data['UserPoints']['SUM(`total_points`)'];
+         this.responses = data['UserPoints']['total_points'];
          console.log(this.responses);
 
       });

@@ -48,6 +48,7 @@ import { TeacherCategoryComponent } from 'app/pages/teacher-category/teacher-cat
 import { ViewTeacherCategoryComponent } from 'app/pages/view-teacher-category/view-teacher-category.component';
 import { UpdateTeacherCategoryComponent } from 'app/pages/update-teacher-category/update-teacher-category.component';
 import { ViewUserDetailsComponent } from 'app/pages/view-user-details/view-user-details.component';
+import { ReportBySchoolComponent } from 'app/pages/report-by-school/report-by-school.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent },
@@ -99,5 +100,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'add-teacher-category', component:TeacherCategoryComponent },
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent },
     { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent },
-    { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent}
+    { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent},
+    { path: 'report-by-school', component: ReportBySchoolComponent}
 ];

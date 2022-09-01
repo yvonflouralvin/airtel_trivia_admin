@@ -74,6 +74,7 @@ import { environment } from 'environments/environment';
 import { SocketService } from "./services/socket.service";
 import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 import { ViewUserDetailsComponent } from './pages/view-user-details/view-user-details.component';
+import { ReportBySchoolComponent } from './pages/report-by-school/report-by-school.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -129,7 +130,8 @@ options: {
     TeacherCategoryComponent,
     ViewTeacherCategoryComponent,
     UpdateTeacherCategoryComponent,
-    ViewUserDetailsComponent
+    ViewUserDetailsComponent,
+    ReportBySchoolComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
