@@ -22,13 +22,13 @@ export class ViewProvinceComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.actRoute.queryParams.subscribe(param => {
-      console.log(param.page);
+    // this.actRoute.queryParams.subscribe(param => {
+    //   console.log(param.page);
    
-      this.paginationApi(param.page);
-       });
+    //   this.paginationApi(param.page);
+    //    });
 
-    //this.paginationApi(this.p);
+    this.paginationApi(this.p);
     // this.http.get(environment.baseUrl+'/province/getAllProvince')
     //   .subscribe((result)=>{
     //   console.log(result);
