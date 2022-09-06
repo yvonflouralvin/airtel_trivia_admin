@@ -24,6 +24,7 @@ export class UpdateSchoolComponent implements OnInit {
   Selectedprovince!: any
   Selecteddistrict!: any
   Selectedcommune!: any
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -68,6 +69,7 @@ export class UpdateSchoolComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.schoolname!='' && data.schoolheadmaster!='' && data.schoolcontact!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= ''){
       this.http.put(environment.baseUrl+'/school/updateregister/'+ this.schoolid, data, {observe: 'response'})
       .subscribe((response)=>{
@@ -79,6 +81,7 @@ export class UpdateSchoolComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

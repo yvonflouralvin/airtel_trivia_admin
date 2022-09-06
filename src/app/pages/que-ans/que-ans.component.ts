@@ -17,11 +17,13 @@ export class QueAnsComponent implements OnInit {
 
   response: any
   categorycode: any
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.quizcode!='' && data.quizquestion!='' && data.quizvalue1!='' && data.quizvalue2!='' && data.quizvalue3!='' && data.quizvalue4!='' && data.answervalue!=''){
       this.http.post(environment.baseUrl+'/user/question', data, {observe: 'response'})
       .subscribe((response)=>{
@@ -33,6 +35,7 @@ export class QueAnsComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

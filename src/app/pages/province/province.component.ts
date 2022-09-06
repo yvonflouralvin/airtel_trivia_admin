@@ -12,12 +12,15 @@ import { ActivatedRoute, Router} from '@angular/router';
 })
 export class ProvinceComponent implements OnInit {
 
+  clicked: any
+
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     // console.log(this.empForm.value);
      if(data.category_name!=''){
       this.http.post(environment.baseUrl+'/province/enterProvince', data, {observe: 'response'})
@@ -31,6 +34,7 @@ export class ProvinceComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

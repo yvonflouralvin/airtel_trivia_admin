@@ -15,6 +15,7 @@ export class UpdateCommuneComponent implements OnInit {
   communeid: any
   response: any
   commune!: any
+  clicked: any
   //category_status!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -34,6 +35,7 @@ export class UpdateCommuneComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.commune!=''){
       this.http.put(environment.baseUrl+'/commune/updateCommuneById/'+ this.communeid, data, {observe: 'response'})
       .subscribe((response)=>{
@@ -45,6 +47,7 @@ export class UpdateCommuneComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

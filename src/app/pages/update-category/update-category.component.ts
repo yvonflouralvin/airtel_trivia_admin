@@ -16,6 +16,7 @@ export class UpdateCategoryComponent implements OnInit {
   response: any
   category_name!: any
   category_status!: any
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -34,6 +35,7 @@ export class UpdateCategoryComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.category_name!=''){
       this.http.put(environment.baseUrl+'/user/updatecategory?id='+ this.categoryid, data, {observe: 'response'})
       .subscribe((response)=>{
@@ -45,6 +47,7 @@ export class UpdateCategoryComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

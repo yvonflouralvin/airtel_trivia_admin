@@ -26,11 +26,13 @@ export class OneQueCampaignComponent implements OnInit {
   normalQue!: any
   bonusQue!: any
   bonusCounter!:any
+  clicked = false;
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
    }
 
   onSubmit(data: any){
+    this.clicked=true;
     //data.date = new Date();
     console.log(data);
     if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!='' && data.campaign_question_type!=''){
@@ -50,6 +52,7 @@ export class OneQueCampaignComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

@@ -14,7 +14,7 @@
 </div>
 
 <div class="row">
-  <div class="col-lg-4 col-md-6 col-sm-6">
+  <div class="col-lg-6 col-md-6 col-sm-6">
     <div class="card card-stats">
       <div class="card-body ">
         <div class="row">
@@ -55,72 +55,32 @@
     </div>
   </div>
 
-  <div class="col-lg-4 col-md-6 col-sm-6">
+  <div class="col-lg-6 col-md-6 col-sm-6">
     <div class="card card-stats">
       <div class="card-body ">
         <div class="row">
-          <div class="col-5 col-md-4">
+          <!-- <div class="col-1 col-md-1">
             <div class="icon-big text-center icon-warning">
               <i class="nc-icon nc-single-02 text-warning"></i>
             </div>
-          </div>
-          <div class="col-7 col-md-8">
+          </div> -->
+          <div class="col-4 col-md-4">
             <div class="numbers">
-              <p class="card-category">All Campaigns</p>
+              <p class="card-category">Campaigns</p>
               <p class="card-title">{{this.campaigns}}
               <p>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="card-footer ">
-        <hr>
-        <div class="stats">
-          <i class="fa fa-refresh"></i> Update Now
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-lg-4 col-md-6 col-sm-6">
-    <div class="card card-stats">
-      <div class="card-body ">
-        <div class="row">
-          <div class="col-5 col-md-4">
-            <div class="icon-big text-center icon-warning">
-              <i class="nc-icon nc-badge text-primary"></i>
-            </div>
-          </div>
-          <div class="col-7 col-md-8">
+          <div class="col-4 col-md-4">
             <div class="numbers">
-              <p class="card-category">All School</p>
+              <p class="card-category">Schools</p>
               <p class="card-title">{{this.school}}
               <p>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="card-footer ">
-        <hr>
-        <div class="stats">
-          <i class="fa fa-refresh"></i> Update now
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-lg-3 col-md-6 col-sm-6">
-    <div class="card card-stats">
-      <div class="card-body ">
-        <div class="row">
-          <div class="col-5 col-md-4">
-            <div class="icon-big text-center icon-warning">
-              <i class="nc-icon nc-single-02 text-warning"></i>
-            </div>
-          </div>
-          <div class="col-7 col-md-8">
+          <div class="col-4 col-md-4">
             <div class="numbers">
-              <p class="card-category">All Provinces</p>
+              <p class="card-category">Provinces</p>
               <p class="card-title">{{this.provinces}}
               <p>
             </div>
@@ -136,20 +96,14 @@
     </div>
   </div>
 
-
   <!-- <div class="campaign-change"> -->
-    <div class="col-lg-3 col-md-6 col-sm-6">
+    <div class="col-lg-4 col-md-6 col-sm-6">
       <div class="card card-stats">
         <div class="card-body ">
           <div class="row">
-            <div class="col-5 col-md-4">
-              <div class="icon-big text-center icon-warning">
-                <i class="nc-icon nc-single-02 text-warning"></i>
-              </div>
-            </div>
             <div class="col-7 col-md-8">
               <div class="numbers">
-                <p class="card-category">Total Campaign Question<p>
+                <p class="card-category">Campaign Question<p>
                 <p class="card-title">{{this.totalCampQuest}}<p>
               </div>
             </div>
@@ -164,18 +118,13 @@
       </div>
     </div>
 
-    <div class="col-lg-3 col-md-6 col-sm-6">
+    <div class="col-lg-4 col-md-6 col-sm-6">
       <div class="card card-stats">
         <div class="card-body ">
           <div class="row">
-            <div class="col-5 col-md-4">
-              <div class="icon-big text-center icon-warning">
-                <i class="nc-icon nc-single-02 text-warning"></i>
-              </div>
-            </div>
             <div class="col-7 col-md-8">
               <div class="numbers">
-                <p class="card-category">Total Correct Percentage</p>
+                <p class="card-category">Correct Percentage</p>
                 <p class="card-title">{{this.CorrectCampQuestPercentage}}<p>
               </div>
             </div>
@@ -190,18 +139,13 @@
       </div>
     </div>
 
-    <div class="col-lg-3 col-md-6 col-sm-6">
+    <div class="col-lg-4 col-md-6 col-sm-6">
       <div class="card card-stats">
         <div class="card-body ">
           <div class="row">
-            <div class="col-5 col-md-4">
-              <div class="icon-big text-center icon-warning">
-                <i class="nc-icon nc-single-02 text-warning"></i>
-              </div>
-            </div>
             <div class="col-7 col-md-8">
               <div class="numbers">
-                <p class="card-category">Total Incorrect Percentage</p>
+                <p class="card-category">Incorrect Percentage</p>
                 <p class="card-title">{{this.InCorrectCampQuestPercentage}}<p>
               </div>
             </div>
@@ -238,27 +182,28 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
 <div class="row">
   <div class="col-md-4">
     <div class="card ">
       <div class="card-header ">
-        <h5 class="card-title">Email Statistics</h5>
-        <p class="card-category">Last Campaign Performance</p>
+        <h5 class="card-title">School Ranks</h5>
+        <p class="card-category">School Performance</p>
       </div>
       <div class="card-body ">
         <canvas id="chartEmail"></canvas>
       </div>
       <div class="card-footer ">
         <div class="legend">
-          <i class="fa fa-circle text-primary"></i> Opened
-          <i class="fa fa-circle text-warning"></i> Read
-          <i class="fa fa-circle text-danger"></i> Deleted
-          <i class="fa fa-circle text-gray"></i> Unopened
+          <i class="fa fa-circle text-success"></i> Rank 1
+          <i class="fa fa-circle text-danger"></i> Rank 2
+          <i class="fa fa-circle text-warning"></i> Rank 3
+          <i class="fa fa-circle text-gray"></i> Rank 4
+          <i class="fa fa-circle text-info"></i> Rank 5
         </div>
         <hr>
         <div class="stats">
-          <i class="fa fa-calendar"></i> Number of emails sent
+          <i class="fa fa-calendar"></i>
         </div>
       </div>
     </div>
@@ -274,8 +219,8 @@
       </div>
       <div class="card-footer">
         <div class="chart-legend">
-          <i class="fa fa-circle text-info"></i> Tesla Model S
-          <i class="fa fa-circle text-warning"></i> BMW 5 Series
+          <i class="fa fa-circle text-info"></i> School
+          <i class="fa fa-circle text-warning"></i> Points
         </div>
         <hr />
         <div class="card-stats">
@@ -284,4 +229,4 @@
       </div>
     </div>
   </div>
-</div> -->
+</div>

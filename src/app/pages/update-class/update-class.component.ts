@@ -15,6 +15,7 @@ export class UpdateClassComponent implements OnInit {
   classid: any
   response: any
   class_name!: any
+  clicked: any
   //class_status!: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -34,6 +35,7 @@ export class UpdateClassComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.class_name!=''){
       this.http.put(environment.baseUrl+'/user/updateclasses/'+ this.classid, data, {observe: 'response'})
       .subscribe((response)=>{
@@ -45,6 +47,7 @@ export class UpdateClassComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

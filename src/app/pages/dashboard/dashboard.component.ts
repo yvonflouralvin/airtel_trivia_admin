@@ -31,6 +31,7 @@ export class DashboardComponent implements OnInit {
   totalCampQuest: any;
   CorrectCampQuestPercentage: any;
   InCorrectCampQuestPercentage: any;
+  schoolRank: any;
 
   // googlemaps
   // private map: google.maps.Map
@@ -44,6 +45,18 @@ export class DashboardComponent implements OnInit {
   constructor(private http: HttpClient) { }
 
   ngOnInit() {
+
+    this.totalCampQuest = 0;
+    this.CorrectCampQuestPercentage = 0;
+    this.InCorrectCampQuestPercentage = 0;
+
+    this.http.get(environment.baseUrlD + '/school/schoolRank')
+      .subscribe((result) => {
+        console.log(result);
+        this.schoolRank = result['data'];
+        console.log(this.schoolRank[0]['total_points']);
+      });
+
     this.http.get(environment.baseUrlD + '/user/getAllUserCount')
       .subscribe((result) => {
         console.log(result);
@@ -62,19 +75,6 @@ export class DashboardComponent implements OnInit {
         this.educatorCount = result['data'];
       })
 
-    this.http.get(environment.baseUrl + '/user/allquestion')
-      .subscribe((result) => {
-        console.log(result);
-        this.questionNornmal = result['data']['totalItems'];
-      });
-
-    this.http.get(environment.baseUrl + '/campaign/allquestion')
-      .subscribe((result) => {
-        console.log(result);
-        this.questionLive = result['result']['totalItems'];
-      });
-
-    // let body = { "provinceId": [], "districtId": [], "communeId": [] }
     this.http.get(environment.baseUrlD + '/school/schoolCount')
       .subscribe((result) => {
         console.log(result);
@@ -181,124 +181,134 @@ export class DashboardComponent implements OnInit {
     // });
 
 
-    // this.canvas = document.getElementById("chartEmail");
-    // this.ctx = this.canvas.getContext("2d");
-    // this.chartEmail = new Chart(this.ctx, {
-    //   type: 'pie',
-    //   data: {
-    //     labels: [1, 2, 3],
-    //     datasets: [{
-    //       label: "Emails",
-    //       pointRadius: 0,
-    //       pointHoverRadius: 0,
-    //       backgroundColor: [
-    //         '#e3e3e3',
-    //         '#4acccd',
-    //         '#fcc468',
-    //         '#ef8157'
-    //       ],
-    //       borderWidth: 0,
-    //       data: [342, 480, 530, 120]
-    //     }]
-    //   },
+    this.canvas = document.getElementById("chartEmail");
+    this.ctx = this.canvas.getContext("2d");
+    // console.log(this.schoolRank[0]['total_points']);
+    this.chartEmail = new Chart(this.ctx, {
+      type: 'pie',
+      data: {
+        labels: [1, 2, 3],
+        datasets: [{
+          label: "Emails",
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          backgroundColor: [
+            '#00FF00',
+            '#ef8157',
+            '#fcc468',
+            '#e3e3e3',
+            '#4acccd',
+          ],
+          borderWidth: 0,
+          // data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
+          data: [730,260,230,100,70]
+        }]
+      },
 
-    //   options: {
+      options: {
 
-    //     legend: {
-    //       display: false
-    //     },
+        legend: {
+          display: false
+        },
 
-    //     pieceLabel: {
-    //       render: 'percentage',
-    //       fontColor: ['white'],
-    //       precision: 2
-    //     },
+        pieceLabel: {
+          render: 'percentage',
+          fontColor: ['white'],
+          precision: 2
+        },
 
-    //     tooltips: {
-    //       enabled: false
-    //     },
+        tooltips: {
+          enabled: false
+        },
 
-    //     scales: {
-    //       yAxes: [{
+        scales: {
+          yAxes: [{
 
-    //         ticks: {
-    //           display: false
-    //         },
-    //         gridLines: {
-    //           drawBorder: false,
-    //           zeroLineColor: "transparent",
-    //           color: 'rgba(255,255,255,0.05)'
-    //         }
+            ticks: {
+              display: false
+            },
+            gridLines: {
+              drawBorder: false,
+              zeroLineColor: "transparent",
+              color: 'rgba(255,255,255,0.05)'
+            }
 
-    //       }],
+          }],
 
-    //       xAxes: [{
-    //         barPercentage: 1.6,
-    //         gridLines: {
-    //           drawBorder: false,
-    //           color: 'rgba(255,255,255,0.1)',
-    //           zeroLineColor: "transparent"
-    //         },
-    //         ticks: {
-    //           display: false,
-    //         }
-    //       }]
-    //     },
-    //   }
-    // });
+          xAxes: [{
+            barPercentage: 1.6,
+            gridLines: {
+              drawBorder: false,
+              color: 'rgba(255,255,255,0.1)',
+              zeroLineColor: "transparent"
+            },
+            ticks: {
+              display: false,
+            }
+          }]
+        },
+      }
+    });
 
-    // var speedCanvas = document.getElementById("speedChart");
+    var speedCanvas = document.getElementById("speedChart");
 
-    // var dataFirst = {
-    //   data: [0, 19, 15, 20, 30, 40, 40, 50, 25, 30, 50, 70],
-    //   fill: false,
-    //   borderColor: '#fbc658',
-    //   backgroundColor: 'transparent',
-    //   pointBorderColor: '#fbc658',
-    //   pointRadius: 4,
-    //   pointHoverRadius: 4,
-    //   pointBorderWidth: 8,
-    // };
+    var dataFirst = {
+      data: [0, 19, 15, 20, 30, 40, 40, 50, 25, 30, 50, 70],
+      fill: false,
+      borderColor: '#fbc658',
+      backgroundColor: 'transparent',
+      pointBorderColor: '#fbc658',
+      pointRadius: 4,
+      pointHoverRadius: 4,
+      pointBorderWidth: 8,
+    };
 
-    // var dataSecond = {
-    //   data: [0, 5, 10, 12, 20, 27, 30, 34, 42, 45, 55, 63],
-    //   fill: false,
-    //   borderColor: '#51CACF',
-    //   backgroundColor: 'transparent',
-    //   pointBorderColor: '#51CACF',
-    //   pointRadius: 4,
-    //   pointHoverRadius: 4,
-    //   pointBorderWidth: 8
-    // };
+    var dataSecond = {
+      data: [0, 5, 10, 12, 20, 27, 30, 34, 42, 45, 55, 63],
+      fill: false,
+      borderColor: '#51CACF',
+      backgroundColor: 'transparent',
+      pointBorderColor: '#51CACF',
+      pointRadius: 4,
+      pointHoverRadius: 4,
+      pointBorderWidth: 8
+    };
 
-    // var speedData = {
-    //   labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    //   datasets: [dataFirst, dataSecond]
-    // };
+    var speedData = {
+      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      datasets: [dataFirst, dataSecond]
+    };
 
-    // var chartOptions = {
-    //   legend: {
-    //     display: false,
-    //     position: 'top'
-    //   }
-    // };
+    var chartOptions = {
+      legend: {
+        display: false,
+        position: 'top'
+      }
+    };
 
-    // var lineChart = new Chart(speedCanvas, {
-    //   type: 'line',
-    //   hover: false,
-    //   data: speedData,
-    //   options: chartOptions
-    // });
+    var lineChart = new Chart(speedCanvas, {
+      type: 'line',
+      hover: false,
+      data: speedData,
+      options: chartOptions
+    });
   }
 
   filterChange(e: any) {
     console.log('filter')
     console.log(e.target.value);
     this.campCode = decodeURIComponent(e.target.value);
-    this.getCampaignQuestDetails();
+    
+    if(this.campCode == 'Select Campaign'){
+      this.ngOnInit();
+    }else{
+      this.getCampaignQuestDetails();
+    }
   }
 
   getCampaignQuestDetails() {
+
+    this.campaigns = 1;
     // console.log(this.campCode);
     this.http.get(environment.baseUrlD + '/campQuest/byId?CamQuesId=' + this.campCode)
       .subscribe((result) => {
@@ -317,6 +327,39 @@ export class DashboardComponent implements OnInit {
         console.log(result);
         this.InCorrectCampQuestPercentage = result['data']
       })
+
+      this.http.get(environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=' + this.campCode)
+      .subscribe((result) => {
+        console.log(result);
+        this.users = result['totalUsers'];
+        this.studentCount = result['totalStudents'];
+        this.educatorCount = result['totalEducators'];
+      });
+
+    //   this.http.get(environment.baseUrlD + '/user/getStudentUserCount')
+    //   .subscribe((result) => {
+    //     console.log(result);
+    //     this.studentCount = result['data'];
+    //   })
+
+    // this.http.get(environment.baseUrlD + '/user/getEducatorUserCount2')
+    //   .subscribe((result) => {
+    //     console.log(result);
+    //     this.educatorCount = result['data'];
+    //   })
+
+    this.http.get(environment.baseUrlD + '/school/schoolCountByCampaign?CamQuesId=' + this.campCode)
+      .subscribe((result) => {
+        console.log(result);
+        this.school = result['data'];
+      });
+
+      this.http.get(environment.baseUrlD + '/province/provinceCountByCampaign?CamQuesId=' + this.campCode)
+      .subscribe((result) => {
+        console.log(result);
+        this.provinces = result['data'];
+      })
+
   }
 
 }

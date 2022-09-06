@@ -12,12 +12,15 @@ import { ActivatedRoute, Router} from '@angular/router';
 })
 export class TeacherCategoryComponent implements OnInit {
 
+  clicked: any;
+
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.teacherCategory!=''){
       this.http.post(environment.baseUrl+'/teacher/category', data, {observe: 'response'})
       .subscribe((response)=>{
@@ -29,6 +32,7 @@ export class TeacherCategoryComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

@@ -12,12 +12,15 @@ import { ActivatedRoute, Router} from '@angular/router';
 })
 export class ClassComponent implements OnInit {
 
+  clicked: any;
+
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.class_name!=''){
       this.http.post(environment.baseUrl+'/user/classes', data, {observe: 'response'})
       .subscribe((response)=>{
@@ -34,6 +37,7 @@ export class ClassComponent implements OnInit {
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }

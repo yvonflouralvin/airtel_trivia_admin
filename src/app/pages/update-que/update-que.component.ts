@@ -30,6 +30,7 @@ export class UpdateQueComponent implements OnInit {
     {value: "3", name: "Option 3"},
     {value: "4", name: "Option 4"}
   ]
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -61,6 +62,7 @@ export class UpdateQueComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.category_id!='' && data.quiz_question!='' && data.quiz_value1!='' && data.quiz_value2!='' && data.quiz_value3!='' && data.quiz_value4!='' && data.answer_value!= ''){
       this.http.put(environment.baseUrl+'/user/updatequestion/'+ this.quizid, data, {observe: 'response'})
       .subscribe((response)=>{
@@ -72,6 +74,7 @@ export class UpdateQueComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

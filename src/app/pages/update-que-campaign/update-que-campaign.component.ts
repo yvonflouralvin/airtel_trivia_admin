@@ -37,6 +37,7 @@ export class UpdateQueCampaignComponent implements OnInit {
     {value: "4", name: "Option 4"}
   ]
   campaign_question_type!: any
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -68,6 +69,7 @@ export class UpdateQueCampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     console.log(data);
     if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!= '' &&data.campaign_question_type!=''){
       this.http.put(environment.baseUrl+'/campaign/updatequestion/'+ this.quizid, data, {observe: 'response'})
@@ -80,6 +82,7 @@ export class UpdateQueCampaignComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

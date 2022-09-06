@@ -13,24 +13,15 @@ import { ActivatedRoute, Router} from '@angular/router';
 })
 export class CategoryComponent implements OnInit {
 
-  //empForm!: FormGroup;
+  clicked = false;
 
-  //category!: FormArray;
-
-  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) {
-    // this.empForm = this.fb.group({
-    //   category: this.fb.group({
-    //     category_name: ['',Validators.required],
-    //   })
-    // });
-
-    // this.category = this.empForm.get("category") as FormArray;
-   }
+  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) {   }
 
   ngOnInit(): void {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     // console.log(this.empForm.value);
      if(data.category_name!=''){
       this.http.post(environment.baseUrl+'/user/category', data, {observe: 'response'})
@@ -49,6 +40,7 @@ export class CategoryComponent implements OnInit {
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }

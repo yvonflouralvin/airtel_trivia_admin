@@ -60,6 +60,7 @@ export class UpdateCampaignComponent implements OnInit {
   addCategoryType!: any
   normalQue!: any
   bonusQue!:any
+  clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -272,6 +273,7 @@ export class UpdateCampaignComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!="" && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!=''){
       this.http.put(environment.baseUrl+'/update/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
@@ -284,6 +286,7 @@ export class UpdateCampaignComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
+      this.clicked=false;
     });
   }
     else{

@@ -9,3 +9,8 @@
 /* .side{
     padding-left: 0%;
 } */
+
+.card-stats .card-body .numbers {
+    text-align: center;
+    font-size: 2em;
+}

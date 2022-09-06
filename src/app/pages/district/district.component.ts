@@ -14,6 +14,7 @@ export class DistrictComponent implements OnInit {
 
   province!: any
   response!: any
+  clicked: any
 
   constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
 
@@ -26,6 +27,7 @@ export class DistrictComponent implements OnInit {
   }
 
   onSubmit(data: any){
+    this.clicked=true;
     // console.log(this.empForm.value);
      if(data.category_name!=''){
       this.http.post(environment.baseUrl+'/district/enterDistrict', data, {observe: 'response'})
@@ -44,6 +46,7 @@ export class DistrictComponent implements OnInit {
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }
