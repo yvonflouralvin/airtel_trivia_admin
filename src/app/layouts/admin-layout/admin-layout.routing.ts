@@ -101,5 +101,5 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent },
     { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent },
     { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent},
-    { path: 'report-by-school', component: ReportBySchoolComponent}
+    { path: 'report-by-school', component: ReportBySchoolComponent},
 ];

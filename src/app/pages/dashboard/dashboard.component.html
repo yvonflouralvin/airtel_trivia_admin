@@ -125,7 +125,7 @@
             <div class="col-7 col-md-8">
               <div class="numbers">
                 <p class="card-category">Correct Percentage</p>
-                <p class="card-title">{{this.CorrectCampQuestPercentage}}<p>
+                <p class="card-title">{{this.CorrectCampQuestPercentage}} %<p>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@
             <div class="col-7 col-md-8">
               <div class="numbers">
                 <p class="card-category">Incorrect Percentage</p>
-                <p class="card-title">{{this.InCorrectCampQuestPercentage}}<p>
+                <p class="card-title">{{this.InCorrectCampQuestPercentage}}  %<p>
               </div>
             </div>
           </div>
@@ -184,31 +184,33 @@
   </div>
 </div> -->
 <div class="row">
-  <div class="col-md-4">
+  <div class="col-md-12">
     <div class="card ">
       <div class="card-header ">
         <h5 class="card-title">School Ranks</h5>
         <p class="card-category">School Performance</p>
       </div>
+      <div class="row">
+      <div class="col-md-8">
       <div class="card-body ">
         <canvas id="chartEmail"></canvas>
       </div>
+    </div>
+    <div class="col-md-4">
       <div class="card-footer ">
         <div class="legend">
-          <i class="fa fa-circle text-success"></i> Rank 1
-          <i class="fa fa-circle text-danger"></i> Rank 2
-          <i class="fa fa-circle text-warning"></i> Rank 3
-          <i class="fa fa-circle text-gray"></i> Rank 4
-          <i class="fa fa-circle text-info"></i> Rank 5
-        </div>
-        <hr>
-        <div class="stats">
-          <i class="fa fa-calendar"></i>
+          <p><i class="fa fa-circle text-success"></i> Rank 1 {{this.schoolName[0]['schoolname']}}</p>
+          <p><i class="fa fa-circle text-danger"></i> Rank 2 {{this.schoolName[1]['schoolname']}}</p>
+          <p><i class="fa fa-circle text-warning"></i> Rank 3 {{this.schoolName[2]['schoolname']}}</p>
+          <p><i class="fa fa-circle text-gray"></i> Rank 4 {{this.schoolName[3]['schoolname']}}</p>
+          <p><i class="fa fa-circle text-info"></i> Rank 5 {{this.schoolName[4]['schoolname']}}</p>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-md-8">
+    </div>
+  </div>
+  <!-- <div class="col-md-7">
     <div class="card card-chart">
       <div class="card-header">
         <h5 class="card-title">NASDAQ: AAPL</h5>
@@ -228,5 +230,5 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 </div>

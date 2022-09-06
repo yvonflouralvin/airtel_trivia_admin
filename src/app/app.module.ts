@@ -131,7 +131,7 @@ options: {
     ViewTeacherCategoryComponent,
     UpdateTeacherCategoryComponent,
     ViewUserDetailsComponent,
-    ReportBySchoolComponent
+    ReportBySchoolComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
@@ -155,7 +155,7 @@ options: {
     MatButtonToggleModule,
     NgxPaginationModule,
     MatListModule,
-    SocketIoModule.forRoot(config), 
+    SocketIoModule.forRoot(config),
 //NgxLoaderModule
 //NotifierModule
 ],

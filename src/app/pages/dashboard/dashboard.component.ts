@@ -4,6 +4,7 @@ import { environment } from 'environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from 'app/auth.service';
 import { result } from 'underscore';
+import * as _ from 'underscore';
 //import { Loader } from '@googlemaps/js-api-loader';
 
 @Component({
@@ -32,6 +33,7 @@ export class DashboardComponent implements OnInit {
   CorrectCampQuestPercentage: any;
   InCorrectCampQuestPercentage: any;
   schoolRank: any;
+  schoolName: any;
 
   // googlemaps
   // private map: google.maps.Map
@@ -50,12 +52,12 @@ export class DashboardComponent implements OnInit {
     this.CorrectCampQuestPercentage = 0;
     this.InCorrectCampQuestPercentage = 0;
 
-    this.http.get(environment.baseUrlD + '/school/schoolRank')
-      .subscribe((result) => {
-        console.log(result);
-        this.schoolRank = result['data'];
-        console.log(this.schoolRank[0]['total_points']);
-      });
+    // this.http.get(environment.baseUrlD + '/school/schoolRank')
+    //   .subscribe((result) => {
+    //     console.log(result);
+    //     this.schoolRank = result['data'];
+    //     console.log(this.schoolRank[0]['total_points']);
+    //   });
 
     this.http.get(environment.baseUrlD + '/user/getAllUserCount')
       .subscribe((result) => {
@@ -181,13 +183,20 @@ export class DashboardComponent implements OnInit {
     // });
 
 
+    this.http.get(environment.baseUrlD + '/school/schoolRank')
+    .subscribe((result) => {
+    console.log(result);
+    this.schoolRank = result['data'];
+    // this.schoolName = result['data'][0]['school']['schoolname'];
+    this.schoolName = _.pluck(result['data'], 'school');
+    console.log(this.schoolName);
     this.canvas = document.getElementById("chartEmail");
     this.ctx = this.canvas.getContext("2d");
-    // console.log(this.schoolRank[0]['total_points']);
+    
     this.chartEmail = new Chart(this.ctx, {
       type: 'pie',
       data: {
-        labels: [1, 2, 3],
+        labels: [this.schoolName[0]['schoolname'], this.schoolName[1]['schoolname'], this.schoolName[2]['schoolname'], this.schoolName[3]['schoolname'], this.schoolName[4]['schoolname']],
         datasets: [{
           label: "Emails",
           pointRadius: 0,
@@ -200,8 +209,8 @@ export class DashboardComponent implements OnInit {
             '#4acccd',
           ],
           borderWidth: 0,
-          // data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
-          data: [730,260,230,100,70]
+          data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
+          // data: [730,260,230,100,70]
         }]
       },
 
@@ -218,7 +227,7 @@ export class DashboardComponent implements OnInit {
         },
 
         tooltips: {
-          enabled: false
+          enabled: true
         },
 
         scales: {
@@ -249,6 +258,8 @@ export class DashboardComponent implements OnInit {
         },
       }
     });
+    });
+
 
     var speedCanvas = document.getElementById("speedChart");
 
@@ -309,6 +320,83 @@ export class DashboardComponent implements OnInit {
   getCampaignQuestDetails() {
 
     this.campaigns = 1;
+
+    this.http.get(environment.baseUrlD + '/school/schoolRankByCampaign?CamQuesId=' + this.campCode)
+    .subscribe((result) => {
+    console.log(result);
+    this.schoolRank = result['data'];
+    this.schoolName = _.pluck(result['data'], 'school');
+    console.log(this.schoolRank[0]['total_points']);
+    this.canvas = document.getElementById("chartEmail");
+    this.ctx = this.canvas.getContext("2d");
+    
+    this.chartEmail = new Chart(this.ctx, {
+      type: 'pie',
+      data: {
+        labels: [this.schoolName[0]['schoolname'], this.schoolName[1]['schoolname'], this.schoolName[2]['schoolname'], this.schoolName[3]['schoolname'], this.schoolName[4]['schoolname']],
+        datasets: [{
+          label: "Emails",
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          backgroundColor: [
+            '#00FF00',
+            '#ef8157',
+            '#fcc468',
+            '#e3e3e3',
+            '#4acccd',
+          ],
+          borderWidth: 0,
+          data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
+          // data: [5,4,0,0,0]
+        }]
+      },
+
+      options: {
+
+        legend: {
+          display: false
+        },
+
+        pieceLabel: {
+          render: 'percentage',
+          fontColor: ['white'],
+          precision: 2
+        },
+
+        tooltips: {
+          enabled: false
+        },
+
+        scales: {
+          yAxes: [{
+
+            ticks: {
+              display: false
+            },
+            gridLines: {
+              drawBorder: false,
+              zeroLineColor: "transparent",
+              color: 'rgba(255,255,255,0.05)'
+            }
+
+          }],
+
+          xAxes: [{
+            barPercentage: 1.6,
+            gridLines: {
+              drawBorder: false,
+              color: 'rgba(255,255,255,0.1)',
+              zeroLineColor: "transparent"
+            },
+            ticks: {
+              display: false,
+            }
+          }]
+        },
+      }
+    });
+    });
+
     // console.log(this.campCode);
     this.http.get(environment.baseUrlD + '/campQuest/byId?CamQuesId=' + this.campCode)
       .subscribe((result) => {
