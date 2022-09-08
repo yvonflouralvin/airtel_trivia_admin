@@ -382,7 +382,7 @@ export class DashboardComponent implements OnInit {
         },
 
         tooltips: {
-          enabled: false
+          enabled: true
         },
 
         scales: {
