@@ -1,0 +1,41 @@
+<div class="column">
+    <div class="container-fluid">
+     <div class="card">
+        <div class="login">
+            <h1 class="heading_login">Admin Registration</h1>
+        </div>
+        <div class="form-body">
+            <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+                <div class="row">
+                    <div class="col-8">
+                        <div class="form-group">
+                        <label>Username *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Username" ngModel>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-8">
+                        <div class="form-group">
+                        <label for="exampleInputEmail1">Email *</label>
+                        <input type="email" class="form-control" name="email" placeholder="Email" ngModel>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-8">
+                        <div class="form-group">
+                        <label for="exampleInputEmail1">Password *</label>
+                        <input type="password" class="form-control" name="password" placeholder="Password" ngModel>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- <a routerLink="dashboard"><button type="submit" class="btn btn-warning submit_but">Login</button></a> -->
+                    <button [disabled]="clicked" type="submit" class="btn btn-warning submit_but">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+</div>

@@ -4,6 +4,8 @@ import { environment } from 'environments/environment';
 import { observable } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
+import { AuthService } from 'app/services/auth.service';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -12,42 +14,62 @@ import { ActivatedRoute, Router} from '@angular/router';
 })
 export class LoginComponent implements OnInit {
 
-  clicked: any
+  clicked = false;
+  email: any;
+  password: any;
+  returnUrl: any;
 
-  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router) { }
-
-  ngOnInit(): void {
+  constructor(private http: HttpClient,private actRoute: ActivatedRoute,private router: Router, private authService: AuthService) {
+    // redirect to home if already logged in
+    if (this.authService.currentUserValue) { 
+      this.router.navigate(['dashboard']);
+   }
   }
 
-  onSubmit(data: any){
-  //   this.clicked=true;
-  //   if(data.email!='' && data.password!=''){
-  //     this.http.post(environment.baseUrl+'/admin/login', data, {observe: 'response'})
-  //     .subscribe((response)=>{
-  //     console.log(response);
-  //     if(response.status==200){
-  //       let token = response['body']['data']['token'];
-  //       Swal.fire('Thank you...', 'Succesfully Login!', 'success');
-  //       localStorage.setItem('token', token);
-  //       this.router.navigate(['dashboard']);
-  //     }
-  //     else{
-  //       Swal.fire('Invalid Email! Please Login With Valid Credentials!');
-  //     }
-  //   });
-  // }
-  //   else{
-  //     Swal.fire('Login Details Are Required!');
-  //   }
-  //   this.clicked=false;
-   }
+  ngOnInit(): void {
+    // get return url from route parameters or default to '/'
+    this.returnUrl = this.actRoute.snapshot.queryParams['returnUrl'] || 'dashboard';
+  }
 
-  //  logout() {
-  //   localStorage.removeItem("token"); 
-  // }  
-  
-  // isLoggedIn() {   
-  //   return false;  
-  // } 
+  onSubmit(data:any){
+    this.clicked=true;
+    this.authService.login(data)
+            .pipe(first())
+            .subscribe(
+              data => {
+                    // get return url from query parameters or default to home page
+                    this.router.navigate([this.returnUrl]);
+                    this.clicked = false;
+                    // this.router.navigate(['dashboard']);
+                },
+                 error => {
+                    // this.error = error;
+                    Swal.fire('Invalid Email! Please Login With Valid Credentials!');
+                    this.clicked = false;
+                });
+            }
+  //   if(data.email!='' && data.password!=''){
+    // this.authService.login(data)
+    // .pipe(first())
+    //   .subscribe((response)=>{
+    //   console.log(response);
+    //   if(response.status==200){
+    //     let token = response['body']['data']['token'];
+    //     Swal.fire('Thank you...', 'Succesfully Login!', 'success');
+    //     localStorage.setItem('token', token);
+    //     this.router.navigate(['dashboard']);
+    //   }
+    //   else{
+    //     Swal.fire('Invalid Email! Please Login With Valid Credentials!');
+    //   }
+    //   this.clicked=false;
+    // });
+  // }
+  //   // else{
+  //   //   Swal.fire('Login Details Are Required!');
+  //   // }
+  //   this.clicked=false;
+  //  }
+
 
 }

@@ -2,9 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import Chart from 'chart.js';
 import { environment } from 'environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { AuthService } from 'app/auth.service';
+import { AuthService } from 'app/services/auth.service';
 import { result } from 'underscore';
 import * as _ from 'underscore';
+import { Router } from '@angular/router';
+import { UserService } from 'app/services/users.service';
+import { first } from 'rxjs/operators';
 //import { Loader } from '@googlemaps/js-api-loader';
 
 @Component({
@@ -34,6 +37,9 @@ export class DashboardComponent implements OnInit {
   InCorrectCampQuestPercentage: any;
   schoolRank: any;
   schoolName: any;
+  user: any;
+  topRankSchool: any;
+  schoolData: any;
 
   // googlemaps
   // private map: google.maps.Map
@@ -43,10 +49,16 @@ export class DashboardComponent implements OnInit {
   public chartColor;
   public chartEmail;
   public chartHours;
+  
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,private authService: AuthService,private router: Router,private userService: UserService) { }
 
   ngOnInit() {
+
+  //   this.userService.getAll().pipe(first()).subscribe(users => {
+  //     // this.loading = false;
+  //     this.user = users;
+  // });
 
     this.totalCampQuest = 0;
     this.CorrectCampQuestPercentage = 0;
@@ -182,21 +194,23 @@ export class DashboardComponent implements OnInit {
     //   }
     // });
 
+    //-----------------Pie-Chart Start-----------
 
     this.http.get(environment.baseUrlD + '/school/schoolRank')
     .subscribe((result) => {
     console.log(result);
-    this.schoolRank = result['data'];
-    // this.schoolName = result['data'][0]['school']['schoolname'];
-    this.schoolName = _.pluck(result['data'], 'school');
-    console.log(this.schoolName);
+    this.schoolData = result['data'];
+    this.schoolRank = _.pluck(result['data'], 'total_points');
+    this.topRankSchool = _.pluck(result['data'], 'school');
+    this.schoolName = _.pluck(this.topRankSchool, 'schoolname');
+    console.log(this.schoolRank);
     this.canvas = document.getElementById("chartEmail");
     this.ctx = this.canvas.getContext("2d");
     
     this.chartEmail = new Chart(this.ctx, {
       type: 'pie',
       data: {
-        labels: [this.schoolName[0]['schoolname'], this.schoolName[1]['schoolname'], this.schoolName[2]['schoolname'], this.schoolName[3]['schoolname'], this.schoolName[4]['schoolname']],
+        labels: this.schoolName,
         datasets: [{
           label: "Emails",
           pointRadius: 0,
@@ -209,7 +223,7 @@ export class DashboardComponent implements OnInit {
             '#4acccd',
           ],
           borderWidth: 0,
-          data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
+          data: this.schoolRank
           // data: [730,260,230,100,70]
         }]
       },
@@ -260,49 +274,51 @@ export class DashboardComponent implements OnInit {
     });
     });
 
+    //---------------Pie-Chart End---------------------
 
-    var speedCanvas = document.getElementById("speedChart");
 
-    var dataFirst = {
-      data: [0, 19, 15, 20, 30, 40, 40, 50, 25, 30, 50, 70],
-      fill: false,
-      borderColor: '#fbc658',
-      backgroundColor: 'transparent',
-      pointBorderColor: '#fbc658',
-      pointRadius: 4,
-      pointHoverRadius: 4,
-      pointBorderWidth: 8,
-    };
+    // var speedCanvas = document.getElementById("speedChart");
 
-    var dataSecond = {
-      data: [0, 5, 10, 12, 20, 27, 30, 34, 42, 45, 55, 63],
-      fill: false,
-      borderColor: '#51CACF',
-      backgroundColor: 'transparent',
-      pointBorderColor: '#51CACF',
-      pointRadius: 4,
-      pointHoverRadius: 4,
-      pointBorderWidth: 8
-    };
+    // var dataFirst = {
+    //   data: [0, 19, 15, 20, 30, 40, 40, 50, 25, 30, 50, 70],
+    //   fill: false,
+    //   borderColor: '#fbc658',
+    //   backgroundColor: 'transparent',
+    //   pointBorderColor: '#fbc658',
+    //   pointRadius: 4,
+    //   pointHoverRadius: 4,
+    //   pointBorderWidth: 8,
+    // };
 
-    var speedData = {
-      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      datasets: [dataFirst, dataSecond]
-    };
+    // var dataSecond = {
+    //   data: [0, 5, 10, 12, 20, 27, 30, 34, 42, 45, 55, 63],
+    //   fill: false,
+    //   borderColor: '#51CACF',
+    //   backgroundColor: 'transparent',
+    //   pointBorderColor: '#51CACF',
+    //   pointRadius: 4,
+    //   pointHoverRadius: 4,
+    //   pointBorderWidth: 8
+    // };
 
-    var chartOptions = {
-      legend: {
-        display: false,
-        position: 'top'
-      }
-    };
+    // var speedData = {
+    //   labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    //   datasets: [dataFirst, dataSecond]
+    // };
 
-    var lineChart = new Chart(speedCanvas, {
-      type: 'line',
-      hover: false,
-      data: speedData,
-      options: chartOptions
-    });
+    // var chartOptions = {
+    //   legend: {
+    //     display: false,
+    //     position: 'top'
+    //   }
+    // };
+
+    // var lineChart = new Chart(speedCanvas, {
+    //   type: 'line',
+    //   hover: false,
+    //   data: speedData,
+    //   options: chartOptions
+    // });
   }
 
   filterChange(e: any) {
@@ -324,16 +340,18 @@ export class DashboardComponent implements OnInit {
     this.http.get(environment.baseUrlD + '/school/schoolRankByCampaign?CamQuesId=' + this.campCode)
     .subscribe((result) => {
     console.log(result);
-    this.schoolRank = result['data'];
-    this.schoolName = _.pluck(result['data'], 'school');
-    console.log(this.schoolRank[0]['total_points']);
+    this.schoolData = result['data'];
+    this.schoolRank = _.pluck(result['data'], 'total_points');
+    this.topRankSchool = _.pluck(result['data'], 'school');
+    this.schoolName = _.pluck(this.topRankSchool, 'schoolname')
+    console.log(this.schoolName);
     this.canvas = document.getElementById("chartEmail");
     this.ctx = this.canvas.getContext("2d");
     
     this.chartEmail = new Chart(this.ctx, {
       type: 'pie',
       data: {
-        labels: [this.schoolName[0]['schoolname'], this.schoolName[1]['schoolname'], this.schoolName[2]['schoolname'], this.schoolName[3]['schoolname'], this.schoolName[4]['schoolname']],
+        labels: this.schoolName,
         datasets: [{
           label: "Emails",
           pointRadius: 0,
@@ -346,7 +364,7 @@ export class DashboardComponent implements OnInit {
             '#4acccd',
           ],
           borderWidth: 0,
-          data: [this.schoolRank[0]['total_points'], this.schoolRank[1]['total_points'], this.schoolRank[2]['total_points'], this.schoolRank[3]['total_points'], this.schoolRank[4]['total_points']]
+          data: this.schoolRank
           // data: [5,4,0,0,0]
         }]
       },
@@ -449,5 +467,6 @@ export class DashboardComponent implements OnInit {
       })
 
   }
+
 
 }

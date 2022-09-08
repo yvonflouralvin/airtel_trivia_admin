@@ -1,8 +1,25 @@
-.login {
+::ng-deep .mat-typography{
+    background-color: #ed1b24;
+}
+
+.card{
     display: flex;
     justify-content: center;
-    margin-top: 6%;
-    width: 100%;
+    width: 40%;
+    top: 15vh;
+    left: 30%;
+    height: 65vh;
+}
+
+.login {
+   position: relative;
+   text-align: center;
+   /* top: 4vh; */
+}
+
+.form-body{
+    position: relative;
+    /* top: 4vh; */
 }
 
 .logo {
@@ -14,16 +31,16 @@
 }
 
 .heading_login {
-    top: 54px;
-    position: relative;
-    left: -30px;
+    font-size: 25px;
+    font-weight: 500;
+    color: #ed1b24;
 }
 
 .row {
     position: relative;
     display: flex;
     justify-content: center;
-    margin-top: 5%;
+    margin-top: 3%;
 }
 
 .row_design {
@@ -31,7 +48,7 @@
 }
 
 .submit_but {
-    background-color: #eb9038 !important;
+    background-color: #ed1b24 !important;
 }
 
 

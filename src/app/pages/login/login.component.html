@@ -1,42 +1,36 @@
 <div class="column">
     <div class="container-fluid">
+     <div class="card">
         <div class="login">
-            <div class="logo">
-                
-                  <!-- <div class="logo-image-small">
-                    <img class="logo-image" src="../../assets/img/vouch.png">
-                  </div> -->
-                
-                <!-- <a href="http://3.108.135.160/" class="simple-text logo-normal">
-                  Vouch.Club
-                </a> -->
-              </div>
-              <br>
-            <h1 class="heading_login">Airtel Trivia Login</h1>
+            <h1 class="heading_login">Admin Login</h1>
         </div>
-        <div class="">
+        <div class="form-body">
             <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
-                <div class="row align-items-start">
-                    <div class="col-md-4 px-1">
+                <div class="row">
+                    <div class="col-8">
                         <div class="form-group">
-                        <label>Username</label>
-                        <input type="text" class="form-control" name="email" placeholder="Username" ngModel>
+                        <label>Email *</label>
+                        <input type="text" class="form-control" name="email" placeholder="Email" ngModel>
                         </div>
                     </div>
                 </div>
-                <div class="row align-items-start row_design">
-                    <div class="col-md-4 px-1">
+                <div class="row">
+                    <div class="col-8">
                         <div class="form-group">
-                        <label for="exampleInputEmail1">Password</label>
+                        <label for="exampleInputEmail1">Password *</label>
                         <input type="password" class="form-control" name="password" placeholder="Password" ngModel>
                         </div>
                     </div>
                 </div>
-                <div class="row align-items-start row_design">
-                    <a routerLink="dashboard"><button type="submit" class="btn btn-warning submit_but">Login</button></a>
-                    <!-- <button [disabled]="clicked" type="submit" class="btn btn-warning submit_but">Login</button> -->
+                <div class="row">
+                    <!-- <a routerLink="dashboard"><button type="submit" class="btn btn-warning submit_but">Login</button></a> -->
+                    <button [disabled]="clicked" type="submit" class="btn btn-danger submit_but">Login</button>
                 </div>
             </form>
+            <!-- <div class="row">
+                <p>New User<a routerLink="register">Register Here</a></p>
+            </div> -->
         </div>
+    </div>
     </div>
 </div>

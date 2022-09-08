@@ -1,0 +1,55 @@
+::ng-deep .mat-typography{
+    background-color: #ed1b24;
+}
+
+.card{
+    display: flex;
+    justify-content: center;
+    width: 40%;
+    top: 15vh;
+    left: 30%;
+    height: 65vh;
+}
+
+.login {
+   position: relative;
+   text-align: center;
+   /* top: 4vh; */
+}
+
+.form-body{
+    position: relative;
+    /* top: 4vh; */
+}
+
+.logo {
+    position: relative;
+}
+
+.logo-image {
+    width:130px;
+}
+
+.heading_login {
+    font-size: 25px;
+    font-weight: 500;
+    color: #ed1b24;
+}
+
+
+.row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 3%;
+}
+
+.row_design {
+    margin-top:1% !important;
+}
+
+.submit_but {
+    background-color: #ed1b24 !important;
+}
+
+

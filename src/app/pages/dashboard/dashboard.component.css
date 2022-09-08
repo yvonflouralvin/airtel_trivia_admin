@@ -15,6 +15,11 @@
     font-size: 2em;
 }
 
-.legend{
-    margin-top: 20%;
+.card-footer{
+    position: relative;
+    top: 10%;
 }
+
+/* .legend{
+    margin-top: 20%;
+} */

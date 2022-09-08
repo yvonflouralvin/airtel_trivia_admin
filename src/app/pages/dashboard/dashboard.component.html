@@ -97,35 +97,20 @@
   </div>
 
   <!-- <div class="campaign-change"> -->
-    <div class="col-lg-4 col-md-6 col-sm-6">
+    <div class="col-lg-6 col-md-6 col-sm-6">
       <div class="card card-stats">
         <div class="card-body ">
           <div class="row">
-            <div class="col-7 col-md-8">
+            <div class="col-6 col-md-6">
               <div class="numbers">
                 <p class="card-category">Campaign Question<p>
                 <p class="card-title">{{this.totalCampQuest}}<p>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="card-footer ">
-          <hr>
-          <div class="stats">
-            <i class="fa fa-refresh"></i> Update Now
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-lg-4 col-md-6 col-sm-6">
-      <div class="card card-stats">
-        <div class="card-body ">
-          <div class="row">
-            <div class="col-7 col-md-8">
+            <div class="col-6 col-md-6">
               <div class="numbers">
-                <p class="card-category">Correct Percentage</p>
-                <p class="card-title">{{this.CorrectCampQuestPercentage}} %<p>
+                <p class="card-category">Bonus OtpIN</p>
+                <p class="card-title">0<p>
               </div>
             </div>
           </div>
@@ -139,11 +124,17 @@
       </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-sm-6">
+    <div class="col-lg-6 col-md-6 col-sm-6">
       <div class="card card-stats">
         <div class="card-body ">
           <div class="row">
-            <div class="col-7 col-md-8">
+            <div class="col-6 col-md-6">
+              <div class="numbers">
+                <p class="card-category">Correct Percentage</p>
+                <p class="card-title">{{this.CorrectCampQuestPercentage}} %<p>
+              </div>
+            </div>
+            <div class="col-6 col-md-6">
               <div class="numbers">
                 <p class="card-category">Incorrect Percentage</p>
                 <p class="card-title">{{this.InCorrectCampQuestPercentage}}  %<p>
@@ -160,8 +151,31 @@
       </div>
     </div>
 
-  <!-- </div> -->
+</div>
 
+<div class="row">
+  <div class="col-md-12">
+    <div class="card ">
+      <div class="card-header ">
+        <h5 class="card-title">School Ranks</h5>
+        <p class="card-category">School Performance</p>
+      </div>
+      <div class="row">
+      <div class="col-md-8">
+      <div class="card-body ">
+        <canvas id="chartEmail"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-footer ">
+        <div class="legend" *ngFor="let schoolname of schoolData | slice:0:10">
+          <p>Rank {{this.schoolname.rank}} {{this.schoolname.school.schoolname}} - {{this.schoolname.total_points}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
 </div>
 
 <!-- <div class="row">
@@ -183,46 +197,21 @@
     </div>
   </div>
 </div> -->
-<div class="row">
-  <div class="col-md-12">
-    <div class="card ">
-      <div class="card-header ">
-        <h5 class="card-title">School Ranks</h5>
-        <p class="card-category">School Performance</p>
-      </div>
-      <div class="row">
-      <div class="col-md-8">
-      <div class="card-body ">
-        <canvas id="chartEmail"></canvas>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card-footer ">
-        <div class="legend">
-          <p><i class="fa fa-circle text-success"></i> Rank 1 {{this.schoolName[0]['schoolname']}}</p>
-          <p><i class="fa fa-circle text-danger"></i> Rank 2 {{this.schoolName[1]['schoolname']}}</p>
-          <p><i class="fa fa-circle text-warning"></i> Rank 3 {{this.schoolName[2]['schoolname']}}</p>
-          <p><i class="fa fa-circle text-gray"></i> Rank 4 {{this.schoolName[3]['schoolname']}}</p>
-          <p><i class="fa fa-circle text-info"></i> Rank 5 {{this.schoolName[4]['schoolname']}}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-    </div>
-  </div>
-  <!-- <div class="col-md-7">
+
+<!-- <div class="row">
+   <div class="col-md-12">
     <div class="card card-chart">
       <div class="card-header">
-        <h5 class="card-title">NASDAQ: AAPL</h5>
-        <p class="card-category">Line Chart with Points</p>
+        <h5 class="card-title">User Data</h5>
+        <p class="card-category">Line Chart with Users</p>
       </div>
       <div class="card-body">
         <canvas id="speedChart" width="400" height="100"></canvas>
       </div>
       <div class="card-footer">
         <div class="chart-legend">
-          <i class="fa fa-circle text-info"></i> School
-          <i class="fa fa-circle text-warning"></i> Points
+          <i class="fa fa-circle text-info"></i> Students
+          <i class="fa fa-circle text-warning"></i> Educators
         </div>
         <hr />
         <div class="card-stats">
@@ -230,5 +219,5 @@
         </div>
       </div>
     </div>
-  </div> -->
-</div>
+  </div>
+</div> -->

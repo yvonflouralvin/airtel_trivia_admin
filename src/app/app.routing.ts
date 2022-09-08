@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { LoginComponent } from './pages/login/login.component';
+import { RegisterComponent } from 'app/pages/register/register.component';
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
 
 export const AppRoutes: Routes = [
@@ -8,7 +9,13 @@ export const AppRoutes: Routes = [
     path: '',
     component: LoginComponent,
     pathMatch: 'full',
-  }, {
+  },
+  {
+    path: 'register',
+    component: RegisterComponent,
+    pathMatch: 'full',
+  },
+   {
     path: '',
     component: AdminLayoutComponent,
     children: [
@@ -20,20 +27,8 @@ export const AppRoutes: Routes = [
     path: '**',
     redirectTo: 'dashboard'
   },
-  {
-    path: '**',
-    redirectTo: 'product-catalog'
-  },
-  {
-    path: '**',
-    redirectTo: 'orders'
-  },
-  {
-    path: '**',
-    redirectTo: 'product-Q&A'
-  },
-  {
-    path: '**',
-    redirectTo: 'add-product'
-  }
+  // {
+  //   path: 'registration',
+  //   redirectTo: 'register'
+  // },
 ]
