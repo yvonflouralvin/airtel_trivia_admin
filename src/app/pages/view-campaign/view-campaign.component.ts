@@ -187,6 +187,14 @@ export class ViewCampaignComponent implements OnInit {
           });
   }
 
+  duplicateCampaign(id: any){
+    this.http.get(environment.baseUrl+'/campaign/duplicatecampaign/'+id,  {observe: 'response'})
+        .subscribe((response)=>{
+          console.log(response);
+          this.getAllCamp();
+          });
+  }
+
   // view(id: any){
   //   this.campaignStatus = _.pluck(this.response, 'campaign_status');
   //   console.log(this.campaignStatus);
@@ -209,8 +217,8 @@ export class ViewCampaignComponent implements OnInit {
        console.log(response.status);
        if(response.status == 200){
        Swal.fire("Deleted!", "Your file has been deleted.", "success");
-       //this.paginationApi(this.p);
-       this._location.back();
+       this.paginationApi(this.p);
+      //  this._location.back();
        }
        else{
        Swal.fire("Oops!","something went wrong","error");

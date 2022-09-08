@@ -32,6 +32,8 @@ export class ProductCatalogComponent implements OnInit {
   // presenter!: any
   normalQues!: any
   bonusQues!: any
+  leaderboardmulfive=0;
+  queCounterfive = 0;
 
   constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private SocketService:SocketService) { }
 
@@ -149,6 +151,13 @@ export class ProductCatalogComponent implements OnInit {
  
   }
 
+  // showLeaderboardfive(){
+  //   this.SocketService.showLeaderboard();
+  //   this.timer(10,1);
+  //   this.queCounterfive = 3;
+  //   this.leaderboard =2;
+  // }
+
   nextQue(){
     var nextElement = document.getElementById("next") as HTMLElement;
     nextElement.style.display = 'none';
@@ -226,7 +235,7 @@ export class ProductCatalogComponent implements OnInit {
     //   console.log(result);
       // this.nextQue();
       this.campaignDetails();
-      this.timer(30);
+      this.timer(10);
       this.showBonus();
       });
   }
@@ -301,7 +310,12 @@ export class ProductCatalogComponent implements OnInit {
       console.log(this.question);
       console.log(attemptedQuestion);
       this.queCounter = attemptedQuestion.length;
+      // this.queCounterfive = this.queCounter;
       console.log(this.queCounter);
+      // console.log(this.queCounterfive);
+      // if(this.queCounterfive!==0 && this.queCounterfive%5==0){
+      //   this.leaderboardmulfive=1;
+      // }
       this.totalque = result['data']['campaignsQuestions'].length;
       this.normalQues = result['data']['no_of_normal_question'];
       this.bonusQues = result['data']['no_of_bonus_question'];

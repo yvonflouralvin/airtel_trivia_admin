@@ -20,7 +20,7 @@
                         <thead class="text-primary">
                             <th class="text-center">#</th>
                             <th class="text-center">Name</th>
-                            <th class="text-center">Description</th>
+                            <th class="text-center">Duplicate</th>
                             <th class="text-center">Status</th>
                             <th class="text-center">Reset</th>
                             <th class="text-center">Category Type</th>
@@ -34,7 +34,7 @@
                             <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
                                 <td class="text-center">{{campaign?.id}}</td>
                                 <td class="text-center">{{campaign?.campaign_code}}</td>
-                                <td class="text-center">{{campaign?.campaign_desc}}</td>
+                                <td class="text-center"><button class="btn-secondary" (click)="duplicateCampaign(campaign.id)" type="button" mat-raised-button >Duplicate</button></td>
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
