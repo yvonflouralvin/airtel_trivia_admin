@@ -40,6 +40,7 @@ export class DashboardComponent implements OnInit {
   user: any;
   topRankSchool: any;
   schoolData: any;
+  bonusPoint: any;
 
   // googlemaps
   // private map: google.maps.Map
@@ -113,6 +114,12 @@ export class DashboardComponent implements OnInit {
         this.campaignCode = result['data'];
         // console.log(this.campaignCode.campaign_code)
       })
+
+      this.http.get(environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=' + this.campCode)
+      .subscribe((result) => {
+        console.log(result);
+        this.bonusPoint = result['totalBonusParticipated'];
+      });
 
 
     // this.chartColor = "#FFFFFF";
@@ -440,6 +447,7 @@ export class DashboardComponent implements OnInit {
         this.users = result['totalUsers'];
         this.studentCount = result['totalStudents'];
         this.educatorCount = result['totalEducators'];
+        this.bonusPoint = result['totalBonusPartByCampaign'];
       });
 
     //   this.http.get(environment.baseUrlD + '/user/getStudentUserCount')
