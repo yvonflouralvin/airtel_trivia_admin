@@ -7,6 +7,8 @@ import { data, param } from 'jquery';
 import * as _ from 'underscore';
 import { ActivatedRoute, Router} from '@angular/router';
 import {Location} from '@angular/common';
+import { LoaderService } from 'app/services/loader.service';
+import { Observable,Subject } from 'rxjs';
 
 @Component({
   selector: 'app-view-campaign',
@@ -14,6 +16,8 @@ import {Location} from '@angular/common';
   styleUrls: ['./view-campaign.component.css']
 })
 export class ViewCampaignComponent implements OnInit {
+
+  isLoading: Subject<boolean> = this.loader.isLoading;
 
   response: any=[];
   responses: any=[];
@@ -38,7 +42,7 @@ export class ViewCampaignComponent implements OnInit {
   // fullScreen = true;
   // template = ``
 
-  constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location) {
+  constructor(private http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location, private loader: LoaderService) {
    
   //   this.actRoute.queryParams.subscribe(param => {
   //     console.log(param.page);

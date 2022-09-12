@@ -37,7 +37,7 @@
                         <mat-button-toggle-group class="mat-button-main"  id="addressType" name="addressType" aria-label="Font Style" ngModel>
                             <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 1}" value="Fruits"><p class="select-option">{{question.campaign_value1}}</p></mat-button-toggle>
                             <mat-button-toggle class="toggle-button" [ngClass]="{'mat-button-toggle-checked' : activequestion == 2}" value="Leaves"><p class="select-option">{{question.campaign_value2}}</p></mat-button-toggle>
-                            <!-- <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 3}" value="Flowers"><p class="select-option">{{question.campaign_value3}}</p></mat-button-toggle> -->
+                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 3}" value="Flowers"><p class="select-option">{{question.campaign_value3}}</p></mat-button-toggle>
                             <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 4}" value="Roots"><p class="select-option">{{question.campaign_value4}}</p></mat-button-toggle>
                         </mat-button-toggle-group>
                         <button id="result" (click)="displayResult()" class="btn btn-dark mx-auto m-4 btn-lg app-bg-light-purple">Display Result</button>

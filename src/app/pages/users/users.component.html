@@ -1,7 +1,13 @@
+<div>
+    <mat-spinner class="spinner"></mat-spinner>
+  </div>
 <div class="main-content">
     <div class="row">
         <div class="col-md-12">
            <div class="card">
+            <div *ngIf="isLoading| async">
+                <mat-spinner class="spinner"></mat-spinner>
+              </div>
             <div class="card-header">
                 <h1 class="card-title">User Details</h1>
                 <!-- <a routerLink="/add-product"><button type="button" class="btn btn-warning Add-items">Add Product</button></a> -->

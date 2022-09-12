@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
-import { UserService } from 'app/sidebar/user.service';
 // import { UserApiResp } from './UserAPIResp';
 import { Pipe, PipeTransform } from '@angular/core';
+import { first } from 'rxjs/operators';
+import { UserService } from 'app/services/users.service';
+import { Subject } from 'rxjs';
+import { LoaderService } from 'app/services/loader.service';
 
 @Component({
   selector: 'app-users',
@@ -12,23 +15,20 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class UsersComponent implements OnInit {
 
+  isLoading: Subject<boolean> = this.loader.isLoading;
+
   response: any= [];
   p:number=1;
   itemsPerPage = 10;
   totalItems : any; 
 
-  constructor(public user: UserService ,private http:HttpClient) { }
+  constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService) { }
 
   ngOnInit(): void {
 
     this.paginationApi(this.p);
-    // this.http.get(environment.baseUrl+'/user/getregister?page='+this.p+'&size='+this.itemsPerPage)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-    //   this.response = result['data']['result'];
-    //   this.totalItems = result['data']['totalItems'];
-    //   console.log(this.totalItems);
-    //   });
+    // this.getUsersData({ page: this.p});
+
   }
 
   paginationApi(page:any){
@@ -42,6 +42,23 @@ export class UsersComponent implements OnInit {
       });
   }
 
+  // paginationApi(event: any){
+  //   console.log(event);
+  //   const request = {};
+  //       request['page'] = event;
+  //       request['size'] = this.itemsPerPage;
+  //       this.getUsersData(request);
+  // }
+
+  // getUsersData(request){
+  //   console.log(request);
+  //   this.userService.getUsersData(request).pipe(first()).subscribe(result => {
+  //     console.log(result);
+  //     this.response = result['data']['result'];
+  //     this.totalItems = result['data']['totalItems'];
+  //     console.log(this.totalItems);
+  //   });
+  // }
 
 
 }

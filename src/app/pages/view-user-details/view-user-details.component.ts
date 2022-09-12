@@ -7,6 +7,8 @@ import { ViewUserApiResp } from './ViewUserApiResp';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as _ from 'underscore';
 import { any, result } from 'underscore';
+import { Subject } from 'rxjs';
+import { LoaderService } from 'app/services/loader.service';
 
 @Component({
   selector: 'app-view-user-details',
@@ -14,6 +16,8 @@ import { any, result } from 'underscore';
   styleUrls: ['./view-user-details.component.css']
 })
 export class ViewUserDetailsComponent implements OnInit {
+
+  isLoading: Subject<boolean> = this.loader.isLoading;
 
   response: any = [];
   responses: any = [];
@@ -23,7 +27,7 @@ export class ViewUserDetailsComponent implements OnInit {
   user_details: ViewUser[] = [];
   public obj: object =null;
 
-  constructor(public user: UserService, private http: HttpClient, private actRoute: ActivatedRoute, private router: Router) { }
+  constructor(public user: UserService, private http: HttpClient, private actRoute: ActivatedRoute, private router: Router,private loader: LoaderService) { }
 
   ngOnInit(): void {
     // this.user.getParticiapantDetails(this.data1).subscribe(data => {

@@ -56,13 +56,6 @@ export class ViewProvinceComponent implements OnInit {
       });
   }
 
-  openDialog(templateRef:any) {
-    let dialogRef = this.dialog.open(templateRef, {
-     disableClose: true ,
-     width: '548px'
-   });
-  }
-
   provinceDelete(id:any){
    Swal.fire({
     title: "Are you sure?",

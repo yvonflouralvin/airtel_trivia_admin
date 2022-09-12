@@ -2,6 +2,7 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ToastrModule } from "ngx-toastr";
+import {LoaderInterceptor} from './services/loader.interceptor';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BasicAuthInterceptor, ErrorInterceptor } from "./_helpers";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -77,6 +78,7 @@ import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 import { ViewUserDetailsComponent } from './pages/view-user-details/view-user-details.component';
 import { ReportBySchoolComponent } from './pages/report-by-school/report-by-school.component';
 import { RegisterComponent } from './pages/register/register.component';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -159,12 +161,14 @@ options: {
     NgxPaginationModule,
     MatListModule,
     SocketIoModule.forRoot(config),
+    MatProgressSpinnerModule
 //NgxLoaderModule
 //NotifierModule
 ],
 providers: [SocketService,
   { provide: HTTP_INTERCEPTORS, useClass: BasicAuthInterceptor, multi: true },
   { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+  { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true },
 ],
 bootstrap: [AppComponent]
 })
