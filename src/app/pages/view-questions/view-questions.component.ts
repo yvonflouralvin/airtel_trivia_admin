@@ -5,6 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
+import { Subject } from 'rxjs';
+import { LoaderService } from 'app/services/loader.service';
 
 @Component({
   selector: 'app-view-questions',
@@ -13,12 +15,14 @@ import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 })
 export class ViewQuestionsComponent implements OnInit {
 
+  isLoading: Subject<boolean> = this.loader.isLoading;
+
   response: any
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
 
-  constructor(private http:HttpClient,private dialog: MatDialog) { }
+  constructor(private http:HttpClient,private dialog: MatDialog, private loader: LoaderService) { }
 
   ngOnInit(): void {
 

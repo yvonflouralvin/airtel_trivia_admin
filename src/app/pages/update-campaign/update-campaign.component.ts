@@ -6,6 +6,8 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 import {Location} from '@angular/common';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import * as _ from 'underscore';
+import { LoaderService } from 'app/services/loader.service';
+import { Observable,Subject } from 'rxjs';
 
 @Component({
   selector: 'app-update-campaign',
@@ -13,6 +15,9 @@ import * as _ from 'underscore';
   styleUrls: ['./update-campaign.component.css']
 })
 export class UpdateCampaignComponent implements OnInit {
+
+  isLoading: Subject<boolean> = this.loader.isLoading;
+
   dropdownSettings:IDropdownSettings;
   classdropdownSettings:IDropdownSettings;
   provincedropdownSettings:IDropdownSettings;
@@ -62,7 +67,7 @@ export class UpdateCampaignComponent implements OnInit {
   bonusQue!:any
   clicked: any
 
-  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location, private loader: LoaderService) { }
 
   ngOnInit(): void {
     this.campaignid = this.actRoute.snapshot.params['id'];

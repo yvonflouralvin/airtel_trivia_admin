@@ -5,6 +5,10 @@ import { FormControl } from '@angular/forms';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
 import * as _ from 'underscore';
+import { LoaderService } from 'app/services/loader.service';
+import { Observable,Subject } from 'rxjs';
+import { UserService } from 'app/services/users.service';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-que-campaign',
@@ -12,6 +16,8 @@ import * as _ from 'underscore';
   styleUrls: ['./que-campaign.component.css']
 })
 export class QueCampaignComponent implements OnInit {
+
+  isLoading: Subject<boolean> = this.loader.isLoading;
 
   response: any
   campcode: any
@@ -24,7 +30,7 @@ export class QueCampaignComponent implements OnInit {
   bonusQue!: any
   clicked = false;
 
-  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router) {
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router, private loader: LoaderService, private userService: UserService) {
    }
 
   onSubmit(data: any){
@@ -51,12 +57,15 @@ export class QueCampaignComponent implements OnInit {
 }
 
   ngOnInit(): void {
-    this.http.get(environment.baseUrl+'/user/getcampaign')
-    .subscribe((result)=>{
-    console.log(result);
-    this.campcode = result['data'];
-    });
+    this.getAllCampaignCode();
 
+  }
+
+  getAllCampaignCode(){
+    this.userService.getAllCampaignCode().pipe(first()).subscribe(result => {
+      console.log(result);
+      this.campcode = result['data'];
+    });
   }
 
   selectCampaign(e:any){

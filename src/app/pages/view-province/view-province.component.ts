@@ -5,6 +5,8 @@ import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { ActivatedRoute, Router} from '@angular/router';
 import {Location} from '@angular/common';
+import { Subject } from 'rxjs';
+import { LoaderService } from 'app/services/loader.service';
 
 @Component({
   selector: 'app-view-province',
@@ -13,12 +15,14 @@ import {Location} from '@angular/common';
 })
 export class ViewProvinceComponent implements OnInit {
 
+  isLoading: Subject<boolean> = this.loader.isLoading;
+
   response: any= [];
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
 
-  constructor(public http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
+  constructor(public http:HttpClient,private dialog: MatDialog,private actRoute: ActivatedRoute,private router: Router,private _location: Location, private loader: LoaderService) { }
 
   ngOnInit(): void {
 

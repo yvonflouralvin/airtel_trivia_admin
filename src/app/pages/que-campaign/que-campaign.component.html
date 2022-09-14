@@ -15,6 +15,9 @@
                 <select class="form-control" id="campaign_code" name="campaign_code" (change)="selectCampaign($event)" placeholder="d.ff" ngModel>
                   <option hidden value="" selected disabled>Choose Campaign</option>
                   <option *ngFor="let item of campcode;index as i" value="{{item.id}}">{{item.campaign_code}}</option>
+                  <div *ngIf="isLoading| async">
+                    <mat-spinner class="spinner" diameter="20"></mat-spinner>
+                  </div>
               </select>
               </div>
             </div>

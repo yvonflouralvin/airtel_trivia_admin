@@ -3,6 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { Subject } from 'rxjs';
+import { LoaderService } from 'app/services/loader.service';
+
 
 @Component({
   selector: 'app-view-que-campaign',
@@ -11,12 +14,14 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
 })
 export class ViewQueCampaignComponent implements OnInit {
 
+  isLoading: Subject<boolean> = this.loader.isLoading;
+
   response: any= [];
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
 
-  constructor(public http:HttpClient,private dialog: MatDialog) { }
+  constructor(public http:HttpClient,private dialog: MatDialog,private loader: LoaderService) { }
 
   ngOnInit(): void {
 

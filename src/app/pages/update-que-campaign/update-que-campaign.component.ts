@@ -5,6 +5,8 @@ import { ActivatedRoute, Router} from '@angular/router';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import {Location} from '@angular/common';
 import { any } from 'underscore';
+import { UserService } from 'app/services/users.service';
+import { first } from 'rxjs/operators';
 
 
 @Component({
@@ -39,7 +41,7 @@ export class UpdateQueCampaignComponent implements OnInit {
   campaign_question_type!: any
   clicked: any
 
-  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
+  constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location, private userService: UserService) { }
 
   ngOnInit(): void {
 
@@ -61,11 +63,14 @@ export class UpdateQueCampaignComponent implements OnInit {
         this.selectedQuestionType = result['campaign_question_type'];
       });
 
-      this.http.get(environment.baseUrl+'/user/getcampaign')
-      .subscribe((result)=>{
+      this.getAllCampaignCode();
+  }
+
+  getAllCampaignCode(){
+    this.userService.getAllCampaignCode().pipe(first()).subscribe(result => {
       console.log(result);
       this.campaigns = result['data'];
-      });
+    });
   }
 
   onSubmit(data: any){
