@@ -31,25 +31,25 @@
                             <div *ngIf="totalque == 0" ><h1>No Question Available! Please Add Questions</h1></div>
                             <div *ngIf="response.presenter=='2'"><h1>Thankyou! Quiz Completed!</h1></div>
                         </div>
-                        <div id="question" class="d-flex flex-column question" *ngIf="(question && question.campaign_status && question.campaign_status==1 && response.bonus_status!=1 && this.leaderboard!=1 && this.leaderboardmulfive!=1)">
+                        <div id="question" class="d-flex flex-column question" *ngIf="(question && question.campaign_status && question.campaign_status==1 && response.bonus_status!=1 && this.leaderboard!=1)">
                         <!-- <div > -->
                         <div><h1>Q{{question.counter}}.{{question.campaign_question}}</h1></div>
                         <mat-button-toggle-group class="mat-button-main"  id="addressType" name="addressType" aria-label="Font Style" ngModel>
-                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 1}" value="Fruits"><p class="select-option">{{question.campaign_value1}}</p></mat-button-toggle>
-                            <mat-button-toggle class="toggle-button" [ngClass]="{'mat-button-toggle-checked' : activequestion == 2}" value="Leaves"><p class="select-option">{{question.campaign_value2}}</p></mat-button-toggle>
-                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 3}" value="Flowers"><p class="select-option">{{question.campaign_value3}}</p></mat-button-toggle>
-                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 4}" value="Roots"><p class="select-option">{{question.campaign_value4}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 1}" value={{question.campaign_value1}} aria-hidden="true"><p class="select-option">{{question.campaign_value1}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button" [ngClass]="{'mat-button-toggle-checked' : activequestion == 2}" value={{question.campaign_value2}} aria-hidden="true"><p class="select-option">{{question.campaign_value2}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 3}" value={{question.campaign_value3}} aria-hidden="true"><p class="select-option">{{question.campaign_value3}}</p></mat-button-toggle>
+                            <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 4}" value={{question.campaign_value4}} aria-hidden="true"><p class="select-option">{{question.campaign_value4}}</p></mat-button-toggle>
                         </mat-button-toggle-group>
                         <button id="result" (click)="displayResult()" class="btn btn-dark mx-auto m-4 btn-lg app-bg-light-purple">Display Result</button>
-                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter<normalQues || totalque !== this.nextCounter && question.counter>normalQues" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button>
-                        <!-- <button *ngIf="queCounter!=0 && queCounter%5==0" (click)="showLeaderboardfive()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard</button> -->
-                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter==normalQues" (click)="showLeaderboard()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard</button>
+                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter<normalQues && question.counter%5!=0 || totalque !== this.nextCounter && question.counter>normalQues && question.counter%5!=0 || totalque !== this.nextCounter && this.leaderboardmulfive==1" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button>
+                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter!=normalQues && question.counter!=0 && question.counter%5==0 && this.leaderboardmulfive!=1" (click)="showLeaderboardfive()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard b/w</button>
+                        <button id="next" *ngIf="totalque !== this.nextCounter && question.counter==normalQues && question.counter!=0 && question.counter%5==0" (click)="showLeaderboard()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard</button>
                         
                         <button *ngIf="totalque==this.nextCounter" (click)="showLeaderboard(1)" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Generate Leaderboard</button>
                     <!-- </div> -->
                         </div>
-                        <!-- <button *ngIf="this.leaderboardmulfive==1 && queCounterfive!=0 && queCounterfive%5==0" (click)="showLeaderboardfive()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard</button>
-                        <button id="next" *ngIf="this.queCounterfive==3 && this.leaderboardmulfive==2" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button> -->
+                        <!-- <button *ngIf="totalque !== this.nextCounter && this.leaderboardmulfive==1 && queCounterfive!=0 && queCounterfive%5==0" (click)="showLeaderboardfive()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard b/w</button> -->
+                        <!--<button id="next" *ngIf="this.queCounterfive==3 && this.leaderboardmulfive==2" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button> -->
                         <button *ngIf="totalque==this.nextCounter && this.leaderboard==1" (click)="stopCampaign()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Stop</button>
                     <div id="bonus" *ngIf="response.bonus_status==0 && this.bonusScreen == 1">
                        <button  (click)="bonusQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Start Bonus-Malus Screen</button>

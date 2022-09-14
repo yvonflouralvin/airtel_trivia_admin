@@ -53,22 +53,10 @@ export class ProductCatalogComponent implements OnInit {
     this.SocketService.quizStartData().subscribe((result: any) => {
       console.log('======quizStartData======',result);
       this.campaignDetails();
-    
-    
-    // let body = {"quiz_status": "1"}
-    // this.http.put(environment.baseUrl+'/user/quizstatus/'+this.campaign_code, body)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-    //  this.campaignDetails();
-
-
       var headElement =  document.getElementById("headButtons") as HTMLElement;
           headElement.style.display = 'none';
-          // var questionElement =  document.getElementById("question") as HTMLElement;
-          // questionElement.setAttribute ('style', 'display: block !important;');
-          this.timer(30);
+          this.timer(10);
         });
-
        
    }
 
@@ -119,20 +107,19 @@ export class ProductCatalogComponent implements OnInit {
     this.nextCounter = this.counter++;
     console.log(this.nextCounter);
     this.activequestion = this.question.campaign_answer;
-    // this.http.get(environment.baseUrl+'/campaign/displayresult/?question_id='+this.question.id)
-    //   .subscribe((result)=>{
-    //   console.log(result);
     const payload = {
       question:this.question.id,
     }
     this.SocketService.displayResult(this.question.id);
     this.SocketService.displayResultData().subscribe((result: any) => {
-      console.log('======quizStartData======',result);
-      var resultElement =  document.getElementById("result") as HTMLElement;
-    resultElement.style.display = 'none';
-    this.timer(15,1);
+      console.log('======displayResultData======',result);
+    //   var resultElement =  document.getElementById("result") as HTMLElement;
+    // resultElement.style.display = 'none';
+    // this.timer(5,1);
       });
-    
+      var resultElement =  document.getElementById("result") as HTMLElement;
+      resultElement.style.display = 'none';
+      this.timer(5,1);
 
   }
 
@@ -140,8 +127,6 @@ export class ProductCatalogComponent implements OnInit {
   if(data){
     this.leaderboard =1;
     this.SocketService.generateLeaderboard(this.campaign_code);
-    // this.campaignDetails();
-    // this.timer(10);
   }else{
     this.leaderboard =1;
     this.SocketService.showLeaderboard();
@@ -151,19 +136,16 @@ export class ProductCatalogComponent implements OnInit {
  
   }
 
-  // showLeaderboardfive(){
-  //   this.SocketService.showLeaderboard();
-  //   this.timer(10,1);
-  //   this.queCounterfive = 3;
-  //   this.leaderboard =2;
-  // }
+  showLeaderboardfive(){
+    this.SocketService.showLeaderboard();
+    this.timer(10,1);
+    this.leaderboardmulfive=1;
+  }
 
   nextQue(){
+    this.leaderboardmulfive=0;
     var nextElement = document.getElementById("next") as HTMLElement;
     nextElement.style.display = 'none';
-    // this.http.get(environment.baseUrl+'/campaign/nextquestion/?campaign_id='+this.campaign_code +'&campaign_question_id='+this.question.id, {observe: 'response'})
-    //   .subscribe((response)=>{
-    //   console.log(response.body['success']);
     const payload = {
       campaign_code:this.campaign_code,
       question:this.question.id
@@ -173,7 +155,7 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======nextQuestion======',result);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(30);
+      this.timer(10);
       });
 
   }
@@ -181,14 +163,10 @@ export class ProductCatalogComponent implements OnInit {
   showNext(){
     var nextElement = document.getElementById("next") as HTMLElement;
         nextElement.style.display = 'block';
-        // var nextElement = document.getElementById("stop") as HTMLElement;
-        // nextElement.style.display = 'block';
   }
 
   showBonus(){
     this.bonus=1;
-        // var nextElement = document.getElementById("stop") as HTMLElement;
-        // nextElement.style.display = 'block';
   }
 
   stopCampaign(){
@@ -200,14 +178,9 @@ export class ProductCatalogComponent implements OnInit {
     this.SocketService.stopCampaign('2',this.campaign_code);
     this.SocketService.stopCampaignData().subscribe((result: any) => {
       console.log('======stopCampaignData======',result);
-
-    // let body = {"presenter":"2", "campaignId" : this.campaign_code}
-    // this.http.put(environment.baseUrl+'/campaign/stopCampaign', body)
-    //   .subscribe((result)=>{
-    //   console.log(result);
       
       Swal.fire('Thankyou! Quiz Completed!');
-      //this.router.navigate(['view-campaign']);
+
       this.router.navigateByUrl('/view-poll-question', { skipLocationChange: true }).then(() => {
         this.router.navigate(['view-poll-question/'+this.campaign_code]);
     });
@@ -219,7 +192,6 @@ export class ProductCatalogComponent implements OnInit {
   }
 
   bonusQue(){
-    // console.log('ghjg');
     const payload = {
       campaign_code:this.campaign_code,
       bonusStatus: "1"
@@ -229,11 +201,6 @@ export class ProductCatalogComponent implements OnInit {
     this.SocketService.bonusStatusData().subscribe((result: any) => {
       console.log('======bonusStatusData======',result);
 
-    // let body = { "bonusStatus":"1"}
-    // this.http.post(environment.baseUrl+'/campaign/bonus-status?id='+this.campaign_code, body)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-      // this.nextQue();
       this.campaignDetails();
       this.timer(10);
       this.showBonus();
@@ -286,13 +253,6 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======campaignData error======',error)
     })
 
-    // this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.campaign_code)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-    //   this.response = result;
-    //   this.question = result['totalCount']['campaignsQuestions'];
-    //   this.totalque = result['totalCount']['campaignsQuestions'].length;
-    //   });
   }
 
   campaignDetails(){
@@ -307,15 +267,10 @@ export class ProductCatalogComponent implements OnInit {
       this.response = result['data'];
       this.question = _.findWhere(result['data']['campaignsQuestions'], {campaign_status: "1"});
       let attemptedQuestion = _.where(result['data']['campaignsQuestions'], {campaign_status: "2"});
-      console.log(this.question);
-      console.log(attemptedQuestion);
+      // console.log(this.question);
+      // console.log(attemptedQuestion);
       this.queCounter = attemptedQuestion.length;
-      // this.queCounterfive = this.queCounter;
       console.log(this.queCounter);
-      // console.log(this.queCounterfive);
-      // if(this.queCounterfive!==0 && this.queCounterfive%5==0){
-      //   this.leaderboardmulfive=1;
-      // }
       this.totalque = result['data']['campaignsQuestions'].length;
       this.normalQues = result['data']['no_of_normal_question'];
       this.bonusQues = result['data']['no_of_bonus_question'];
@@ -323,19 +278,6 @@ export class ProductCatalogComponent implements OnInit {
     },(error) =>{
       console.log('======campaignData error======',error)
     })
-
-    // this.http.get(environment.baseUrl+'/campaign/totaldata?id='+this.campaign_code)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-    //   this.response = result;
-    //   this.question = _.findWhere(result['totalCount']['campaignsQuestions'], {campaign_status: "1"});
-    //   let attemptedQuestion = _.where(result['totalCount']['campaignsQuestions'], {campaign_status: "2"});
-    //   console.log(this.question);
-    //   console.log(attemptedQuestion);
-    //   this.queCounter = attemptedQuestion.length;
-    //   console.log(this.queCounter);
-    //   this.totalque = result['totalCount']['campaignsQuestions'].length;
-    //   });
   }
 
   updatePresenter(){
@@ -350,13 +292,10 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======presenterStatusData======',result);
       this.campaignDetails();
     })
-
-    // let body = {"presenter":"1"}
-    // this.http.put(environment.baseUrl+'/user/presenterstatus/'+this.campaign_code, body)
-    //   .subscribe((result)=>{
-    //   console.log(result);
-    //   this.campaignDetails();
-    //   });
   }
+
+  // ngOnDestroy() {
+  //   this.SocketService.unsubscribe();
+  // }
 
 }
