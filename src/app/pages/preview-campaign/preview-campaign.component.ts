@@ -144,12 +144,8 @@ export class PreviewCampaignComponent implements OnInit {
         this.ngOnInit();
       })
 
-    // this.http.post(environment.baseUrl+'/files/uploadQuestions', files)
-    //   .subscribe(event => {  
-    //     console.log('done');
-    //   })
   }
 
-  
+ 
 
 }
