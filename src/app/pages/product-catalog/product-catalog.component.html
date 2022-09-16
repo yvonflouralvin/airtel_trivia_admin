@@ -33,7 +33,11 @@
                         </div>
                         <div id="question" class="d-flex flex-column question" *ngIf="(question && question.campaign_status && question.campaign_status==1 && response.bonus_status!=1 && this.leaderboard!=1)">
                         <!-- <div > -->
-                        <div><h1>Q{{question.counter}}.{{question.campaign_question}}</h1></div>
+                            <div><h1>Q{{question.counter}}.{{question.campaign_question}}</h1>
+                            </div>
+                        <!-- <div><h1 *ngIf="question.counter>=normalQues">Q{{question.counter}}.{{question.campaign_question}}</h1>
+                            <h1 *ngIf="question.counter==bonusQues">{{question.campaign_question}}</h1>
+                        </div> -->
                         <mat-button-toggle-group class="mat-button-main"  id="addressType" name="addressType" aria-label="Font Style" ngModel>
                             <mat-button-toggle class="toggle-button"  [ngClass]="{'mat-button-toggle-checked' : activequestion == 1}" value={{question.campaign_value1}} aria-hidden="true"><p class="select-option">{{question.campaign_value1}}</p></mat-button-toggle>
                             <mat-button-toggle class="toggle-button" [ngClass]="{'mat-button-toggle-checked' : activequestion == 2}" value={{question.campaign_value2}} aria-hidden="true"><p class="select-option">{{question.campaign_value2}}</p></mat-button-toggle>
