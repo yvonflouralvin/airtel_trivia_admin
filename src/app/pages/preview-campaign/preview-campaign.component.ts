@@ -202,6 +202,21 @@ export class PreviewCampaignComponent implements OnInit {
     this._location.back();
   }
 
+
+  uploadCsv(files: File[]){
+    var formData = new FormData();
+    Array.from(files).forEach(f => formData.append('file', f))
+    this.http.post(environment.baseUrl+'/files/uploadQuestions', formData)
+      .subscribe(event => {  
+        console.log('done')
+      })
+
+    // this.http.post(environment.baseUrl+'/files/uploadQuestions', files)
+    //   .subscribe(event => {  
+    //     console.log('done');
+    //   })
+  }
+
   
 
 }
