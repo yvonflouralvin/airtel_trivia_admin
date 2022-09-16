@@ -83,74 +83,6 @@ export class PreviewCampaignComponent implements OnInit {
     },
   ];
 
-
-  // provinceType: Province[] = [
-  //   {
-  //     name: 'province-A',
-  //   },
-  //   {
-  //     name: 'province-B',
-  //   },
-  //   {
-  //     name: 'province-C',
-  //   },
-  // ];
-
-  // districtList: District[] = [
-  //   {
-  //     name: 'District-A',
-  //   },
-  //   {
-  //     name: 'District-B',
-  //   },
-  //   {
-  //     name: 'District-C',
-  //   },
-  // ];
-
-
-  // schoolList: School[] = [
-  //   {
-  //     name: 'School-A',
-  //   },
-  //   {
-  //     name: 'School-B',
-  //   },
-  //   {
-  //     name: 'School-C',
-  //   },
-  // ];
-
-  // classList: Class[] = [
-  //   {
-  //     name: 'Class-A',
-  //   },
-  //   {
-  //     name: 'Class-B',
-  //   },
-  //   {
-  //     name: 'Class-C',
-  //   },
-  // ];
-
-
-  // questionList: Question[] = [
-  //   {
-  //     id:1,
-  //     name: 'What Colour is the DRC Flag'
-  //   },
-  //   {
-  //     id:2,
-  //     name: 'Quel animal peut-on trouver en RDC'
-  //   },
-  //   {
-  //     id:3,
-  //     name: 'What is the size of Congo River'
-  //   },
-  // ];
-
-  
- 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
   ngOnInit(): void {
@@ -208,7 +140,8 @@ export class PreviewCampaignComponent implements OnInit {
     Array.from(files).forEach(f => formData.append('file', f))
     this.http.post(environment.baseUrl+'/files/uploadQuestions', formData)
       .subscribe(event => {  
-        console.log('done')
+        console.log('done');
+        this.ngOnInit();
       })
 
     // this.http.post(environment.baseUrl+'/files/uploadQuestions', files)
