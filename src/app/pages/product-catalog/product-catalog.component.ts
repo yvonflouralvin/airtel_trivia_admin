@@ -34,6 +34,7 @@ export class ProductCatalogComponent implements OnInit {
   bonusQues!: any
   leaderboardmulfive = 0;
   queCounterfive = 0;
+  bonusStatus!: any;
 
   constructor(private http: HttpClient, private dialog: MatDialog, private actRoute: ActivatedRoute, private router: Router, private SocketService: SocketService) { }
 
@@ -209,6 +210,7 @@ export class ProductCatalogComponent implements OnInit {
     this.SocketService.campaignData().subscribe((result: any) => {
       console.log('======campaignData======', result)
       this.response = result['data'];
+      this.bonusStatus = result['data']['bonus_status'];
       this.question = _.findWhere(result['data']['campaignsQuestions'], { campaign_status: "1" });
       let attemptedQuestion = _.where(result['data']['campaignsQuestions'], { campaign_status: "2" });
       this.queCounter = attemptedQuestion.length;
@@ -217,6 +219,7 @@ export class ProductCatalogComponent implements OnInit {
       this.normalQues = result['data']['no_of_normal_question'];
       this.bonusQues = result['data']['no_of_bonus_question'];
       console.log(this.totalque);
+      console.log(this.bonusStatus);
     }, (error) => {
       console.log('======campaignData error======', error)
     })

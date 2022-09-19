@@ -181,6 +181,7 @@
   .card-header{
     display: flex;
     justify-content: space-between;
+    align-items: center;
   }
 
   .dot {
@@ -222,4 +223,8 @@
 
   .ctitle{
     margin-top: 10px;
+  }
+
+  .title{
+    text-align: center;
   }
