@@ -156,7 +156,6 @@ export class ProductCatalogComponent implements OnInit {
     }
 
     this.SocketService.stopCampaign('2', this.campaign_code);
-
   }
 
   showBonusScreen() {

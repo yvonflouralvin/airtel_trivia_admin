@@ -35,6 +35,8 @@ export class DashboardComponent implements OnInit {
   campaignCode: any;
   CamQuesId: any;
   totalCampQuest: any;
+  normalCampQuest: any;
+  bonusCampQuest: any;
   CorrectCampQuestPercentage: any;
   InCorrectCampQuestPercentage: any;
   schoolRank: any;
@@ -314,7 +316,9 @@ getUserRankById(){
 getTotalCampQueById(){
   this.userService.getTotalCampQueById(this.campCode).pipe(first()).subscribe(result => {
   console.log(result);
-  this.totalCampQuest = result['data']
+  this.totalCampQuest = result['data'];
+  this.normalCampQuest = result['data'];
+  this.bonusCampQuest = result['data'];
   });
 }
 

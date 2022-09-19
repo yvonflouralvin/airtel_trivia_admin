@@ -189,7 +189,7 @@ export class ViewCampaignComponent implements OnInit {
           console.log(response);
           this.getAllCamp();
           });
-  }
+        }
 
   duplicateCampaign(id: any){
     this.http.get(environment.baseUrl+'/campaign/duplicatecampaign/'+id,  {observe: 'response'})
