@@ -318,7 +318,7 @@ getTotalCampQueById(){
   console.log(result);
   this.totalCampQuest = result['data'];
   this.normalCampQuest = result['data'];
-  this.bonusCampQuest = result['data'];
+  this.bonusCampQuest = result['dataB'];
   });
 }
 
