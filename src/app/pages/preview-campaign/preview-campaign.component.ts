@@ -138,10 +138,16 @@ export class PreviewCampaignComponent implements OnInit {
   uploadCsv(files: File[]){
     var formData = new FormData();
     Array.from(files).forEach(f => formData.append('file', f))
-    this.http.post(environment.baseUrl+'/files/uploadQuestions', formData)
-      .subscribe(event => {  
-        console.log('done');
-        this.ngOnInit();
+    this.http.post(environment.baseUrl+'/files/uploadQuestions', formData,{observe: 'response'})
+      .subscribe(response => {
+        if(response.status==200){
+                Swal.fire("Success", "File added succesfully", "success");
+                console.log('done');
+                this.ngOnInit();
+                }
+                else{
+                Swal.fire("Oops!","Campaign Questions Count not matched","error");
+                }
       })
 
   }

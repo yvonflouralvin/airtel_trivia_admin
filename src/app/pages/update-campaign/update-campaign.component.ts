@@ -279,7 +279,7 @@ export class UpdateCampaignComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!="" && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!=''){
+    if(data.campaignCode!='' && data.add_category_type!='' && data.provinceArray!='' && data.districtArray!='' && data.communeArray!='' && data.schoolArray!='' && data.classArray!='' && data.campaignDesc!='' && data.date!="" && data.noOfNormalQuestion!='' && data.noOfBonusQuestion!='' && data.teacherArray!=''){
       this.http.put(environment.baseUrl+'/update/campaigns', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
