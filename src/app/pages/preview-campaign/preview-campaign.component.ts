@@ -61,6 +61,8 @@ export class PreviewCampaignComponent implements OnInit {
   teacherCategory: any
   normalQue!: any
   bonusQue!: any
+  formData!: any
+  clicked = false;
 
   id = [
     {
@@ -136,20 +138,25 @@ export class PreviewCampaignComponent implements OnInit {
 
 
   uploadCsv(files: File[]){
-    var formData = new FormData();
-    Array.from(files).forEach(f => formData.append('file', f))
-    this.http.post(environment.baseUrl+'/files/uploadQuestions', formData,{observe: 'response'})
-      .subscribe(response => {
-        if(response.status==200){
-                Swal.fire("Success", "File added succesfully", "success");
-                console.log('done');
-                this.ngOnInit();
-                }
-                else{
-                Swal.fire("Oops!","Campaign Code or Questions Count not matched","error");
-                }
-      })
+     this.formData = new FormData();
+    Array.from(files).forEach(f => this.formData.append('file', f))
 
+  }
+
+  csvUpload(){
+    this.http.post(environment.baseUrl+'/files/uploadQuestions', this.formData,{observe: 'response'})
+    .subscribe(response => {
+      if(response.status==200){
+              Swal.fire("Success", "File added succesfully", "success");
+              this.clicked=true;
+              console.log('done');
+              this.ngOnInit();
+              }
+              else{
+              Swal.fire("Oops!","Campaign Code or Questions Count not matched","error");
+              this.ngOnInit();
+              }
+    })
   }
 
  
