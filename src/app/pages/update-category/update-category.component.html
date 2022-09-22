@@ -10,18 +10,9 @@
               <div class="col-md-12">
                 <div class="form-group">
                   <label>Category Name</label>
-                  <input type="text" class="form-control" [ngModel]="category_name" id="category_name" name="category_name" ngModel>
+                  <input type="text" class="form-control" [ngModel]="category_name" id="category_name" name="category_name" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
-            </div>
-             <div class="row">
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label>Status</label>
-                  <input type="text" class="form-control" [ngModel]="category_status" id="category_status" name="category_status" ngModel>
-                </div>
-              </div>
-             
             </div>
               
             <div class="row">

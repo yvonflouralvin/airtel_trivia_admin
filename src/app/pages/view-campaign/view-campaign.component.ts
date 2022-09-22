@@ -160,7 +160,7 @@ export class ViewCampaignComponent implements OnInit {
     //   });
     Swal.fire({
       title: "Are you sure?",
-      text: "You want to Activate Campaign!",
+      text: "You want to Activate New Campaign and Stop Your Previous Campaign!",
       type: "danger",
       showCancelButton: true,
       confirmButtonClass: "btn-danger",
@@ -229,9 +229,9 @@ export class ViewCampaignComponent implements OnInit {
        }
      })
      }
-     else{
-       Swal.fire("Cancelled", "Your file is safe :)", "error");
-     }
+    //  else{
+    //    Swal.fire("Cancelled", "Your file is safe :)", "error");
+    //  }
    });
  }
  

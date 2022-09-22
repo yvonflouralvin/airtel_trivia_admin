@@ -36,7 +36,7 @@ export class UpdateProvinceComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.category_name!=''){
+    if(data.provinceName!=''){
       this.http.put(environment.baseUrl+'/province/updateProvinceById/'+ this.categoryid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
@@ -47,11 +47,11 @@ export class UpdateProvinceComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
-      this.clicked=false;
     });
   }
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 }

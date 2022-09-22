@@ -22,7 +22,7 @@ export class UsersComponent implements OnInit {
   itemsPerPage = 10;
   totalItems : any;
   searchText: string;
-
+  
   constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService) { }
 
   ngOnInit(): void {

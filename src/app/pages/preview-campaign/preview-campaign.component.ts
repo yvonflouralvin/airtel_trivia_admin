@@ -146,7 +146,7 @@ export class PreviewCampaignComponent implements OnInit {
                 this.ngOnInit();
                 }
                 else{
-                Swal.fire("Oops!","Campaign Questions Count not matched","error");
+                Swal.fire("Oops!","Campaign Code or Questions Count not matched","error");
                 }
       })
 

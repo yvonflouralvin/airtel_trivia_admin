@@ -14,7 +14,8 @@
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
-                            <th class="text-center">#</th>
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">UserId</th>
                             <th>Name</th>
                             <th>Phone No.</th>
                             <!-- <th class="text-center">Image</th> -->
@@ -26,7 +27,8 @@
                             <th class="text-center">Show</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
+                            <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i = index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{user.id}}</td>
                                 <td>{{user?.participant_full_name | titlecase}}</td>
                                 <td>{{user?.participant_phone}}</td>

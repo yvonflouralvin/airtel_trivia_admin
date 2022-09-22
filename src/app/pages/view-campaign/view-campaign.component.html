@@ -21,7 +21,8 @@
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
-                            <th class="text-center">#</th>
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">ID</th>
                             <th class="text-center">Name</th>
                             <th class="text-center">Duplicate</th>
                             <th class="text-center">Status</th>
@@ -32,7 +33,8 @@
                         </thead>
                         <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                         <tbody *ngIf="!this.catType">
-                            <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
+                            <tr *ngFor="let campaign of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i= index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{campaign?.id}}</td>
                                 <td class="text-center">{{campaign?.campaign_code}}</td>
                                 <td class="text-center"><button class="btn-secondary" (click)="duplicateCampaign(campaign.id)" type="button" mat-raised-button >Duplicate</button></td>

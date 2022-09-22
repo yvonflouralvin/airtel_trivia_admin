@@ -10,7 +10,7 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Name</label>
-                  <input type="text" class="form-control" id="campaignCode" name="campaignCode" ngModel>
+                  <input type="text" class="form-control" id="campaignCode" name="campaignCode" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
@@ -132,13 +132,13 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Total Normal Question</label>
-                    <input type="number" class="form-control" id="noOfNormalQuestion" name="noOfNormalQuestion" ngModel>
+                    <input type="text" class="form-control" id="noOfNormalQuestion" name="noOfNormalQuestion" onlyNumber maxlength="2" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Total Bonus Question</label>
-                  <input type="number" class="form-control" id="noOfBonusQuestion" name="noOfBonusQuestion" ngModel>
+                  <input type="text" class="form-control" id="noOfBonusQuestion" name="noOfBonusQuestion" onlyNumber maxlength="2" ngModel>
                 </div>
               </div>
             </div>
@@ -154,8 +154,8 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Desc</label>
-                  <input type="text" class="form-control" id="campaignDesc" name="campaignDesc" ngModel>
+                  <label>Campaign Description</label>
+                  <input type="text" class="form-control" id="campaignDesc" name="campaignDesc" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
             </div>

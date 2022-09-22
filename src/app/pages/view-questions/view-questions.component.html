@@ -13,7 +13,8 @@
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
-                            <th class="text-center">#</th>
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">ID</th>
                             <th class="text-center">Category</th>
                             <th class="text-center">Question</th>
                             <th class="text-center">Option1</th>
@@ -24,7 +25,8 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
+                            <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i=index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{question?.id}}</td>
                                 <td class="text-center">{{question?.category?.category_name}}</td>
                                 <td class="text-center">{{question?.quiz_question}}</td>
@@ -33,7 +35,7 @@
                                 <td class="text-center">{{question?.quiz_value3}}</td>
                                 <td class="text-center">{{question?.quiz_value4}}</td>
                                 <td class="text-center">{{question?.answer_value}}</td>
-                                <td class="text-center">
+                                <td class="text-center actionBtn">
                                     <button class="btn-warning" [routerLink]="['/update-que/' +question.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="quizDelete(question.id)">Delete</button> 
                                 </td>

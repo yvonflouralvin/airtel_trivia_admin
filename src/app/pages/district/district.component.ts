@@ -29,7 +29,7 @@ export class DistrictComponent implements OnInit {
   onSubmit(data: any){
     this.clicked=true;
     // console.log(this.empForm.value);
-     if(data.category_name!=''){
+     if(data.provinceId!='' && data.districtName!=''){
       this.http.post(environment.baseUrl+'/district/enterDistrict', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

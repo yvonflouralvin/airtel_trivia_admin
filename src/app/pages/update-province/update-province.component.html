@@ -10,7 +10,7 @@
               <div class="col-md-12">
                 <div class="form-group">
                   <label>Province Name</label>
-                  <input type="text" class="form-control" [ngModel]="provinceName" id="provinceName" name="provinceName" ngModel>
+                  <input type="text" class="form-control" [ngModel]="provinceName" id="provinceName" name="provinceName" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
             </div>

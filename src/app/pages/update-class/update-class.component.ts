@@ -29,7 +29,8 @@ export class UpdateClassComponent implements OnInit {
       .subscribe((result)=>{
        console.log(result);
         this.response = result;
-        this.class_name = this.response['class_name'];
+        this.class_name = this.response['result']['class_name'];
+        console.log(this.class_name);
         //this.class_status = this.response['class_status'];
       });
   }
@@ -47,12 +48,12 @@ export class UpdateClassComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
-      this.clicked=false;
     });
   }
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }

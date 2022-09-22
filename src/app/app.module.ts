@@ -79,6 +79,7 @@ import { ViewUserDetailsComponent } from './pages/view-user-details/view-user-de
 import { ReportBySchoolComponent } from './pages/report-by-school/report-by-school.component';
 import { RegisterComponent } from './pages/register/register.component';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { OnlyNumberDirective } from "./only-number.directive";
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -136,7 +137,8 @@ options: {
     UpdateTeacherCategoryComponent,
     ViewUserDetailsComponent,
     ReportBySchoolComponent,
-    RegisterComponent
+    RegisterComponent,
+    OnlyNumberDirective
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

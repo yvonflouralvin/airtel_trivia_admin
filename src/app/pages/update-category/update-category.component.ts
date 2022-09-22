@@ -47,12 +47,12 @@ export class UpdateCategoryComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
-      this.clicked=false;
     });
   }
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }

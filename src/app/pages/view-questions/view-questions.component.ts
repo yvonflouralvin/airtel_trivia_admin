@@ -79,9 +79,9 @@ export class ViewQuestionsComponent implements OnInit {
        }
      })
      }
-     else{
-       Swal.fire("Cancelled", "Your data is safe :)", "error");
-     }
+    //  else{
+    //    Swal.fire("Cancelled", "Your data is safe :)", "error");
+    //  }
    });
  }
 

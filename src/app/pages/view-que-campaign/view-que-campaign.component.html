@@ -13,7 +13,8 @@
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
-                            <th class="text-center">#</th>
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">Id</th>
                             <th class="text-center">Name</th>
                             <th class="text-center">Question</th>
                             <th class="text-center">Option1</th>
@@ -25,7 +26,8 @@
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
+                            <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i =index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{question.id}}</td>
                                 <td class="text-center">{{question?.campaign?.campaign_code}}</td>
                                 <td class="text-center">{{question?.campaign_question}}</td>
@@ -38,7 +40,7 @@
                                 <td *ngIf="question.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="question.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive" (click)="statusZero(campaign.id)">Attempted</button></td>
                                 <td *ngIf="question.campaign_status == 3" class="text-center"><button class="badge bg-primary inactive" (click)="statusZero(campaign.id)">Result</button></td>
-                                <td>
+                                <td class="actionBtn">
                                     <button class="btn-warning" [routerLink]="['/update-que-campaign/' +question.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="campquizDelete(question.id)">Delete</button>
                                 </td>

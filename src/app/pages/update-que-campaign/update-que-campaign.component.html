@@ -22,7 +22,7 @@
               <div class="col-md-12">
                 <div class="form-group">
                   <label>Questions</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_question" id="campaign_question" name="campaign_question" ngModel>
+                  <input type="text" class="form-control" [ngModel]="campaign_question" id="campaign_question" name="campaign_question" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
             </div>
@@ -30,13 +30,13 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Option 1</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_value1" id="campaign_value1" name="campaign_value1" ngModel>
+                  <input type="text" class="form-control" [ngModel]="campaign_value1" id="campaign_value1" name="campaign_value1" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Option 2</label>
-                  <input type="text" class="form-control" [ngModel]="campaign_value2" id="campaign_value2" name="campaign_value2" ngModel>
+                  <input type="text" class="form-control" [ngModel]="campaign_value2" id="campaign_value2" name="campaign_value2" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
             </div>
@@ -44,13 +44,13 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 3</label>
-                    <input type="text" class="form-control" [ngModel]="campaign_value3" id="campaign_value3" name="campaign_value3" ngModel>
+                    <input type="text" class="form-control" [ngModel]="campaign_value3" id="campaign_value3" name="campaign_value3" (keydown.space)="$event.preventDefault()" ngModel>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
                     <label>Option 4</label>
-                    <input type="text" class="form-control" [ngModel]="campaign_value4" id="campaign_value4" name="campaign_value4" ngModel>
+                    <input type="text" class="form-control" [ngModel]="campaign_value4" id="campaign_value4" name="campaign_value4" (keydown.space)="$event.preventDefault()" ngModel>
                   </div>
                 </div>
               </div>

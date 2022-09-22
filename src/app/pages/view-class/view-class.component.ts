@@ -82,10 +82,10 @@ export class ViewClassComponent implements OnInit {
       Swal.fire("Oops!","something went wrong","error");
       }
     })
-    }
-    else{
-      Swal.fire("Cancelled", "Your data is safe :)", "error");
-    }
+    }     
+    // else{
+    //   Swal.fire("Cancelled", "Your data is safe :)", "error");
+    // }
   });
 }
 

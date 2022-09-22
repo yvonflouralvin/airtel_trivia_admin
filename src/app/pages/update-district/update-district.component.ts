@@ -43,7 +43,7 @@ export class UpdateDistrictComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.category_name!=''){
+    if(data.districtName!=''){
       this.http.put(environment.baseUrl+'/district/updateDistrictById?id='+ this.districtid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
@@ -54,12 +54,12 @@ export class UpdateDistrictComponent implements OnInit {
       else{
         Swal.fire('something went wrong');
       }
-      this.clicked=false;
     });
   }
     else{
       Swal.fire('Please fill all the fields!');
     }
+    this.clicked=false;
   }
 
 }

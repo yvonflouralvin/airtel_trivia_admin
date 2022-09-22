@@ -13,13 +13,15 @@
                 <div class="table-responsive">
                     <table class="table">
                         <thead class="text-primary">
-                            <th class="text-center">#</th>
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">ID</th>
                             <th class="text-center">Category Name</th>
                             <!-- <th class="text-center">Status</th> -->
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let tcategory of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems }">
+                            <tr *ngFor="let tcategory of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i=index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{tcategory?.id}}</td>
                                 <td class="text-center">{{tcategory?.teacher_category_name}}</td>
                                 <!-- <td *ngIf="class.class_status == 1" class="text-center"><span class="badge bg-success">{{class.class_status}}</span></td>

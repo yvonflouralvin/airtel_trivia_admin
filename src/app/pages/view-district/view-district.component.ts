@@ -83,9 +83,9 @@ export class ViewDistrictComponent implements OnInit {
       }
     })
     }
-    else{
-      Swal.fire("Cancelled", "Your data is safe :)", "error");
-    }
+    // else{
+    //   Swal.fire("Cancelled", "Your data is safe :)", "error");
+    // }
   });
 }
 }
