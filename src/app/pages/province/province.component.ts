@@ -38,8 +38,8 @@ export class ProvinceComponent implements OnInit {
   }
     else{
       Swal.fire('Please fill the field!');
+      this.clicked=false;
     }
-    this.clicked=false;
   }
 
 }

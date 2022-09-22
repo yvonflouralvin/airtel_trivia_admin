@@ -78,7 +78,7 @@ export class UpdateQueComponent implements OnInit {
   }
     else{
       Swal.fire('Please fill all the fields!');
+      this.clicked=false;
     }
-    this.clicked=false;
   }
 }
