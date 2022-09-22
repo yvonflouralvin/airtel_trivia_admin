@@ -22,7 +22,7 @@ export class ProvinceComponent implements OnInit {
   onSubmit(data: any){
     this.clicked=true;
     // console.log(this.empForm.value);
-     if(data.category_name!=''){
+     if(data.provinceName!=''){
       this.http.post(environment.baseUrl+'/province/enterProvince', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
