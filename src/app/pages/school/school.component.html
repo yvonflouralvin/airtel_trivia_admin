@@ -9,7 +9,7 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
-                  <label>School Name</label>
+                  <label>School Name *</label>
                   <input type="text" class="form-control" id="schoolname" name="schoolname" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
@@ -17,7 +17,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Province Name</label>
+                  <label>Province Name *</label>
                   <select class="form-control" id="provinceId" name="provinceId" placeholder="d.ff" ngModel>
                     <option hidden value="" selected disabled>Choose Province</option>
                     <option *ngFor="let item of province;index as i" value="{{item.id}}">{{item.provinceName}}</option>
@@ -26,7 +26,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>District Name</label>
+                  <label>District Name *</label>
                   <select class="form-control" id="districtId" name="districtId" placeholder="d.ff" ngModel>
                     <option hidden value="" selected disabled>Choose District</option>
                     <option *ngFor="let item of district;index as i" value="{{item.id}}">{{item.districtName}}</option>
@@ -37,7 +37,7 @@
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label>Commune Name</label>
+                    <label>Commune Name *</label>
                     <select class="form-control" id="communeId" name="communeId" placeholder="d.ff" ngModel>
                       <option hidden value="" selected disabled>Choose Commune</option>
                       <option *ngFor="let item of commune;index as i" value="{{item.id}}">{{item.commune}}</option>
@@ -46,7 +46,7 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label>School Code</label>
+                    <label>School Code *</label>
                     <input type="text" class="form-control" id="idcode" name="idcode" ngModel>
                   </div>
                 </div>

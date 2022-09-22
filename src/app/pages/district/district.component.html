@@ -10,7 +10,7 @@
               <div class="row">
                 <div class="col-md-12">
                   <div class="form-group">
-                    <label>Province</label>
+                    <label>Province *</label>
                     <select class="form-control" id="provinceId" name="provinceId" placeholder="d.ff" ngModel>
                         <option hidden value="" selected disabled>Choose Province</option>
                         <option *ngFor="let item of province;index as i" value="{{item.id}}">{{item.provinceName}}</option>
@@ -21,7 +21,7 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group">
-                  <label>District Name</label>
+                  <label>District Name *</label>
                   <input type="text" class="form-control" id="districtName" name="districtName" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>

@@ -17,6 +17,7 @@ export class UpdateDistrictComponent implements OnInit {
   districtName!: any
   seletedProvinceid!: any
   province!: any
+  province_data!: any
   clicked: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
@@ -32,18 +33,20 @@ export class UpdateDistrictComponent implements OnInit {
         this.response = result['result'];
         this.districtName = this.response['districtName'];
         this.seletedProvinceid = this.response['province_id'];
+        this.province_data = result['result']['province'];
+        console.log(this.seletedProvinceid);
       });
 
       this.http.get(environment.baseUrl+'/province/getAllProvince')
       .subscribe((result)=>{
       console.log(result);
-      this.province = result['result'];
+      this.province = result['data']['result'];
       });
   }
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.districtName!=''){
+    if(data.province_id!='' && data.districtName!=''){
       this.http.put(environment.baseUrl+'/district/updateDistrictById?id='+ this.districtid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

@@ -6,18 +6,18 @@
       </div>
       <div class="card-body">
         <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
-          <!-- <div class="row">
+          <div class="row">
             <div class="col-md-12">
               <div class="form-group">
-                <label>Select Province Name</label>
-                <select class="form-control" id="school_id" name="school_id" ngModel multiple>
-                  <option selected disabled>Choose School</option>
-                  <option *ngFor="let item of province ;index as i" [selected]="item.id == seletedProvinceid"
-                    value="{{item.id}}">{{item.provinceName}}</option>
-                </select>
+                  <label>Select Province</label>
+                  <select class="form-control" [ngModel]="seletedProvinceid" id="province_id" name="province_id">
+                    <option selected disabled>Choose Province</option>
+                    <option *ngFor="let item of province ;index as i" [selected]="item.id == seletedProvinceid"
+                      value="{{item.id}}">{{item.provinceName}}</option>
+                  </select>
               </div>
             </div>
-          </div> -->
+          </div>
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">

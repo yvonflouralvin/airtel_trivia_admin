@@ -85,7 +85,7 @@ export class SchoolComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.schoolname!='' && data.schoolheadmaster!='' && data.schoolcontact!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= ''){
+    if(data.schoolname!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= ''){
     this.http.post(environment.baseUrl+'/school/register', data, {observe: 'response'})
     .subscribe((response)=>{
     console.log(response);

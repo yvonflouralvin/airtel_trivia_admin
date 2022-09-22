@@ -24,7 +24,7 @@ export class QueAnsComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
-    if(data.quizcode!='' && data.quizquestion!='' && data.quizvalue1!='' && data.quizvalue2!='' && data.quizvalue3!='' && data.quizvalue4!='' && data.answervalue!=''){
+    if(data.category_id!='' && data.quizquestion!='' && data.quizvalue1!='' && data.quizvalue2!='' && data.quizvalue3!='' && data.quizvalue4!='' && data.answervalue!=''){
       this.http.post(environment.baseUrl+'/user/question', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

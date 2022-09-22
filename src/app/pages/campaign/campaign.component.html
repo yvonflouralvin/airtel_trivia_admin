@@ -9,13 +9,13 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Name</label>
+                  <label>Campaign Name *</label>
                   <input type="text" class="form-control" id="campaignCode" name="campaignCode" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Add Category</label>
+                  <label>Add Category *</label>
                   <!-- <input type="text" class="form-control" id="campaign_code" name="campaign_code" ngModel> -->
                   <select class="form-control" id="addCategoryType" name="addCategoryType" aria-label="Default select example" placeholder="d.ff" ngModel>
                     <option hidden value="" selected disabled>Select Category Type</option>
@@ -29,7 +29,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Province Name</label>
+                  <label>Province Name *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose Province'"
                     [settings]="provincedropdownSettings"
@@ -46,7 +46,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>District Name</label>
+                  <label>District Name *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose District'"
                     [settings]="districtdropdownSettings"
@@ -65,7 +65,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Commune Name</label>
+                  <label>Commune Name *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose Commune'"
                     [settings]="communedropdownSettings"
@@ -81,7 +81,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Teacher Category</label>
+                  <label>Teacher Category *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose Teacher Category'"
                     [settings]="teacherCategorydropdownSettings"
@@ -98,7 +98,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>School Name</label>
+                  <label>School Name *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose School'"
                     [settings]="dropdownSettings"
@@ -114,7 +114,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Class Name</label>
+                  <label>Class Name *</label>
                   <ng-multiselect-dropdown
                     [placeholder]="'Choose Class'"
                     [settings]="classdropdownSettings"
@@ -131,13 +131,13 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Total Normal Question</label>
+                  <label>Total Normal Question *</label>
                     <input type="text" class="form-control" id="noOfNormalQuestion" name="noOfNormalQuestion" onlyNumber maxlength="2" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Total Bonus Question</label>
+                  <label>Total Bonus Question *</label>
                   <input type="text" class="form-control" id="noOfBonusQuestion" name="noOfBonusQuestion" onlyNumber maxlength="2" ngModel>
                 </div>
               </div>
@@ -145,7 +145,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Date</label>
+                  <label>Date *</label>
                   <!-- <mat-form-field> -->
                     <input class="form-control"  id="date" name="date" [matDatepicker]="date" ngModel>
                     <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
@@ -154,7 +154,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Campaign Description</label>
+                  <label>Campaign Description *</label>
                   <input type="text" class="form-control" id="campaignDesc" name="campaignDesc" (keydown.space)="$event.preventDefault()" ngModel>
                 </div>
               </div>

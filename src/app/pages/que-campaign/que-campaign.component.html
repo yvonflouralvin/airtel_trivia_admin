@@ -10,7 +10,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">
-                <label>Campaign</label>
+                <label>Campaign *</label>
                 <!-- <input type="text" class="form-control" id="campaign_code" name="campaign_code" ngModel> -->
                 <select class="form-control" id="campaign_code" name="campaign_code" (change)="selectCampaign($event)" placeholder="d.ff" ngModel>
                   <option hidden value="" selected disabled>Choose Campaign</option>
@@ -25,7 +25,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">
-                <label>Questions <label *ngIf="this.countQue<=normalQue">{{this.countQue}}</label><label *ngIf="this.countQue>normalQue">Bonus-Malus</label></label>
+                <label>Questions *<label *ngIf="this.countQue<=normalQue">{{this.countQue}}</label><label *ngIf="this.countQue>normalQue">Bonus-Malus</label></label>
                 <input type="text" class="form-control" id="campaign_question" name="campaign_question" ngModel>
               </div>
             </div>
@@ -33,13 +33,13 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label>Option 1</label>
+                <label>Option 1 *</label>
                 <input type="text" class="form-control" id="campaign_value1" name="campaign_value1" ngModel>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label>Option 2</label>
+                <label>Option 2 *</label>
                 <input type="text" class="form-control" id="campaign_value2" name="campaign_value2" ngModel>
               </div>
             </div>
@@ -47,13 +47,13 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Option 3</label>
+                  <label>Option 3 *</label>
                   <input type="text" class="form-control" id="campaign_value3" name="campaign_value3" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Option 4</label>
+                  <label>Option 4 *</label>
                   <input type="text" class="form-control" id="campaign_value4" name="campaign_value4" ngModel>
                 </div>
               </div>
@@ -61,7 +61,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label>Question Type</label>
+                  <label>Question Type *</label>
                   <input type="text" *ngIf="this.countQue<=normalQue" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeN" name="campaign_question_type" ngModel [readonly]="true">
                   <input type="text" *ngIf="this.countQue>normalQue" class="form-control" id="campaign_question_type" [ngModel]="quetionTypeB" name="campaign_question_type" ngModel [readonly]="true">
                   <!-- <select class="form-control" id="campaign_question_type" name="campaign_question_type" placeholder="d.ff" aria-label="Default select example" ngModel>
