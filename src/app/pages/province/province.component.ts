@@ -37,7 +37,7 @@ export class ProvinceComponent implements OnInit {
     });
   }
     else{
-      Swal.fire('Please fill all the fields!');
+      Swal.fire('Please fill the field!');
     }
     this.clicked=false;
   }
