@@ -51,6 +51,11 @@ export class DashboardComponent implements OnInit {
   public chartColor;
   public chartEmail;
   public chartHours;
+
+  colors = [
+     '#00FF00','#ef8157','#fcc468','#e3e3e3','#4acccd','#800080','#00008B','#FFC0CB','#0000FF',
+    '#808000',
+  ];
   
 
   constructor(private http: HttpClient,private authService: AuthService,private router: Router,private userService: UserService) { }
@@ -149,13 +154,7 @@ export class DashboardComponent implements OnInit {
            label: "Emails",
            pointRadius: 0,
            pointHoverRadius: 0,
-           backgroundColor: [
-             '#00FF00',
-             '#ef8157',
-             '#fcc468',
-             '#e3e3e3',
-             '#4acccd',
-           ],
+           backgroundColor: this.colors,
            borderWidth: 0,
            data: this.schoolRank
            // data: [730,260,230,100,70]
@@ -243,13 +242,7 @@ export class DashboardComponent implements OnInit {
             label: "Emails",
             pointRadius: 0,
             pointHoverRadius: 0,
-            backgroundColor: [
-              '#00FF00',
-              '#ef8157',
-              '#fcc468',
-              '#e3e3e3',
-              '#4acccd',
-            ],
+            backgroundColor: this.colors,
             borderWidth: 0,
             data: this.schoolRank
             // data: [5,4,0,0,0]
