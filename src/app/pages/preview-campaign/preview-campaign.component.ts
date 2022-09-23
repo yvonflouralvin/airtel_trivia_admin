@@ -148,7 +148,6 @@ export class PreviewCampaignComponent implements OnInit {
     .subscribe(response => {
       if(response.status==200){
               Swal.fire("Success", "File added succesfully", "success");
-              this.clicked=true;
               console.log('done');
               this.ngOnInit();
               }
