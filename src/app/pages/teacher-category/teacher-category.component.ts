@@ -21,6 +21,7 @@ export class TeacherCategoryComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.teacherCategory = data.teacherCategory.trim();
     if(data.teacherCategory!=''){
       this.http.post(environment.baseUrl+'/teacher/category', data, {observe: 'response'})
       .subscribe((response)=>{

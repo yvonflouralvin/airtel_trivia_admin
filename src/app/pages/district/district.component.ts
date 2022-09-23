@@ -28,6 +28,7 @@ export class DistrictComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.districtName = data.districtName.trim();
     // console.log(this.empForm.value);
      if(data.provinceId!='' && data.districtName!=''){
       this.http.post(environment.baseUrl+'/district/enterDistrict', data, {observe: 'response'})

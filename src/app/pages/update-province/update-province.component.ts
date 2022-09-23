@@ -36,6 +36,7 @@ export class UpdateProvinceComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.provinceName = data.provinceName.trim();
     if(data.provinceName!=''){
       this.http.put(environment.baseUrl+'/province/updateProvinceById/'+ this.categoryid, data, {observe: 'response'})
       .subscribe((response)=>{

@@ -75,6 +75,11 @@ export class UpdateQueCampaignComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.campaign_question = data.campaign_question.trim();
+    data.campaign_value1 = data.campaign_value1.trim();
+    data.campaign_value2 = data.campaign_value2.trim();
+    data.campaign_value3 = data.campaign_value3.trim();
+    data.campaign_value4 = data.campaign_value4.trim();
     console.log(data);
     if(data.campaign_code!='' && data.campaign_question!='' && data.campaign_value1!='' && data.campaign_value2!='' && data.campaign_value3!='' && data.campaign_value4!='' && data.campaign_answer!= '' &&data.campaign_question_type!=''){
       this.http.put(environment.baseUrl+'/campaign/updatequestion/'+ this.quizid, data, {observe: 'response'})

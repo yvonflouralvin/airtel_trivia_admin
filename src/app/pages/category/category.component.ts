@@ -22,6 +22,7 @@ export class CategoryComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.category_name = data.category_name.trim();
     // console.log(this.empForm.value);
      if(data.category_name!=''){
       this.http.post(environment.baseUrl+'/user/category', data, {observe: 'response'})

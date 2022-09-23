@@ -63,6 +63,11 @@ export class UpdateQueComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.quizquestion = data.quizquestion.trim();
+    data.quizvalue1 = data.quizvalue1.trim();
+    data.quizvalue2 = data.quizvalue2.trim();
+    data.quizvalue3 = data.quizvalue3.trim();
+    data.quizvalue4 = data.quizvalue4.trim();
     if(data.category_id!='' && data.quiz_question!='' && data.quiz_value1!='' && data.quiz_value2!='' && data.quiz_value3!='' && data.quiz_value4!='' && data.answer_value!= ''){
       this.http.put(environment.baseUrl+'/user/updatequestion/'+ this.quizid, data, {observe: 'response'})
       .subscribe((response)=>{

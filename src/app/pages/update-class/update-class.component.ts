@@ -37,6 +37,7 @@ export class UpdateClassComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.class_name = data.class_name.trim();
     if(data.class_name!=''){
       this.http.put(environment.baseUrl+'/user/updateclasses/'+ this.classid, data, {observe: 'response'})
       .subscribe((response)=>{

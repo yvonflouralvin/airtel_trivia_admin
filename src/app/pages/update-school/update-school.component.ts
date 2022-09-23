@@ -70,6 +70,10 @@ export class UpdateSchoolComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.schoolname = data.schoolname.trim();
+    data.idcode = data.idcode.trim();
+    data.schoolheadmaster = data.schoolheadmaster.trim();
+    data.schoolcontact = data.schoolcontact.trim();
     if(data.schoolname!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= ''){
       this.http.put(environment.baseUrl+'/school/updateregister/'+ this.schoolid, data, {observe: 'response'})
       .subscribe((response)=>{

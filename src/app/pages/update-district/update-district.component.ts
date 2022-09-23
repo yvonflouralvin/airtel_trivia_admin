@@ -46,6 +46,7 @@ export class UpdateDistrictComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.districtName = data.districtName.trim();
     if(data.province_id!='' && data.districtName!=''){
       this.http.put(environment.baseUrl+'/district/updateDistrictById?id='+ this.districtid, data, {observe: 'response'})
       .subscribe((response)=>{

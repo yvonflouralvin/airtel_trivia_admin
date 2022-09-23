@@ -21,6 +21,7 @@ export class ClassComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.class_name = data.class_name.trim();
     if(data.class_name!=''){
       this.http.post(environment.baseUrl+'/user/classes', data, {observe: 'response'})
       .subscribe((response)=>{

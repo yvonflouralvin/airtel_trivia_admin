@@ -36,6 +36,7 @@ export class UpdateTeacherCategoryComponent implements OnInit {
 
   onSubmit(data: any){
     this.clicked=true;
+    data.teacherCategory = data.teacherCategory.trim();
     if(data.teacherCategory!=''){
       this.http.put(environment.baseUrl+'/teacher/updateCategory?id='+ this.classid, data, {observe: 'response'})
       .subscribe((response)=>{

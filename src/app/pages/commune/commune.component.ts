@@ -22,6 +22,7 @@ export class CommuneComponent implements OnInit {
   onSubmit(data: any){
     this.clicked=true;
     // console.log(this.empForm.value);
+    data.commune = data.commune.trim();
      if(data.commune!=''){
       this.http.post(environment.baseUrl+'/commune/enterCommune', data, {observe: 'response'})
       .subscribe((response)=>{
