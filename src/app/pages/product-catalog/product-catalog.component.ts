@@ -228,7 +228,7 @@ export class ProductCatalogComponent implements OnInit {
       this.campaignDetails();
       var headElement = document.getElementById("headButtons") as HTMLElement;
       headElement.style.display = 'none';
-      this.timer(30);
+      this.timer(10);
     });
 
 
@@ -236,14 +236,14 @@ export class ProductCatalogComponent implements OnInit {
       console.log('======nextQuestion======', result);
       this.activequestion = 0;
       this.campaignDetails();
-      this.timer(30);
+      this.timer(10);
     });
 
     this.SocketService.displayResultData().subscribe((result: any) => {
       console.log('======displayResultData======', result);
       var resultElement = document.getElementById("result") as HTMLElement;
       resultElement.style.display = 'none';
-      this.timer(15, 1);
+      this.timer(5, 1);
     });
 
     this.SocketService.stopCampaignData().subscribe((result: any) => {
