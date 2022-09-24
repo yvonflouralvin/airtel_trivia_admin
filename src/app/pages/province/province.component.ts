@@ -32,8 +32,13 @@ export class ProvinceComponent implements OnInit {
         this.router.navigate(['view-province']);
         //window.location.reload();
       }
+      else if(response.status==201){
+        Swal.fire('Oops!', 'Province Already Registered. Please Try with Another Name.', 'error');
+        this.clicked=false;
+      }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

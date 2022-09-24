@@ -39,6 +39,10 @@ export class DistrictComponent implements OnInit {
         this.router.navigate(['view-district']);
         //window.location.reload();
       }
+      else if(response.status==201){
+        Swal.fire('Oops!', 'District Already Registered. Please Try with Another Name.', 'error');
+        this.clicked=false;
+      }
       else{
         Swal.fire('something went wrong');
       }

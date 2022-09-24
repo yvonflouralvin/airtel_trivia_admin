@@ -18,7 +18,7 @@
                     <div class="col-8">
                         <div class="form-group">
                         <label for="exampleInputEmail1">Password *</label>
-                        <input type="password" class="form-control" name="password" placeholder="Password" ngModel>
+                        <input type="password" class="form-control" name="password" placeholder="Password" (keydown.space)="$event.preventDefault()" ngModel>
                         </div>
                     </div>
                 </div>

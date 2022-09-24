@@ -97,6 +97,10 @@ export class SchoolComponent implements OnInit {
       Swal.fire('Thank you...', 'Your data submitted succesfully!', 'success');
       this.router.navigate(['view-school']);
     }
+    else if(response.status==201){
+      Swal.fire('Oops!', 'School Already Registered. Please Try with Another Name.', 'error');
+      this.clicked=false;
+    }
     else{
       Swal.fire('something went wrong');
     }

@@ -33,6 +33,7 @@ export class LoginComponent implements OnInit {
 
   onSubmit(data:any){
     this.clicked=true;
+    data.email = data.email.trim();
     this.authService.login(data)
             .pipe(first())
             .subscribe(
