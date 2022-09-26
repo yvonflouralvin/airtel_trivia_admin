@@ -35,6 +35,7 @@ export class CategoryComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

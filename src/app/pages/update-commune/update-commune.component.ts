@@ -47,8 +47,8 @@ export class UpdateCommuneComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
-      this.clicked=false;
     });
   }
     else{

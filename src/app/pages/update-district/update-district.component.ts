@@ -57,6 +57,7 @@ export class UpdateDistrictComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

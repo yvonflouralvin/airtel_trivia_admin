@@ -86,9 +86,7 @@ export class SchoolComponent implements OnInit {
   onSubmit(data: any){
     this.clicked=true;
     data.schoolname = data.schoolname.trim();
-    data.idcode = data.idcode.trim();
     data.schoolheadmaster = data.schoolheadmaster.trim();
-    data.schoolcontact = data.schoolcontact.trim();
     if(data.schoolname!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= ''){
     this.http.post(environment.baseUrl+'/school/register', data, {observe: 'response'})
     .subscribe((response)=>{
@@ -103,6 +101,7 @@ export class SchoolComponent implements OnInit {
     }
     else{
       Swal.fire('something went wrong');
+      this.clicked=false;
     }
   });
 }

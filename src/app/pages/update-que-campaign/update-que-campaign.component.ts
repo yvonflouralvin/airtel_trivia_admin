@@ -91,6 +91,7 @@ export class UpdateQueCampaignComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

@@ -47,6 +47,7 @@ export class UpdateTeacherCategoryComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

@@ -45,6 +45,7 @@ export class DistrictComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }

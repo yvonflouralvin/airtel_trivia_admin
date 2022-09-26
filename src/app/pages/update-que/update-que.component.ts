@@ -78,6 +78,7 @@ export class UpdateQueComponent implements OnInit {
       }
       else{
         Swal.fire('something went wrong');
+        this.clicked=false;
       }
     });
   }
