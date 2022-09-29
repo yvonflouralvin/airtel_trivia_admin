@@ -26,7 +26,7 @@
                             <th class="text-center">Name</th>
                             <th class="text-center">Duplicate</th>
                             <th class="text-center">Status</th>
-                            <th class="text-center">Stop</th>
+                            <th class="text-center">Reset</th>
                             <th class="text-center">Category Type</th>
                             <th class="text-center">Show</th>
                             <th class="text-center">Action</th>
@@ -41,7 +41,8 @@
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
-                                <td class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Stop</button></td>
+                                <td *ngIf="campaign.campaign_status!=1" class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
+                                <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-primary inactive" (click)="stop(campaign.id)">Stop</button></td>
                                 <td class="text-center">{{campaign?.add_category_type}}</td>
                                 <td class="text-center"><a [routerLink]="['/preview-campaign/' +campaign.id]"><button class="btn-secondary" type="button" mat-raised-button >Preview</button></a></td>
                                 
@@ -61,7 +62,8 @@
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>
-                                <td class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Stop</button></td>
+                                <td *ngIf="campaign.campaign_status!=1" class="text-center"><button class="badge bg-primary inactive" (click)="reset(campaign.id)">Reset</button></td>
+                                <td *ngIf="campaign.campaign_status == 1" class="text-center"><button class="badge bg-primary inactive" (click)="stop(campaign.id)">Stop</button></td>
                                 <td class="text-center">{{campaign?.add_category_type}}</td>
                                 <!-- <td class="text-center">{{campaign.class_id}}</td> -->
                                 <td class="text-center">
