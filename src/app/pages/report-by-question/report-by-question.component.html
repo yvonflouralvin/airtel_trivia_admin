@@ -9,7 +9,7 @@
                 </div> -->
                 <div class="card-header">
                 </div>
-                <div class="card-body">
+                <div *ngIf="this.response.length>0" class="card-body">
                     <div class="d-flex flex-column">
                         <div>
                             <div class="container">
@@ -54,18 +54,11 @@
                                             <li class="list-group-item">{{this.campaignDetails?.campaign_code}}</li>
                                         </ul>
                                     </div>
-                                    <!-- <div class="col-md-4">
-                                        <p class="text-muted">Name</p>
-                                        <ul class="list-group" >
-                                            <li class="list-group-item"></li>
-                                        </ul>
-                                    </div> -->
                                 </div>
 
                                <div class="row mt-4 mb-4">
                                     <div class="col-md-12">
                                         <h2>User Participated:</h2>
-                                        <!-- <ul class="list-group" *ngFor="let loop of usersByNum[16]"> -->
                                             <table class="list-group-item">
                                                 <tr>
                                                     <th class="col-md-2">User Id</th>
@@ -90,14 +83,15 @@
                                                     <td class="col-md-2" *ngIf="user?.is_ans_correct==0">False</td>
                                                     <td class="col-md-2" *ngIf="user?.is_ans_correct==1">True</td>
                                                 </tr>
-                                            </table>
-                                            
+                                            </table>   
                                     </div>
-                                </div>
-                               
+                                </div> 
                             </div>
                         </div>
                     </div>
+                </div>
+                <div *ngIf="this.response.length==0" class="card-body">
+                    <h1>No Data Available!</h1>
                 </div>
             </div>
         </div>
