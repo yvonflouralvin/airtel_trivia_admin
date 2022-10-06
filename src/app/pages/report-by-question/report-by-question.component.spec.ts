@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ReportBySchoolComponent } from './report-by-school.component';
+import { ReportByQuestionComponent } from './report-by-question.component';
 
 describe('ReportBySchoolComponent', () => {
-  let component: ReportBySchoolComponent;
-  let fixture: ComponentFixture<ReportBySchoolComponent>;
+  let component: ReportByQuestionComponent;
+  let fixture: ComponentFixture<ReportByQuestionComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ReportBySchoolComponent ]
+      declarations: [ ReportByQuestionComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ReportBySchoolComponent);
+    fixture = TestBed.createComponent(ReportByQuestionComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

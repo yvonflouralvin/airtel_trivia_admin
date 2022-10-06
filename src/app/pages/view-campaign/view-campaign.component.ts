@@ -34,7 +34,7 @@ export class ViewCampaignComponent implements OnInit {
   pp: number = 1;
   itemsPerPages = 10;
   totalItemss: any;
-
+  filterValue: any;
 
   //loader 
 
@@ -212,6 +212,16 @@ export class ViewCampaignComponent implements OnInit {
   //   this.campaignStatus = _.pluck(this.response, 'campaign_status');
   //   console.log(this.campaignStatus);
   // }
+
+  search(e: any){
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/search-campaigns?searchValue='+this.filterValue)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+    });
+  }
 
   campaignDelete(id: any) {
     Swal.fire({

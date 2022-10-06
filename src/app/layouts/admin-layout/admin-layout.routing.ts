@@ -49,7 +49,7 @@ import { TeacherCategoryComponent } from 'app/pages/teacher-category/teacher-cat
 import { ViewTeacherCategoryComponent } from 'app/pages/view-teacher-category/view-teacher-category.component';
 import { UpdateTeacherCategoryComponent } from 'app/pages/update-teacher-category/update-teacher-category.component';
 import { ViewUserDetailsComponent } from 'app/pages/view-user-details/view-user-details.component';
-import { ReportBySchoolComponent } from 'app/pages/report-by-school/report-by-school.component';
+import { ReportByQuestionComponent } from 'app/pages/report-by-question/report-by-question.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard] },
@@ -102,5 +102,5 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent, canActivate: [AuthGuard] },
     { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent, canActivate: [AuthGuard] },
     { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent, canActivate: [AuthGuard]},
-    { path: 'report-by-school', component: ReportBySchoolComponent, canActivate: [AuthGuard]},
+    { path: 'report-by-question/:camp_id/:ques_id', component: ReportByQuestionComponent, canActivate: [AuthGuard]},
 ];

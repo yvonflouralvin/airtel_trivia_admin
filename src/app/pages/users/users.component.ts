@@ -22,12 +22,14 @@ export class UsersComponent implements OnInit {
   itemsPerPage = 10;
   totalItems : any;
   searchText: string;
+  filterValue: any;
   
   constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService) { }
 
   ngOnInit(): void {
 
     this.paginationApi(this.p);
+    // this.search(this.p);
     // this.getUsersData({ page: this.p});
 
   }
@@ -41,6 +43,26 @@ export class UsersComponent implements OnInit {
       this.totalItems = result['data']['totalItems'];
       console.log(this.totalItems);
       });
+  }
+
+  search(e: any){
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/search-users?searchValue='+this.filterValue)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+      // this.totalItems = result['data'];
+    });
+  }
+
+  export(){
+    this.http.get(environment.baseUrl+'/files/export_user')
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+      // this.totalItems = result['data'];
+    });
   }
 
   // paginationApi(event: any){

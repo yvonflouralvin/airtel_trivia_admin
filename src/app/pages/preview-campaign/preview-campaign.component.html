@@ -89,7 +89,8 @@
                                         <!-- <a href="assets/files/sample_campaign_quest_file.xlsx" download="">Download Sample Sheet</a> -->
                                     </div>
                                     <div class="col-md-4">
-                                        <a href="assets/files/sample_campaign_quest_file.xlsx" download="">Download Sample Sheet</a>
+                                        <a href="assets/files/sample_campaign_quest_file.xlsx" download="">Download
+                                            Sample Sheet</a>
                                     </div>
                                 </div>
                                 <div class="row mt-4 mb-4">
@@ -104,6 +105,7 @@
                                                         <th class="text-center">Answer</th>
                                                         <th class="text-center">Type</th>
                                                         <th class="text-center">Edit</th>
+                                                        <th class="text-center">Report</th>
                                                     </thead>
                                                     <!-- <ngx-loader [show]="show" [fullScreen] = "fullScreen" [template]="template"></ngx-loader> -->
                                                     <tbody>
@@ -129,6 +131,7 @@
                                                             <td class="text-center"><a
                                                                     [routerLink]="['/update-que-campaign/' +question.id]"><img
                                                                         src="assets/img/pen.svg"></a></td>
+                                                            <td class="text-center"><a [routerLink]="['/report-by-question/' +question.campaign_code +'/' +question.id]"><button class="badge bg-info">View</button></a></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

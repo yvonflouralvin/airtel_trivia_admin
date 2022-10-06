@@ -76,10 +76,11 @@ import { environment } from 'environments/environment';
 import { SocketService } from "./services/socket.service";
 import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 import { ViewUserDetailsComponent } from './pages/view-user-details/view-user-details.component';
-import { ReportBySchoolComponent } from './pages/report-by-school/report-by-school.component';
+import { ReportByQuestionComponent } from './pages/report-by-question/report-by-question.component';
 import { RegisterComponent } from './pages/register/register.component';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { OnlyNumberDirective } from "./only-number.directive";
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -136,9 +137,9 @@ options: {
     ViewTeacherCategoryComponent,
     UpdateTeacherCategoryComponent,
     ViewUserDetailsComponent,
-    ReportBySchoolComponent,
+    ReportByQuestionComponent,
     RegisterComponent,
-    OnlyNumberDirective
+    OnlyNumberDirective,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
@@ -163,7 +164,7 @@ options: {
     NgxPaginationModule,
     MatListModule,
     SocketIoModule.forRoot(config),
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
 //NgxLoaderModule
 //NotifierModule
 ],

@@ -7,6 +7,9 @@
               </div>
             <div class="card-header">
                 <h1 class="card-title">Province Detail</h1>
+                <div class="search-hero">
+                    <input class="form-control" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
+                  </div>
                 <a routerLink="/add-province"><button type="button" class="btn btn-primary Add-items">Add Province</button></a>
             </div>
             <div class="card-body">

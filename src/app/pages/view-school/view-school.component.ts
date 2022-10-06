@@ -19,6 +19,7 @@ export class ViewSchoolComponent implements OnInit {
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
+  filterValue: any;
 
   constructor(public http:HttpClient,private dialog: MatDialog, private loader: LoaderService) { }
 
@@ -44,6 +45,17 @@ export class ViewSchoolComponent implements OnInit {
       this.totalItems = result['data']['totalItems'];
       console.log(this.totalItems);
       });
+  }
+
+  search(e: any){
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/search-school?searchValue='+this.filterValue)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+      // this.totalItems = result['data'];
+    });
   }
 
   getRegisterUser(){

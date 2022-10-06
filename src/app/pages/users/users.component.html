@@ -9,6 +9,12 @@
                 <h1 class="card-title">User Details</h1>
                 <!-- <a routerLink="/add-product"><button type="button" class="btn btn-warning Add-items">Add Product</button></a> -->
                 <!-- <input class="form-control" type="text" [(ngModel)]="searchText" placeholder="Search"> -->
+                <div class="search-hero">
+                    <input class="form-control search" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
+                  </div>
+                  <!-- <div >
+                    <button class="btn btn-primary" role="button" (click)="export()">Export <i class="fa fa-download"></i> </button>
+                </div> -->
             </div>
             <div class="card-body">
                 <div class="table-responsive">
@@ -42,6 +48,7 @@
                                 <!-- <td class="text-center"><a><button (click)="viewUsers();" class="btn-secondary" type="button" mat-raised-button >View</button></a></td> -->
                             </tr>
                         </tbody>
+                        
                     </table>
                     <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
                 </div>

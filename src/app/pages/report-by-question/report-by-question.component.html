@@ -1,0 +1,105 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- <button (click)="backClicked()">Back</button> -->
+            <i (click)="backClicked()" class="fa fa-arrow-left" aria-hidden="true"></i>
+            <div class="card">
+                <!-- <div class="camp-title">
+                    <h1 class="ctitle">{{this.camp_id}}</h1>
+                </div> -->
+                <div class="card-header">
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-column">
+                        <div>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h2>Question</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{this.questions?.campaign_question}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h2>Question Id</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{commonDetail?.question_id}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h2>Question Type</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{commonDetail?.question_type}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h2>Corrent Answer</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{commonDetail?.question_ans}}</li>
+                                        </ul>
+                                    </div>    
+                                </div>
+                                <div class="row mt-4 mb-4">
+                                    <div class="col-md-4" >
+                                        <h2>Campaign Id</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{this.campaignDetails?.id}}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h2>Campaign Name</h2>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item">{{this.campaignDetails?.campaign_code}}</li>
+                                        </ul>
+                                    </div>
+                                    <!-- <div class="col-md-4">
+                                        <p class="text-muted">Name</p>
+                                        <ul class="list-group" >
+                                            <li class="list-group-item"></li>
+                                        </ul>
+                                    </div> -->
+                                </div>
+
+                               <div class="row mt-4 mb-4">
+                                    <div class="col-md-12">
+                                        <h2>User Participated:</h2>
+                                        <!-- <ul class="list-group" *ngFor="let loop of usersByNum[16]"> -->
+                                            <table class="list-group-item">
+                                                <tr>
+                                                    <th class="col-md-2">User Id</th>
+                                                    <th class="col-md-2">Name</th>
+                                                    <th class="col-md-2">Phone No.</th>
+                                                    <th class="col-md-2">Type</th>
+                                                    <th class="col-md-2">Idcode</th>
+                                                    <th class="col-md-2">School</th>
+                                                    <th class="col-md-2">District</th>
+                                                    <th class="col-md-2">Answer</th>
+                                                    <th class="col-md-2">Status</th>
+                                                </tr>
+                                                <tr *ngFor="let user of response">
+                                                    <td class="col-md-2">{{user?.quizUser?.id}}</td>
+                                                    <td class="col-md-2">{{user?.quizUser?.participant_full_name}}</td>
+                                                    <td class="col-md-2">{{user?.participant_phone}}</td>
+                                                    <td class="col-md-2">{{user?.quizUser?.participant_category}}</td>
+                                                    <td class="col-md-2">{{user?.quizOnSchool?.idcode}}</td>
+                                                    <td class="col-md-2">{{user?.quizOnSchool?.schoolname}}</td>
+                                                    <td class="col-md-2">{{user?.quizOnSchool?.district?.districtName}}</td>
+                                                    <td class="col-md-2">{{user?.response_code}}</td>
+                                                    <td class="col-md-2" *ngIf="user?.is_ans_correct==0">False</td>
+                                                    <td class="col-md-2" *ngIf="user?.is_ans_correct==1">True</td>
+                                                </tr>
+                                            </table>
+                                            
+                                    </div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

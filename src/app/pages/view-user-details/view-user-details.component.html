@@ -92,15 +92,15 @@
                                                     <th class="col-md-3">Campaign Id</th>
                                                     <th class="col-md-3">Campaign Code</th>
                                                     <th class="col-md-3">Campaign Category Type</th>
-                                                    <!-- <th class="col-md-3">Bonus Opt</th> -->
+                                                    <th class="col-md-3">Bonus Opt</th>
                                                     <th class="col-md-3">Points</th>
                                                 </tr>
                                                 <tr *ngFor="let loop of this.response.userPoints">
-                                                    <td class="col-md-3">{{loop.campaign_id}}</td>
-                                                    <td class="col-md-3">{{loop.campaign.campaign_code}}</td>
-                                                    <td class="col-md-3">{{loop.campaign.add_category_type}}</td>
-                                                    <!-- <td class="col-md-3"></td> -->
-                                                    <td class="col-md-3">{{loop.total_points}}</td>
+                                                    <td class="col-md-3">{{loop?.campaign_id}}</td>
+                                                    <td class="col-md-3">{{loop?.campaign?.campaign_code}}</td>
+                                                    <td class="col-md-3">{{loop?.campaign?.add_category_type}}</td>
+                                                    <td class="col-md-3">{{loop?.campaign?.userBonusOptin?.optin}}</td>
+                                                    <td class="col-md-3">{{loop?.total_points}}</td>
                                                 </tr>
                                             </table>
                                             

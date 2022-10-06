@@ -18,3 +18,10 @@
 .actionBtn{
     width: 17%;
 }
+
+.form-control {
+    box-shadow: 0 10px 40px 0 #B0C1D9;
+  }
+  .form-control::placeholder  {
+    font-family: FontAwesome;
+  }

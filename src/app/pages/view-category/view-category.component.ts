@@ -19,6 +19,7 @@ export class ViewCategoryComponent implements OnInit {
   p:number=1;
   itemsPerPage = 10;
   totalItems : any;
+  filterValue: any;
 
   constructor(public http:HttpClient,private dialog: MatDialog, private loader: LoaderService) { }
 
@@ -57,6 +58,16 @@ export class ViewCategoryComponent implements OnInit {
      disableClose: true ,
      width: '548px'
    });
+  }
+
+  search(e: any){
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/search-category?searchValue='+this.filterValue)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+    });
   }
 
   categoryDelete(id:any){

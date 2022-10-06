@@ -58,7 +58,8 @@ export class ViewUserDetailsComponent implements OnInit {
          this.response = data['result'];
          console.log(this.response.userPoints);
          this.user_id = this.response.id;
-         this.bonusOptin = this.response.userCampaignBonusParticipateds.optin
+        //  this.bonusOptin = this.response.userPoints[''];
+        //  console.log(this.bonusOptin);
 
          this.http.get(environment.baseUrl + '/user/user-points?user_id='+this.user_id)
       .subscribe((data) => {
