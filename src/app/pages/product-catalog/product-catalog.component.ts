@@ -28,6 +28,7 @@ export class ProductCatalogComponent implements OnInit {
   nextCounter!: any
   bonus = 0;
   leaderboard = 0;
+  finalleaderboard = 0;
   bonusScreen = 0;
   // presenter!: any
   normalQues!: any
@@ -117,7 +118,6 @@ export class ProductCatalogComponent implements OnInit {
       this.leaderboard = 1;
       this.SocketService.showLeaderboard();
       this.timer(10, 3);
-
     }
 
   }
@@ -126,6 +126,12 @@ export class ProductCatalogComponent implements OnInit {
     this.SocketService.showLeaderboard();
     this.timer(10, 1);
     this.leaderboardmulfive = 1;
+  }
+
+  finalLeaderboard(){
+    this.SocketService.finalLeaderboard(this.campaign_code);
+    this.finalleaderboard = 1;
+    // this.leaderboard = 4;
   }
 
   nextQue() {
