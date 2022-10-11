@@ -30,7 +30,6 @@
     "@ngui/map": "0.30.3",
     "@tusharghoshbd/ngx-loader": "^1.1.0",
     "@types/underscore": "^1.11.4",
-    "angular-datatables": "^14.0.0",
     "angular-notifier": "^11.0.0",
     "arrive": "2.4.1",
     "bootstrap": "^4.5.2",
