@@ -54,7 +54,7 @@
                         <button *ngIf="totalque==this.nextCounter && this.leaderboard==1 && this.finalleaderboard!=1" (click)="finalLeaderboard()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Final Leaderboard</button>
                         <!-- <button *ngIf="totalque !== this.nextCounter && this.leaderboardmulfive==1 && queCounterfive!=0 && queCounterfive%5==0" (click)="showLeaderboardfive()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Show Leaderboard b/w</button> -->
                         <!--<button id="next" *ngIf="this.queCounterfive==3 && this.leaderboardmulfive==2" (click)="nextQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Next</button> -->
-                        <button *ngIf="totalque==this.nextCounter && this.finalleaderboard==1" (click)="stopCampaign()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Stop</button>
+                        <button *ngIf="totalque==this.nextCounter && this.leaderboard==1 && this.finalleaderboard==1" (click)="stopCampaign()" class="btn btn-warning mx-auto m-4 btn-lg app-bg-light-purple">Stop</button>
                     <div id="bonus" *ngIf="response.bonus_status==0 && this.bonusScreen == 1">
                        <button  (click)="bonusQue()" class="btn btn-grey mx-auto m-4 btn-lg app-bg-light-purple">Start Bonus-Malus Screen</button>
                     </div>
