@@ -57,6 +57,10 @@ export class SocketService {
     this.socket.emit('finalLeaderboard',{campaignId:campaign_code})
   }
 
+  stopAnyCampaign(campId){
+    this.socket.emit('stopAnyCampaign',{campId:campId})
+  }
+
 
   // listen event
 
@@ -91,4 +95,5 @@ export class SocketService {
   stopCampaignData(){
     return this.socket.fromEvent('stopCampaignData');
   }
+
 }

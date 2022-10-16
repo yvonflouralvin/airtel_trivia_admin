@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { LoaderService } from 'app/services/loader.service';
 import { Observable, Subject } from 'rxjs';
+import { SocketService } from 'app/services/socket.service';
 
 @Component({
   selector: 'app-view-campaign',
@@ -35,6 +36,7 @@ export class ViewCampaignComponent implements OnInit {
   itemsPerPages = 10;
   totalItemss: any;
   filterValue: any;
+  campId: any;
 
   //loader 
 
@@ -42,7 +44,7 @@ export class ViewCampaignComponent implements OnInit {
   // fullScreen = true;
   // template = ``
 
-  constructor(private http: HttpClient, private dialog: MatDialog, private actRoute: ActivatedRoute, private router: Router, private _location: Location, private loader: LoaderService) {
+  constructor(private http: HttpClient, private dialog: MatDialog, private actRoute: ActivatedRoute, private router: Router, private _location: Location, private loader: LoaderService,private SocketService: SocketService) {
 
     //   this.actRoute.queryParams.subscribe(param => {
     //     console.log(param.page);
@@ -191,13 +193,23 @@ export class ViewCampaignComponent implements OnInit {
       });
   }
 
+  // stop(id: any) {
+  //   let body = { "campId": id }
+  //   this.http.post(environment.baseUrl + '/stop/campaign', body, { observe: 'response' })
+  //     .subscribe((response) => {
+  //       console.log(response);
+  //       this.getAllCamp();
+  //     });
+  // }
+
   stop(id: any) {
-    let body = { "campId": id }
-    this.http.post(environment.baseUrl + '/stop/campaign', body, { observe: 'response' })
-      .subscribe((response) => {
-        console.log(response);
-        this.getAllCamp();
-      });
+
+    const payload = {
+      campId: id,
+    }
+    this.SocketService.stopAnyCampaign(id);
+    this.getAllCamp();
+
   }
 
   duplicateCampaign(id: any) {
