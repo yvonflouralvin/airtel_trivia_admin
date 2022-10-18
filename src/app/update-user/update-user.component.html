@@ -1,0 +1,115 @@
+<!-- <div>
+    <mat-spinner class="spinner" diameter="20"></mat-spinner>
+  </div> -->
+  <div class="row">
+      <div class="col-md-12">
+        <div class="card card-user">
+          <div class="card-header">
+            <h1 class="card-title">Update User</h1>
+          </div>
+          <div class="card-body">
+            <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>User Name</label>
+                    <input type="text" class="form-control" id="participant_full_name" [ngModel]="userName" name="participant_full_name" (keydown.space)="$event.preventDefault()" ngModel>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                      <label>User Phone</label>
+                      <input type="text" class="form-control" id="participant_phone" name="participant_phone" [ngModel]="userPhone" ngModel onlyNumber>
+                    </div>
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6"> 
+                    <div class="form-group">
+                      <label>Select Category Type</label>
+                      <select class="form-control" id="participant_category" name="participant_category" [ngModel]="SelectedCategory" (change)="onChangeCategory($event)" ngModel>
+                        <option selected disabled>Choose Category</option>
+                        <option *ngFor="let item of categoryType;index as i" [selected]="item.name == SelectedCategory"  value="{{item.name}}">{{item.name}}</option>
+                    </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label>School Code</label>
+                      <input type="text" class="form-control" id="code_school" name="code_school" ngModel="{{this.schoolCode}}" ngModel onlyNumber>
+                    </div>
+                  </div>
+              </div>
+              <div *ngIf="!SelectedUserCategory" class="row">
+                <div *ngIf="SelectedCategory=='eleve'" class="col-md-6">
+                  <div class="form-group">
+                    <label>Participant Class</label>
+                    <select class="form-control" id="participant_class" name="participant_class" [ngModel]="SelectedClass" ngModel>
+                        <option selected disabled>Choose Class</option>
+                        <option *ngFor="let item of class;index as i" [selected]="item.class_name == SelectedClass"  value="{{item.class_name}}">{{item.class_name}}</option>
+                    </select>
+                  </div>
+                </div>
+                <div *ngIf="SelectedCategory=='educator'" class="col-md-6">
+                  <div class="form-group">
+                    <label>Participant Function</label>
+                    <select class="form-control" id="participant_function" name="participant_function" [ngModel]="participant_function" ngModel>
+                        <option selected disabled>Choose Function</option>
+                        <option *ngFor="let item of teacherCategory;index as i" [selected]="item.name == participant_function"  value="{{item.name}}">{{item.name}}</option>
+                    </select>
+                  </div>
+                </div>
+                <!-- <div class="col-md-6">
+                    <div class="form-group">
+                      <label>Channel</label>
+                      <input type="text" class="form-control" [ngModel]="channel" id="channel" name="channel" ngModel>
+                    </div>
+                  </div> -->
+              </div>
+              <div *ngIf="SelectedUserCategory" class="row">
+                <div *ngIf="SelectedUserCategory=='eleve'" class="col-md-6">
+                  <div class="form-group">
+                    <label>Participant Class</label>
+                    <select class="form-control" id="participant_class" name="participant_class" [ngModel]="SelectedClass" ngModel>
+                        <option selected disabled>Choose Class</option>
+                        <option *ngFor="let item of class;index as i" [selected]="item.class_name == SelectedClass"  value="{{item.class_name}}">{{item.class_name}}</option>
+                    </select>
+                  </div>
+                </div>
+                <div *ngIf="SelectedUserCategory=='educator'" class="col-md-6">
+                  <div class="form-group">
+                    <label>Participant Function</label>
+                    <select class="form-control" id="participant_function" name="participant_function" [ngModel]="participant_function" ngModel>
+                        <option selected disabled>Choose Function</option>
+                        <option *ngFor="let item of teacherCategory;index as i" [selected]="item.name == participant_function"  value="{{item.name}}">{{item.name}}</option>
+                    </select>
+                  </div>
+                </div>
+                <!-- <div class="col-md-6">
+                    <div class="form-group">
+                      <label>Channel</label>
+                      <input type="text" class="form-control" [ngModel]="channel" id="channel" name="channel" ngModel>
+                    </div>
+                  </div> -->
+              </div>
+              <!-- <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Channel</label>
+                    <input type="text" class="form-control" [ngModel]="channel" id="channel" name="channel" ngModel>
+                  </div>
+                </div>
+              </div> -->
+              
+              <div class="row">
+                <div class="update ml-auto mr-auto">
+                  <button [disabled]="clicked" type="submit" class="btn btn-primary btn-round">Update User</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  

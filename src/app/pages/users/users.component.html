@@ -45,6 +45,8 @@
                                 <!-- <td class="text-center">{{user.}}</td> -->
                                 <td class="text-center">{{user?.date | date: 'short'}}</td>
                                 <td class="text-center"><a [routerLink]="['/view-user-details/' +user.participant_phone]"><button class="btn-secondary" type="button" mat-raised-button >View</button></a></td>
+                                <td class="text-center"><a [routerLink]="['/update-user/' +user.id]"><button class="btn-primary" type="button" mat-raised-button >Edit</button></a></td>
+                                <td class="text-center"><button (click)="deleteUser(user.id)" class="btn-denger" type="button" mat-raised-button >Delete</button></td>
                                 <!-- <td class="text-center"><a><button (click)="viewUsers();" class="btn-secondary" type="button" mat-raised-button >View</button></a></td> -->
                             </tr>
                         </tbody>

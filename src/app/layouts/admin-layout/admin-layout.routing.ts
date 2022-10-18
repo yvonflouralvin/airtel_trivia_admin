@@ -50,6 +50,8 @@ import { ViewTeacherCategoryComponent } from 'app/pages/view-teacher-category/vi
 import { UpdateTeacherCategoryComponent } from 'app/pages/update-teacher-category/update-teacher-category.component';
 import { ViewUserDetailsComponent } from 'app/pages/view-user-details/view-user-details.component';
 import { ReportByQuestionComponent } from 'app/pages/report-by-question/report-by-question.component';
+import { Component } from '@angular/core';
+import { UpdateUserComponent } from 'app/update-user/update-user.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard] },
@@ -103,4 +105,5 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent, canActivate: [AuthGuard] },
     { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent, canActivate: [AuthGuard]},
     { path: 'report-by-question/:camp_id/:ques_id', component: ReportByQuestionComponent, canActivate: [AuthGuard]},
+    { path: 'update-user/:id', component:UpdateUserComponent, canActivate: [AuthGuard] }
 ];

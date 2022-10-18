@@ -7,6 +7,7 @@ import { first } from 'rxjs/operators';
 import { UserService } from 'app/services/users.service';
 import { Subject } from 'rxjs';
 import { LoaderService } from 'app/services/loader.service';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 @Component({
   selector: 'app-users',
@@ -63,6 +64,37 @@ export class UsersComponent implements OnInit {
       this.response = result;
       // this.totalItems = result['data'];
     });
+  }
+
+  deleteUser(id: any) {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You will not be able to recover this data!",
+      type: "danger",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "Yes, delete it!",
+      closeOnConfirm: false
+    }).then(
+      (isConfirm) => {
+        if (isConfirm.value) {
+          this.http.delete(environment.baseUrl + '/user/deleteUser?id=' + id, { observe: 'response' })
+            .subscribe((response) => {
+              console.log(response.status);
+              if (response.status == 200) {
+                Swal.fire("Deleted!", "Your file has been deleted.", "success");
+                this.paginationApi(this.p);
+                //  this._location.back();
+              }
+              else {
+                Swal.fire("Oops!", "something went wrong", "error");
+              }
+            })
+        }
+        //  else{
+        //    Swal.fire("Cancelled", "Your file is safe :)", "error");
+        //  }
+      });
   }
 
   // paginationApi(event: any){
