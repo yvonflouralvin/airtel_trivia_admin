@@ -159,7 +159,7 @@
 
 </div>
 
-<div class="row">
+<div *ngIf="this.chartvalue == 0" class="row">
   <div class="col-md-12">
     <div class="card ">
       <div class="card-header ">
@@ -183,6 +183,33 @@
     </div>
   </div>
 </div>
+
+<div *ngIf="this.chartvalue == 1" class="row">
+  <div class="col-md-12">
+    <div class="card ">
+      <div class="card-header ">
+        <h5 class="card-title">School Ranks</h5>
+        <p class="card-category">School Performance</p>
+      </div>
+      <div class="row">
+      <div class="col-md-8">
+      <div class="card-body ">
+        <canvas id="chartEmailId"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-footer ">
+        <div class="legend" *ngFor="let schoolname of schoolData | slice:0:10">
+          <p>Rank {{this.schoolname.rank}} {{this.schoolname.school.schoolname}} - {{this.schoolname.total_points}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+</div>
+
+
 
 <!-- <div class="row">
   <div class="col-md-12">

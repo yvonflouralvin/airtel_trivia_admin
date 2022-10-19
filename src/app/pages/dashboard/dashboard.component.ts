@@ -51,6 +51,8 @@ export class DashboardComponent implements OnInit {
   public chartColor;
   public chartEmail;
   public chartHours;
+  public chartEmailId;
+  chartvalue = 0
 
   colors = [
      '#00FF00','#ef8157','#fcc468','#e3e3e3','#4acccd','#800080','#00008B','#FFC0CB','#0000FF',
@@ -218,8 +220,10 @@ export class DashboardComponent implements OnInit {
     
     if(this.campCode == 'Select Campaign'){
       this.ngOnInit();
+      this.chartvalue = 0;
     }else{
       this.getCampaignQuestDetails();
+      this.chartvalue = 1;
     }
   }
 
@@ -231,10 +235,10 @@ export class DashboardComponent implements OnInit {
       this.topRankSchool = _.pluck(result['data'], 'school');
       this.schoolName = _.pluck(this.topRankSchool, 'schoolname')
       console.log(this.schoolName);
-      this.canvas = document.getElementById("chartEmail");
+      this.canvas = document.getElementById("chartEmailId");
       this.ctx = this.canvas.getContext("2d");
       
-      this.chartEmail = new Chart(this.ctx, {
+      this.chartEmailId = new Chart(this.ctx, {
         type: 'pie',
         data: {
           labels: this.schoolName,
@@ -345,6 +349,7 @@ getProvinceCountById(){
 
   getCampaignQuestDetails() {
 
+    // this.chartvalue=1;
     this.campaigns = 1;
     this.getUserRankById();
     this.getSchoolCountById();
