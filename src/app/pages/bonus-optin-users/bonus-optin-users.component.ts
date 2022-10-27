@@ -25,10 +25,8 @@ export class BonusOptinUsersComponent implements OnInit {
   this.http.get(environment.baseUrl+'/campaign/bonus-optin?campaign_id='+this.camp_id)
   .subscribe((result)=>{
   console.log(result);
-  this.response = Object.values(result);
+  this.response = result['result'];
   console.log(this.response);
-  this.createdAt = result['result']['createdAt'];
-  this.date = new Date(this.createdAt);
   });
 }
 
