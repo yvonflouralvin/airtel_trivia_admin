@@ -30,6 +30,7 @@ export class ViewCampaignComponent implements OnInit {
   itemsPerPage = 10;
   totalItems: any;
   selectedPage!: any
+  checked = false;
 
   //category-type-pagination
   pp: number = 1;
@@ -213,9 +214,11 @@ export class ViewCampaignComponent implements OnInit {
   }
 
   duplicateCampaign(id: any) {
+    this.checked = true;
     this.http.get(environment.baseUrl + '/campaign/duplicatecampaign/' + id, { observe: 'response' })
       .subscribe((response) => {
         console.log(response);
+        this.checked=false;
         this.getAllCamp();
       });
   }

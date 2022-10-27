@@ -41,7 +41,7 @@
                                 <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <td class="text-center">{{campaign?.id}}</td>
                                 <td class="text-center">{{campaign?.campaign_code}}</td>
-                                <td class="text-center"><button class="btn-secondary" (click)="duplicateCampaign(campaign.id)" type="button" mat-raised-button >Duplicate</button></td>
+                                <td class="text-center"><button class="btn-secondary" [disabled]="checked" (click)="duplicateCampaign(campaign.id)" type="button" mat-raised-button >Duplicate</button></td>
                                 <td *ngIf="campaign.campaign_status == 1" class="text-center" style="width: 13%;"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button>|<button class="badge bg-primary inactive" (click)="stop(campaign.id)">Stop</button></td>
                                 <td *ngIf="campaign.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
                                 <td *ngIf="campaign.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive">Campaign Completed</button></td>

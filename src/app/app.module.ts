@@ -82,6 +82,7 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { OnlyNumberDirective } from "./only-number.directive";
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { UpdateUserComponent } from './update-user/update-user.component';
+import { BonusOptinUsersComponent } from './pages/bonus-optin-users/bonus-optin-users.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -142,6 +143,7 @@ options: {
     RegisterComponent,
     OnlyNumberDirective,
     UpdateUserComponent,
+    BonusOptinUsersComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

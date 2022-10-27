@@ -132,6 +132,7 @@
                                                                     [routerLink]="['/update-que-campaign/' +question.id]"><img
                                                                         src="assets/img/pen.svg"></a></td>
                                                             <td class="text-center"><a [routerLink]="['/report-by-question/' +question.campaign_code +'/' +question.id]"><button class="badge bg-info">View</button></a></td>
+                                                            <td *ngIf="question.campaign_question_type == 'Bonus'" class="text-center"><a [routerLink]="['/bonus-optin-users/' +question.campaign_code]"><button class="badge bg-info">OptIn Users</button></a></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
