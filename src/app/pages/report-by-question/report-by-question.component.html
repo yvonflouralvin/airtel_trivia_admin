@@ -15,7 +15,8 @@
                             <div class="container">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <h2>Question</h2>
+                                        <h2 *ngIf="commonDetail.question_type=='Normal'">Question {{this.counter}}</h2>
+                                        <h2 *ngIf="commonDetail.question_type=='Bonus'">Question Bonus Mallus</h2>
                                         <ul class="list-group" >
                                             <li class="list-group-item">{{this.questions?.campaign_question}}</li>
                                         </ul>
@@ -58,7 +59,7 @@
 
                                <div class="row mt-4 mb-4">
                                     <div class="col-md-12">
-                                        <h2>User Participated:</h2>
+                                        <h2>User Answers:</h2>
                                             <table class="list-group-item">
                                                 <tr>
                                                     <th class="col-md-2">User Id</th>
@@ -71,6 +72,7 @@
                                                     <th class="col-md-2">District</th>
                                                     <th class="col-md-2">Answer</th>
                                                     <th class="col-md-2">Status</th>
+                                                    <th class="col-md-2">Timestamp</th>
                                                 </tr>
                                                 <tr *ngFor="let user of response">
                                                     <td class="col-md-2">{{user?.quizUser?.id}}</td>
@@ -84,6 +86,7 @@
                                                     <td class="col-md-2">{{user?.response_code}}</td>
                                                     <td class="col-md-2" *ngIf="user?.is_ans_correct==0">False</td>
                                                     <td class="col-md-2" *ngIf="user?.is_ans_correct==1">True</td>
+                                                    <td class="col-md-2">{{user?.created_at| date: 'dd/MM/yyyy hh:mm a'}}</td>
                                                 </tr>
                                             </table>   
                                     </div>

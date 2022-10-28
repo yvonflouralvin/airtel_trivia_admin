@@ -105,7 +105,7 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-teacher-category', component:ViewTeacherCategoryComponent, canActivate: [AuthGuard] },
     { path: 'update-teacher-category/:id', component:UpdateTeacherCategoryComponent, canActivate: [AuthGuard] },
     { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent, canActivate: [AuthGuard]},
-    { path: 'report-by-question/:camp_id/:ques_id', component: ReportByQuestionComponent, canActivate: [AuthGuard]},
+    { path: 'report-by-question/:camp_id/:ques_id/:counter', component: ReportByQuestionComponent, canActivate: [AuthGuard]},
     { path: 'update-user/:id', component:UpdateUserComponent, canActivate: [AuthGuard] },
     { path: 'bonus-optin-users/:id', component:BonusOptinUsersComponent, canActivate: [AuthGuard] }
 ];

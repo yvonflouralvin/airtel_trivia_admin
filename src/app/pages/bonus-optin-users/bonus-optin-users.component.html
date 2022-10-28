@@ -4,9 +4,9 @@
             <!-- <button (click)="backClicked()">Back</button> -->
             <i (click)="backClicked()" class="fa fa-arrow-left" aria-hidden="true"></i>
             <div class="card">
-                <!-- <div class="camp-title">
-                    <h1 class="ctitle">{{this.camp_id}}</h1>
-                </div> -->
+                <div class="camp-title">
+                    <h1 class="ctitle">{{this.campName}}</h1>
+                </div>
                 <div class="card-header">
                 </div>
                 <div class="card-body">
@@ -21,40 +21,20 @@
                                         </ul>
                                     </div>
                                 </div> -->
-                                <!-- <div class="row">
-                                    <div class="col-md-4">
-                                        <h2>Question Id</h2>
-                                        <ul class="list-group" >
-                                            <li class="list-group-item">{{commonDetail?.question_id}}</li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <h2>Question Type</h2>
-                                        <ul class="list-group" >
-                                            <li class="list-group-item">{{commonDetail?.question_type}}</li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <h2>Corrent Answer</h2>
-                                        <ul class="list-group" >
-                                            <li class="list-group-item">{{commonDetail?.question_ans}}</li>
-                                        </ul>
-                                    </div>    
-                                </div>
                                 <div class="row mt-4 mb-4">
                                     <div class="col-md-4" >
                                         <h2>Campaign Id</h2>
                                         <ul class="list-group" >
-                                            <li class="list-group-item">{{this.campaignDetails?.id}}</li>
+                                            <li class="list-group-item">{{this.camp_id}}</li>
                                         </ul>
                                     </div>
                                     <div class="col-md-4">
                                         <h2>Campaign Name</h2>
                                         <ul class="list-group" >
-                                            <li class="list-group-item">{{this.campaignDetails?.campaign_code}}</li>
+                                            <li class="list-group-item">{{this.campName}}</li>
                                         </ul>
                                     </div>
-                                </div> -->
+                                </div>
 
                                <div class="row mt-4 mb-4">
                                     <div class="col-md-12">
@@ -68,6 +48,7 @@
                                                     <th class="col-md-2">Class</th>
                                                     <th class="col-md-2">Idcode</th>
                                                     <th class="col-md-2">School</th>
+                                                    <th class="col-md-2">Timestamp</th>
                                                 </tr>
                                                 <tr *ngFor="let user of response">
                                                     <td class="col-md-2">{{user?.user?.id}}</td>
@@ -77,6 +58,7 @@
                                                     <td class="col-md-2">{{user?.user?.participant_class}}</td>
                                                     <td class="col-md-2">{{user?.user?.code_school}}</td>
                                                     <td class="col-md-2">{{user?.user?.school?.schoolname}}</td>
+                                                    <td class="col-md-2">{{user?.createdAt| date: 'dd/MM/yyyy hh:mm a'}}</td>
                                                 </tr>
                                             </table>   
                                     </div>

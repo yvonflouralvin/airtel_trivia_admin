@@ -21,6 +21,8 @@ export class ReportByQuestionComponent implements OnInit {
   question: any;
   questions: any;
   commonDetail: any;
+  counter: any
+  date: any
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -30,6 +32,9 @@ export class ReportByQuestionComponent implements OnInit {
 
     this.ques_id = this.actRoute.snapshot.params['ques_id'];
     console.log('====>',this.ques_id);
+
+    this.counter = this.actRoute.snapshot.params['counter'];
+    console.log('====>',this.counter);
 
     this.http.get(environment.baseUrl+'/report/perQuest?campaignId='+this.camp_id +'&questId='+this.ques_id)
     .subscribe((result)=>{
@@ -42,6 +47,7 @@ export class ReportByQuestionComponent implements OnInit {
     this.questions = this.question[0];
     this.userDetail = _.pluck(result['result'], 'quizUser');
     console.log(this.question);
+    this.date = new Date();
     // this.question = result['totalCount']['campaignsQuestions'];
     // this.totalque = result['totalCount']['campaignsQuestions'].length;
     });

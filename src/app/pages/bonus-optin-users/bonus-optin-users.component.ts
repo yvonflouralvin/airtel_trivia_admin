@@ -16,6 +16,7 @@ export class BonusOptinUsersComponent implements OnInit {
   response: any;
   createdAt: any;
   date: any;
+  campName: any;
 
   constructor(private http:HttpClient,private actRoute: ActivatedRoute,private router: Router,private _location: Location) { }
 
@@ -26,7 +27,9 @@ export class BonusOptinUsersComponent implements OnInit {
   .subscribe((result)=>{
   console.log(result);
   this.response = result['result'];
-  console.log(this.response);
+  this.campName = this.response[0]['campaign']['campaign_code'];
+  console.log(this.campName);
+  this.date = new Date();
   });
 }
 
