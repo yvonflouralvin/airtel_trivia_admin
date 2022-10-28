@@ -50,11 +50,13 @@
                                 <td class="text-center" style="width: 15%;">{{campaign?.add_category_type}}</td>
                                 <td class="text-center"><a [routerLink]="['/preview-campaign/' +campaign.id]"><button class="btn-secondary" type="button" mat-raised-button >Preview</button></a></td>
                                 
-                                <td class="text-center" style="width: 20%;">
+                                <td class="text-center" style="width: 25%;">
                                     <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button class="btn-success button" type="button" mat-raised-button >Add</button></a> 
                                     <a [routerLink]="['/view-poll-question/' +campaign.id]"><button *ngIf="campaign.campaign_status == 1" class="btn-info button" type="button" mat-raised-button >View</button></a> 
                                     <button class="btn-danger button" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> 
                                     <button *ngIf="campaign.campaign_status == 0" class="btn-warning button" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button>
+                                    <a href="https://ver80.atechnosmedia.com/airtel_trivia_excel?campain_id={{campaign.id}}"><img
+                                        src="assets/img/download.png" style="width: 11%;"></a>
                                 </td>
                             </tr>
                         </tbody>
