@@ -80,6 +80,10 @@ export class UpdateSchoolComponent implements OnInit {
         Swal.fire('Thank you...', 'Your data updated succesfully!', 'success');
         this._location.back();
       }
+      else if(response.status==201){
+        Swal.fire('Oops!', response.body['message'], 'error');
+        this.clicked=false;
+      }
       else{
         Swal.fire('something went wrong');
         this.clicked=false;

@@ -96,7 +96,7 @@ export class SchoolComponent implements OnInit {
       this.router.navigate(['view-school']);
     }
     else if(response.status==201){
-      Swal.fire('Oops!', 'School Already Registered. Please Try with Another Name.', 'error');
+      Swal.fire('Oops!', response.body['message'], 'error');
       this.clicked=false;
     }
     else{
