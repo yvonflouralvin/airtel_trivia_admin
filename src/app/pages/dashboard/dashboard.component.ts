@@ -39,6 +39,10 @@ export class DashboardComponent implements OnInit {
   bonusCampQuest: any;
   CorrectCampQuestPercentage: any;
   InCorrectCampQuestPercentage: any;
+  NormalCorrectCampQuestPercentage: any;
+  NormalInCorrectCampQuestPercentage: any;
+  BonusCorrectCampQuestPercentage: any;
+  BonusInCorrectCampQuestPercentage: any;
   schoolRank: any;
   schoolName: any;
   user: any;
@@ -67,6 +71,12 @@ export class DashboardComponent implements OnInit {
     this.totalCampQuest = 0;
     this.CorrectCampQuestPercentage = 0;
     this.InCorrectCampQuestPercentage = 0;
+    this.NormalCorrectCampQuestPercentage = 0;
+    this.NormalInCorrectCampQuestPercentage = 0;
+    this.BonusCorrectCampQuestPercentage = 0;
+    this.BonusInCorrectCampQuestPercentage = 0;
+    this.normalCampQuest = 'NA';
+    this.bonusCampQuest = 'NA';
 
        this.getAllUsersCount();
        this.getAllStudentsCount();
@@ -322,16 +332,21 @@ getTotalCampQueById(){
 correctQuePercentageById(){
   this.userService.correctQuePercentageById(this.campCode).pipe(first()).subscribe(result => {
     console.log(result);
-    this.CorrectCampQuestPercentage = result['data']
+    this.CorrectCampQuestPercentage = result['data'][0]['totalcorrectAnswerPercentage'];
+    this.InCorrectCampQuestPercentage = result['data'][1]['totalIncorrectAnswerPercentage'];
+    this.NormalCorrectCampQuestPercentage = result['data'][2]['totalcorrectNormalAnswerPercentage'];
+    this.NormalInCorrectCampQuestPercentage = result['data'][3]['totalIncorrectNormalAnswerPercentage'];
+    this.BonusCorrectCampQuestPercentage = result['data'][4]['totalcorrectBonusAnswerPercentage'];
+    this.BonusInCorrectCampQuestPercentage = result['data'][5]['totalIncorrectBonusAnswerPercentage'];
     });
 }
 
-incorrectQuePercentageById(){
-  this.userService.incorrectQuePercentageById(this.campCode).pipe(first()).subscribe(result => {
-    console.log(result);
-    this.InCorrectCampQuestPercentage = result['data']
-    });
-}
+// incorrectQuePercentageById(){
+//   this.userService.incorrectQuePercentageById(this.campCode).pipe(first()).subscribe(result => {
+//     console.log(result);
+//     this.InCorrectCampQuestPercentage = result['data']
+//     });
+// }
 
 getSchoolCountById(){
   this.userService.getSchoolCountById(this.campCode).pipe(first()).subscribe(result => {
@@ -356,7 +371,7 @@ getProvinceCountById(){
     this.getProvinceCountById();
     this.getTotalCampQueById();
     this.correctQuePercentageById();
-    this.incorrectQuePercentageById();
+    // this.incorrectQuePercentageById();
     this.getAllSchoolRankById();
   }
 
