@@ -5,7 +5,7 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'https://atechnosmedia.com:3006/api/v1',
-  baseUrlD: 'https://atechnosmedia.com:3006/api/dashboard',
-  socketUrl:'https://atechnosmedia.com:3006'
+  baseUrl: 'http://150.242.74.155:4005/api/v1',
+  baseUrlD: 'http://150.242.74.155:4005/api/dashboard',
+  socketUrl:'https://atechnosmedia.com:4005'
 };
