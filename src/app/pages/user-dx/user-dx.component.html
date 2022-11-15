@@ -1,6 +1,5 @@
 <div id="app-container">
-  <dx-data-grid [dataSource]="employees" keyExpr="EmployeeID" [allowColumnReordering]="true" [columnAutoWidth]="true"
-    (onExporting)="exportGrid($event)">
+  <dx-data-grid [dataSource]="employees" keyExpr="EmployeeID" [allowColumnReordering]="true" [columnAutoWidth]="true">
     <dxo-grouping [autoExpandAll]="expanded"></dxo-grouping>
     <dxi-column dataField="FullName" sortOrder="asc">
       <dxi-validation-rule type="required"></dxi-validation-rule>
@@ -34,7 +33,7 @@
     <dxo-search-panel [visible]="true"></dxo-search-panel>
     <dxo-editing mode="popup" [allowUpdating]="true" [allowDeleting]="true" [allowAdding]="true">
     </dxo-editing>
-    <dxo-export [enabled]="true"></dxo-export>
+    <!-- <dxo-export [enabled]="true"></dxo-export> -->
     <!-- <dxo-group-panel [visible]="true"></dxo-group-panel> -->
     <!-- <dxo-column-fixing [enabled]="true"></dxo-column-fixing> -->
     <dx-toolbar>
