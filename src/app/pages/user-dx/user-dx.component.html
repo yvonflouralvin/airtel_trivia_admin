@@ -1,0 +1,52 @@
+<div id="app-container">
+  <dx-data-grid [dataSource]="employees" keyExpr="EmployeeID" [allowColumnReordering]="true" [columnAutoWidth]="true"
+    (onExporting)="exportGrid($event)">
+    <dxo-grouping [autoExpandAll]="expanded"></dxo-grouping>
+    <dxi-column dataField="FullName" sortOrder="asc">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="Position">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="BirthDate" dataType="date" [width]="100">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="HireDate" dataType="date" [width]="100">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="City" [width]="100">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="Country" [width]="100" sortOrder="asc">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="Address" [visible]="false">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="HomePhone">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxi-column dataField="PostalCode" [visible]="false">
+      <dxi-validation-rule type="required"></dxi-validation-rule>
+    </dxi-column>
+    <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+    <dxo-filter-row [visible]="true"></dxo-filter-row>
+    <dxo-search-panel [visible]="true"></dxo-search-panel>
+    <dxo-editing mode="popup" [allowUpdating]="true" [allowDeleting]="true" [allowAdding]="true">
+    </dxo-editing>
+    <dxo-export [enabled]="true"></dxo-export>
+    <!-- <dxo-group-panel [visible]="true"></dxo-group-panel> -->
+    <!-- <dxo-column-fixing [enabled]="true"></dxo-column-fixing> -->
+    <dx-toolbar>
+      <dxi-item name="groupPanel"></dxi-item>
+      <dxi-item location="after">
+        <dx-button [text]="expanded ? 'Collapse All' : 'Expand All'" [width]="136" (onClick)="expanded = !expanded">
+        </dx-button>
+      </dxi-item>
+      <dxi-item name="addRowButton" showText="always"></dxi-item>
+      <dxi-item name="exportButton"></dxi-item>
+      <dxi-item name="columnChooserButton"></dxi-item>
+      <dxi-item name="searchPanel"></dxi-item>
+    </dx-toolbar>
+  </dx-data-grid>
+</div>

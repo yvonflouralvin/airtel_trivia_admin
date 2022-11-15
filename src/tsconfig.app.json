@@ -12,5 +12,8 @@
   ],
   "types": [
     "underscore"
-  ]
+  ],
+  "exceljs": [
+    "node_modules/exceljs/dist/exceljs.min.js"
+]
 }

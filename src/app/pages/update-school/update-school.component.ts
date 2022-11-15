@@ -21,6 +21,8 @@ export class UpdateSchoolComponent implements OnInit {
   commune!: any
   schoolheadmaster!: any
   schoolcontact!: any
+  schoolemail!: any
+  password!: any
   Selectedprovince!: any
   Selecteddistrict!: any
   Selectedcommune!: any
@@ -47,6 +49,8 @@ export class UpdateSchoolComponent implements OnInit {
         console.log(this.Selectedcommune);
         this.schoolheadmaster = this.response['schoolheadmaster'];
         this.schoolcontact = this.response['schoolcontact'];
+        this.schoolemail = this.response['schoolemail'];
+        this.password = this.response['password'];
       });
 
       this.http.get(environment.baseUrl+'/fetchListBy/getAllProvince')
@@ -72,7 +76,9 @@ export class UpdateSchoolComponent implements OnInit {
     this.clicked=true;
     data.schoolname = data.schoolname.trim();
     data.schoolheadmaster = data.schoolheadmaster.trim();
-    if(data.schoolname!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= ''){
+    data.schoolemail = data.schoolemail.trim();
+    data.password = data.password.trim();
+    if(data.schoolname!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= '' && data.schoolheadmaster!='' && data.schoolemail!='' && data.password!=''){
       this.http.put(environment.baseUrl+'/school/updateregister/'+ this.schoolid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);

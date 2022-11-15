@@ -53,6 +53,7 @@ import { ReportByQuestionComponent } from 'app/pages/report-by-question/report-b
 import { Component } from '@angular/core';
 import { UpdateUserComponent } from 'app/update-user/update-user.component';
 import { BonusOptinUsersComponent } from 'app/pages/bonus-optin-users/bonus-optin-users.component';
+import { UserDxComponent } from 'app/pages/user-dx/user-dx.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard] },
@@ -107,5 +108,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-user-details/:participant_phone', component: ViewUserDetailsComponent, canActivate: [AuthGuard]},
     { path: 'report-by-question/:camp_id/:ques_id/:counter', component: ReportByQuestionComponent, canActivate: [AuthGuard]},
     { path: 'update-user/:id', component:UpdateUserComponent, canActivate: [AuthGuard] },
-    { path: 'bonus-optin-users/:id', component:BonusOptinUsersComponent, canActivate: [AuthGuard] }
+    { path: 'bonus-optin-users/:id', component:BonusOptinUsersComponent, canActivate: [AuthGuard] },
+    { path: 'user-dx', component:UserDxComponent }
 ];

@@ -23,6 +23,8 @@ import { NavbarModule} from './shared/navbar/navbar.module';
 import { FixedPluginModule} from './shared/fixedplugin/fixedplugin.module';
 //import { NotifierModule } from 'angular-notifier';
 import {MatListModule} from '@angular/material/list';
+import {  MatTableModule } from '@angular/material/table';
+import {  MatPaginatorModule } from '@angular/material/paginator';
 
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routing';
@@ -83,6 +85,8 @@ import { OnlyNumberDirective } from "./only-number.directive";
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { UpdateUserComponent } from './update-user/update-user.component';
 import { BonusOptinUsersComponent } from './pages/bonus-optin-users/bonus-optin-users.component';
+import { DxButtonModule,DxDataGridModule, DxTemplateModule,DxToolbarModule } from 'devextreme-angular';
+import { UserDxComponent } from './pages/user-dx/user-dx.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -144,6 +148,7 @@ options: {
     OnlyNumberDirective,
     UpdateUserComponent,
     BonusOptinUsersComponent,
+    UserDxComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
@@ -169,6 +174,12 @@ options: {
     MatListModule,
     SocketIoModule.forRoot(config),
     MatProgressSpinnerModule,
+    DxButtonModule,
+    DxDataGridModule,
+    DxTemplateModule,
+    MatTableModule,
+    MatPaginatorModule,
+    DxToolbarModule
 //NgxLoaderModule
 //NotifierModule
 ],

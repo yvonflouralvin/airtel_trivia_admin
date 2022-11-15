@@ -85,7 +85,7 @@ export class UserService {
         return this.http.get(url+id);
       }
 
-      //--------------------Province-----------------//
+      //--------------------UserDetails-----------------//
 
       getUsersData(request): Observable<any> {
          let url = environment.baseUrl + '/user/getregister?'
