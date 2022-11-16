@@ -66,6 +66,51 @@ export class UsersComponent implements OnInit {
     });
   }
 
+  statusOne(id: any) {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You want to Deactivate User!",
+      type: "danger",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "Yes!",
+      closeOnConfirm: false
+    }).then(
+      (isConfirm) => {
+        if (isConfirm.value) {
+          let body = { "userId":id,"userStatus": "0" }
+          this.http.put(environment.baseUrl + '/user/statusActive', body, { observe: 'response' })
+            .subscribe((response) => {
+              console.log(response);
+              this.paginationApi(this.p);
+            })
+        }
+      });
+
+  }
+
+  statusZero(id: any) {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You want to Activate User!",
+      type: "danger",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "Yes!",
+      closeOnConfirm: false
+    }).then(
+      (isConfirm) => {
+        if (isConfirm.value) {
+          let body = {"userId":id,"userStatus": "1" }
+          this.http.put(environment.baseUrl + '/user/statusActive', body, { observe: 'response' })
+            .subscribe((response) => {
+              console.log(response);
+              this.paginationApi(this.p);
+            })
+        }
+      });
+  }
+
   deleteUser(id: any) {
     Swal.fire({
       title: "Are you sure?",
