@@ -27,7 +27,7 @@
                             <th class="text-center">Contact</th>
                             <th class="text-center">Email</th>
                             <th class="text-center">Password</th>
-                            <th class="text-center">Status</th>
+                            <!-- <th class="text-center">Status</th> -->
                             <th class="text-center">Action</th>
                         </thead>
                         <tbody>
@@ -43,8 +43,8 @@
                                 <td class="text-center">{{school?.schoolcontact?school?.schoolcontact:null}}</td>
                                 <td class="text-center">{{school?.schoolemail?school?.schoolemail:null}}</td>
                                 <td class="text-center">{{school?.password?school?.password:null}}</td>
-                                <td *ngIf="school.status == 1" class="text-center" style="width: 13%;"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
-                                <td *ngIf="school.status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td>
+                                <!-- <td *ngIf="school.status == 1" class="text-center" style="width: 13%;"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
+                                <td *ngIf="school.status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Inactive</button></td> -->
                                 <td class="text-center">
                                     <button class="btn-warning" [routerLink]="['/update-school/' +school.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="schoolDelete(school.id)">Delete</button> 

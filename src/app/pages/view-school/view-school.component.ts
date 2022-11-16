@@ -98,69 +98,69 @@ export class ViewSchoolComponent implements OnInit {
    });
   }
 
-  statusOne(id: any) {
-    // let body = {"campaign_status":"0"}
-    // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
-    //   .subscribe((response)=>{
-    //   console.log(response);
-    //   this.getAllCamp();
-    //   });
+  // statusOne(id: any) {
+  //   // let body = {"campaign_status":"0"}
+  //   // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+  //   //   .subscribe((response)=>{
+  //   //   console.log(response);
+  //   //   this.getAllCamp();
+  //   //   });
 
-    Swal.fire({
-      title: "Are you sure?",
-      text: "You want to Deactivate Campaign!",
-      type: "danger",
-      showCancelButton: true,
-      confirmButtonClass: "btn-danger",
-      confirmButtonText: "Yes!",
-      closeOnConfirm: false
-    }).then(
-      (isConfirm) => {
-        if (isConfirm.value) {
-          let body = { "status": "2" }
-          this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
-            .subscribe((response) => {
-              console.log(response);
-              this.getRegisterUser();
-            })
-        }
-        // else{
-        //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
-        // }
-      });
+  //   Swal.fire({
+  //     title: "Are you sure?",
+  //     text: "You want to Deactivate Campaign!",
+  //     type: "danger",
+  //     showCancelButton: true,
+  //     confirmButtonClass: "btn-danger",
+  //     confirmButtonText: "Yes!",
+  //     closeOnConfirm: false
+  //   }).then(
+  //     (isConfirm) => {
+  //       if (isConfirm.value) {
+  //         let body = { "status": "2" }
+  //         this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
+  //           .subscribe((response) => {
+  //             console.log(response);
+  //             this.getRegisterUser();
+  //           })
+  //       }
+  //       // else{
+  //       //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+  //       // }
+  //     });
 
-  }
+  // }
 
-  statusZero(id: any) {
-    // let body = {"campaign_status":"1"}
-    // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
-    //   .subscribe((response)=>{
-    //   console.log(response);
-    //   this.getAllCamp();
-    //   });
-    Swal.fire({
-      title: "Are you sure?",
-      text: "You want to Activate New Campaign and Stop Your Previous Campaign!",
-      type: "danger",
-      showCancelButton: true,
-      confirmButtonClass: "btn-danger",
-      confirmButtonText: "Yes!",
-      closeOnConfirm: false
-    }).then(
-      (isConfirm) => {
-        if (isConfirm.value) {
-          let body = { "status": "1" }
-          this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
-            .subscribe((response) => {
-              console.log(response);
-              this.getRegisterUser();
-            })
-        }
-        // else{
-        //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
-        // }
-      });
-  }
+  // statusZero(id: any) {
+  //   // let body = {"campaign_status":"1"}
+  //   // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+  //   //   .subscribe((response)=>{
+  //   //   console.log(response);
+  //   //   this.getAllCamp();
+  //   //   });
+  //   Swal.fire({
+  //     title: "Are you sure?",
+  //     text: "You want to Activate New Campaign and Stop Your Previous Campaign!",
+  //     type: "danger",
+  //     showCancelButton: true,
+  //     confirmButtonClass: "btn-danger",
+  //     confirmButtonText: "Yes!",
+  //     closeOnConfirm: false
+  //   }).then(
+  //     (isConfirm) => {
+  //       if (isConfirm.value) {
+  //         let body = { "status": "1" }
+  //         this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
+  //           .subscribe((response) => {
+  //             console.log(response);
+  //             this.getRegisterUser();
+  //           })
+  //       }
+  //       // else{
+  //       //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
+  //       // }
+  //     });
+  // }
 
   schoolDelete(id:any){
    Swal.fire({
