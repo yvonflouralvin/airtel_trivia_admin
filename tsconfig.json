@@ -18,11 +18,6 @@
       "es2016",
       "dom"
     ],
-    "module": "esnext",
-    "paths": {
-      "jszip": [
-        "node_modules/jszip/dist/jszip.min.js"
-      ]
-    }
+    "module": "esnext"
   }
 }

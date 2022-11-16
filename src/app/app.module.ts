@@ -85,7 +85,7 @@ import { OnlyNumberDirective } from "./only-number.directive";
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { UpdateUserComponent } from './update-user/update-user.component';
 import { BonusOptinUsersComponent } from './pages/bonus-optin-users/bonus-optin-users.component';
-import { DxButtonModule,DxDataGridModule, DxTemplateModule,DxToolbarModule } from 'devextreme-angular';
+// import { DxButtonModule,DxDataGridModule, DxTemplateModule,DxToolbarModule } from 'devextreme-angular';
 import { UserDxComponent } from './pages/user-dx/user-dx.component';
 
 const config: SocketIoConfig = {
@@ -174,12 +174,12 @@ options: {
     MatListModule,
     SocketIoModule.forRoot(config),
     MatProgressSpinnerModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTemplateModule,
+    // DxButtonModule,
+    // DxDataGridModule,
+    // DxTemplateModule,
     MatTableModule,
     MatPaginatorModule,
-    DxToolbarModule
+    // DxToolbarModule
 //NgxLoaderModule
 //NotifierModule
 ],
