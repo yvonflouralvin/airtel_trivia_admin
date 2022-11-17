@@ -15,6 +15,9 @@ import Swal from 'sweetalert2/dist/sweetalert2.js';
   styleUrls: ['./users.component.css']
 })
 export class UsersComponent implements OnInit {
+  static paginationApi() {
+    throw new Error('Method not implemented.');
+  }
 
   isLoading: Subject<boolean> = this.loader.isLoading;
 

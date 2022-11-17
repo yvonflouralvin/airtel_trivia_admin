@@ -55,6 +55,8 @@ import { UpdateUserComponent } from 'app/update-user/update-user.component';
 import { BonusOptinUsersComponent } from 'app/pages/bonus-optin-users/bonus-optin-users.component';
 import { UserDxComponent } from 'app/pages/user-dx/user-dx.component';
 import { Role } from 'app/_models';
+import { ActiveUsersComponent } from 'app/pages/active-users/active-users.component';
+import { InactiveUsersComponent } from 'app/pages/inactive-users/inactive-users.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard],data: { roles: [Role.Admin] } },
@@ -110,5 +112,7 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'report-by-question/:camp_id/:ques_id/:counter', component: ReportByQuestionComponent, canActivate: [AuthGuard],data: { roles: [Role.Admin] }},
     { path: 'update-user/:id', component:UpdateUserComponent, canActivate: [AuthGuard],data: { roles: [Role.Admin] } },
     { path: 'bonus-optin-users/:id', component:BonusOptinUsersComponent, canActivate: [AuthGuard],data: { roles: [Role.Admin] } },
-    { path: 'user-dx', component:UserDxComponent }
+    { path: 'user-dx', component:UserDxComponent },
+    { path: 'active-users', component:ActiveUsersComponent,canActivate: [AuthGuard] },
+    { path: 'inactive-users',component:InactiveUsersComponent,canActivate: [AuthGuard] }
 ];

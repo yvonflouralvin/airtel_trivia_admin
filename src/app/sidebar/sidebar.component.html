@@ -33,18 +33,34 @@
     </ul>
 
 
-    <ul id="accordion" class="accordion" >
+    <ul *ngIf="this.userRole=='admin'" id="accordion" class="accordion" >
       <li *ngFor="let menu of menus; let i = index" 
         [class.active]="menu.active">
         <div class="menu" (click)="toggle(i)">
           <i [class]="menu.iconClass"></i>
           <i [class]="menu.dropClass"></i>
           <a [class]="menu.urlClass" [href]="menu.url">{{ menu.name }}</a>
-          <!-- <i class="fa fa-chevron-down"></i> -->
         </div>
         <ul class="submenu" #submenu 
           [style.height.px]="menu.active ? submenu.scrollHeight : 0">
           <li *ngFor="let submenu of menu.submenu">
+            <a class="submenu_a" [href]="submenu.url">{{ submenu.name }}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <ul *ngIf="this.userRole=='school'" id="accordion" class="accordion" >
+      <li *ngFor="let user of users; let i = index" 
+        [class.active]="user.active">
+        <div class="menu" (click)="toggleUser(i)">
+          <i [class]="user.iconClass"></i>
+          <i [class]="user.dropClass"></i>
+          <a [class]="user.urlClass" [href]="user.url">{{ user.name }}</a>
+          <!-- <i class="fa fa-chevron-down"></i> -->
+        </div>
+        <ul class="submenu" #submenu 
+          [style.height.px]="user.active ? submenu.scrollHeight : 0">
+          <li *ngFor="let submenu of user.submenu">
             <a class="submenu_a" [href]="submenu.url">{{ submenu.name }}</a>
           </li>
         </ul>

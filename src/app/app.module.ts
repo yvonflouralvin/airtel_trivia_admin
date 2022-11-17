@@ -87,6 +87,8 @@ import { UpdateUserComponent } from './update-user/update-user.component';
 import { BonusOptinUsersComponent } from './pages/bonus-optin-users/bonus-optin-users.component';
 // import { DxButtonModule,DxDataGridModule, DxTemplateModule,DxToolbarModule } from 'devextreme-angular';
 import { UserDxComponent } from './pages/user-dx/user-dx.component';
+import { ActiveUsersComponent } from './pages/active-users/active-users.component';
+import { InactiveUsersComponent } from './pages/inactive-users/inactive-users.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -149,6 +151,8 @@ options: {
     UpdateUserComponent,
     BonusOptinUsersComponent,
     UserDxComponent,
+    ActiveUsersComponent,
+    InactiveUsersComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

@@ -15,6 +15,16 @@ export type Menu = {
   urlClass: string
 }
 
+export type User = {
+  name: string,
+  iconClass: string,
+  active: boolean,
+  url: string,
+  submenu: { name: string, url: string }[],
+  dropClass: string
+  urlClass: string
+}
+
 export interface RouteInfoMain {
   path: string;
   title: string;
@@ -44,7 +54,8 @@ export const ROUTES: RouteInfoMain[] = [
 })
 
 export class SidebarComponent implements OnInit {
-
+  currentUser: any;
+  userRole: any;
   // @Input() options;
   // @Input() menus: Menu[];
   config: Config;
@@ -52,6 +63,9 @@ export class SidebarComponent implements OnInit {
   ngOnInit() {
     //  this.menuItems = ROUTES.filter(menuItem => menuItem);
     this.config = this.mergeConfig(this.options);
+    this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    this.userRole = this.currentUser.user.role_type;
+    console.log(this.userRole);
   }
 
   // setAll(event:any) {
@@ -90,11 +104,48 @@ export class SidebarComponent implements OnInit {
 
     // Menu의 active를 반전
     this.menus[index].active = !this.menus[index].active;
+
+  }
+
+  toggleUser(index: number) {
+    if (!this.config.multi) {
+      this.users.filter(
+        (user, i) => i !== index && user.active
+      ).forEach(user => user.active = !user.active);
+    }
+
+    // Menu의 active를 반전
+    this.users[index].active = !this.users[index].active;
+    
   }
 
 
 
   options: Config = { multi: false };
+
+  users: User[] = [
+    {
+      dropClass: '',
+      urlClass: '',
+      name: 'Dashboard',
+      iconClass: 'fa fa-tachometer',
+      active: false,
+      url: '/Airtel/airtel_trivia_admin/dist/#/dashboard',
+      submenu: []
+    },
+    {
+      dropClass: 'fa fa-chevron-down',
+      urlClass: '',
+      name: 'Users',
+      iconClass: 'fa fa-user-circle-o',
+      active: false,
+      url: '/Airtel/airtel_trivia_admin/dist/#/users',
+      submenu: [
+        { name: 'Active User', url: '/Airtel/airtel_trivia_admin/dist/#/active-users' },
+        { name: 'InActive User', url: '/Airtel/airtel_trivia_admin/dist/#/inactive-users' },
+      ]
+    },
+  ]
 
   menus: Menu[] = [
     {

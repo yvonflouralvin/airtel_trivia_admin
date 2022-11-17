@@ -49,28 +49,5 @@ export class LoginComponent implements OnInit {
                     this.clicked = false;
                 });
             }
-  //   if(data.email!='' && data.password!=''){
-    // this.authService.login(data)
-    // .pipe(first())
-    //   .subscribe((response)=>{
-    //   console.log(response);
-    //   if(response.status==200){
-    //     let token = response['body']['data']['token'];
-    //     Swal.fire('Thank you...', 'Succesfully Login!', 'success');
-    //     localStorage.setItem('token', token);
-    //     this.router.navigate(['dashboard']);
-    //   }
-    //   else{
-    //     Swal.fire('Invalid Email! Please Login With Valid Credentials!');
-    //   }
-    //   this.clicked=false;
-    // });
-  // }
-  //   // else{
-  //   //   Swal.fire('Login Details Are Required!');
-  //   // }
-  //   this.clicked=false;
-  //  }
-
 
 }
