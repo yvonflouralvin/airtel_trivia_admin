@@ -54,12 +54,12 @@ import { Component } from '@angular/core';
 import { UpdateUserComponent } from 'app/update-user/update-user.component';
 import { BonusOptinUsersComponent } from 'app/pages/bonus-optin-users/bonus-optin-users.component';
 import { UserDxComponent } from 'app/pages/user-dx/user-dx.component';
-import { Role } from 'app/_models';
+import { Role,User } from 'app/_models';
 import { ActiveUsersComponent } from 'app/pages/active-users/active-users.component';
 import { InactiveUsersComponent } from 'app/pages/inactive-users/inactive-users.component';
 
 export const AdminLayoutRoutes: Routes = [
-    { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard],data: { roles: [Role.Admin] } },
+    { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard],data: { roles: ['admin'] } },
     { path: 'user',           component: UserComponent, canActivate: [AuthGuard] },
     { path: 'table',          component: TableComponent, canActivate: [AuthGuard] },
     { path: 'typography',     component: TypographyComponent },
