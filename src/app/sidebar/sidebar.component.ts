@@ -125,15 +125,6 @@ export class SidebarComponent implements OnInit {
 
   users: User[] = [
     {
-      dropClass: '',
-      urlClass: '',
-      name: 'Dashboard',
-      iconClass: 'fa fa-tachometer',
-      active: false,
-      url: '/Airtel/airtel_trivia_admin/dist/#/dashboard',
-      submenu: []
-    },
-    {
       dropClass: 'fa fa-chevron-down',
       urlClass: '',
       name: 'Users',

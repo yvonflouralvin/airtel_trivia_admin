@@ -38,10 +38,17 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
               data => {
+                if(data.user.role_type=='admin'){
                     // get return url from query parameters or default to home page
                     this.router.navigate([this.returnUrl]);
                     this.clicked = false;
+                    console.log(data.user.role_type);
                     // this.router.navigate(['dashboard']);
+                  }
+                  else{
+                    this.router.navigate(['users']);
+                    this.clicked = false;
+                  }
                 },
                  error => {
                     // this.error = error;

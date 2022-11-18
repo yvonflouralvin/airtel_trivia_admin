@@ -31,7 +31,7 @@ export class AuthService {
             .pipe(map(user => {
                 // store user details and basic auth credentials in local storage to keep user logged in between page refreshes
                 if(user['status'] == true){
-                user.authdata = window.btoa(data['email'] + ':' + data['password']);
+                // user.authdata = window.btoa(data['email'] + ':' + data['password']);
                 localStorage.setItem('currentUser', JSON.stringify(user));
                 this.currentUserSubject.next(user);
                 return user;
