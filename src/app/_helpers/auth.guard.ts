@@ -12,6 +12,8 @@ export class AuthGuard implements CanActivate {
 
     canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
         const currentUser = this.authenticationService.currentUserValue;
+        const role = route.data['role']as Array<string>;
+        console.log(role);
         if (currentUser) {
             // logged in so return true
             return true;
