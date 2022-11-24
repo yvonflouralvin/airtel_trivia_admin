@@ -1,0 +1,58 @@
+<div class="main-content">
+    <div class="row">
+        <div class="col-md-12">
+           <div class="card">
+            <div *ngIf="isLoading| async">
+                <mat-spinner class="spinner"></mat-spinner>
+              </div>
+            <div class="card-header">
+                <h1 class="card-title">Special Campaign Users</h1>
+                <div class="search-hero">
+                    <!-- <input class="form-control search" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;"> -->
+                    <mat-form-field appearance="fill">
+                        <!-- <mat-label>Choose a date</mat-label> -->
+                        <input matInput [matDatepicker]="picker">
+                        <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                      </mat-form-field>
+                  </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="text-primary">
+                            <th class="text-center">S.No.</th>
+                            <th class="text-center">UserId</th>
+                            <th>Name</th>
+                            <th>Phone No.</th>
+                            <th class="text-center">Category</th>
+                            <th class="text-center">Class</th>
+                            <th class="text-center">School Code</th>
+                            <th class="text-center">Date</th>
+                            <th class="text-center">Show</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let user of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i = index">
+                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
+                                <td class="text-center">{{user.id}}</td>
+                                <td>{{user?.participant_full_name | titlecase}}</td>
+                                <td>{{user?.participant_phone}}</td>
+                                <td class="text-center">{{user?.participant_category}}</td>
+                                <td class="text-center">{{user?.participant_class}}</td>
+                                <td class="text-center">{{user?.code_school}}</td>
+                                <td class="text-center">{{user?.date | date: 'short'}}</td>
+                                <td class="text-center"><a [routerLink]="['/view-user-details/' +user.participant_phone]"><button class="btn-secondary" type="button" mat-raised-button >View</button></a></td>
+                            </tr>
+                        </tbody>
+                        
+                    </table>
+                    <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
+                </div>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+

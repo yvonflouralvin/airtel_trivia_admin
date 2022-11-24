@@ -277,6 +277,15 @@ export class SidebarComponent implements OnInit {
         { name: 'View Que', url: '/Airtel/airtel_trivia_admin/dist/#/view-que-campaign' }
       ]
     },
+    {
+      dropClass: '',
+      urlClass: '',
+      name: 'Special Campaign',
+      iconClass: 'fa fa-indent',
+      active: false,
+      url: '/Airtel/airtel_trivia_admin/dist/#/special-camp-users',
+      submenu: []
+    },
     // {
     //   dropClass: 'fa fa-chevron-down',
     //   urlClass: 'hideurl',

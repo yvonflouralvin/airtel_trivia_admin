@@ -155,34 +155,33 @@ export class ViewCampaignComponent implements OnInit {
   }
 
   statusZero(id: any) {
-    // let body = {"campaign_status":"1"}
-    // this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
-    //   .subscribe((response)=>{
-    //   console.log(response);
-    //   this.getAllCamp();
-    //   });
-    Swal.fire({
-      title: "Are you sure?",
-      text: "You want to Activate New Campaign and Stop Your Previous Campaign!",
-      type: "danger",
-      showCancelButton: true,
-      confirmButtonClass: "btn-danger",
-      confirmButtonText: "Yes!",
-      closeOnConfirm: false
-    }).then(
-      (isConfirm) => {
-        if (isConfirm.value) {
-          let body = { "campaign_status": "1" }
-          this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
-            .subscribe((response) => {
-              console.log(response);
-              this.getAllCamp();
-            })
-        }
-        // else{
-        //   Swal.fire("Cancelled", "Your imaginary file is safe :)", "error");
-        // }
+    let body = {"campaign_status":"1"}
+    this.http.put(environment.baseUrl+'/user/campaignstatus/'+id, body, {observe: 'response'})
+      .subscribe((response)=>{
+      console.log(response);
+      Swal.fire(response.body['message']);
+      this.getAllCamp();
       });
+    // Swal.fire({
+    //   title: "Are you sure?",
+    //   text: "You want to Activate New Campaign and Stop Your Previous Campaign!",
+    //   type: "danger",
+    //   showCancelButton: true,
+    //   confirmButtonClass: "btn-danger",
+    //   confirmButtonText: "Yes!",
+    //   closeOnConfirm: false
+    // }).then(
+    //   (isConfirm) => {
+    //     if (isConfirm.value) {
+    //       let body = { "campaign_status": "1" }
+    //       this.http.put(environment.baseUrl + '/user/campaignstatus/' + id, body, { observe: 'response' })
+    //         .subscribe((response) => {
+    //           console.log(response);
+    //           Swal.fire(response.body['message']);
+    //           this.getAllCamp();
+    //         })
+    //     }
+    //   });
   }
 
   reset(id: any) {

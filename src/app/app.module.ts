@@ -89,6 +89,7 @@ import { BonusOptinUsersComponent } from './pages/bonus-optin-users/bonus-optin-
 import { UserDxComponent } from './pages/user-dx/user-dx.component';
 import { ActiveUsersComponent } from './pages/active-users/active-users.component';
 import { InactiveUsersComponent } from './pages/inactive-users/inactive-users.component';
+import { SpecialCampaignComponent } from './pages/special-campaign/special-campaign.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -153,6 +154,7 @@ options: {
     UserDxComponent,
     ActiveUsersComponent,
     InactiveUsersComponent,
+    SpecialCampaignComponent,
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

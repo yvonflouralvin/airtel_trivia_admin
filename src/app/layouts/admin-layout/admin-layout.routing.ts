@@ -57,6 +57,7 @@ import { UserDxComponent } from 'app/pages/user-dx/user-dx.component';
 import { Role,User } from 'app/_models';
 import { ActiveUsersComponent } from 'app/pages/active-users/active-users.component';
 import { InactiveUsersComponent } from 'app/pages/inactive-users/inactive-users.component';
+import { SpecialCampaignComponent } from 'app/pages/special-campaign/special-campaign.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard],data: { role: ['school'] } },
@@ -114,5 +115,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'bonus-optin-users/:id', component:BonusOptinUsersComponent, canActivate: [AuthGuard],data: { role: ['admin'] } },
     { path: 'user-dx', component:UserDxComponent },
     { path: 'active-users', component:ActiveUsersComponent,canActivate: [AuthGuard] },
-    { path: 'inactive-users',component:InactiveUsersComponent,canActivate: [AuthGuard] }
+    { path: 'inactive-users',component:InactiveUsersComponent,canActivate: [AuthGuard] },
+    { path: 'special-camp-users', component:SpecialCampaignComponent,canActivate: [AuthGuard]}
 ];
