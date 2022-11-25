@@ -51,7 +51,7 @@
                                 <td class="text-center"><a [routerLink]="['/preview-campaign/' +campaign.id]"><button class="btn-secondary" type="button" mat-raised-button >Preview</button></a></td>
                                 
                                 <td class="text-center" style="width: 25%;">
-                                    <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button class="btn-success button" type="button" mat-raised-button >Add</button></a> 
+                                    <a [routerLink]="['/campaign-que-add/' +campaign.id]"><button *ngIf="campaign.campaign_status != 2" class="btn-success button" type="button" mat-raised-button >Add</button></a> 
                                     <a [routerLink]="['/view-poll-question/' +campaign.id]"><button *ngIf="campaign.campaign_status == 1" class="btn-info button" type="button" mat-raised-button >View</button></a> 
                                     <button class="btn-danger button" type="button" mat-raised-button (click)="campaignDelete(campaign.id)">Delete</button> 
                                     <button *ngIf="campaign.campaign_status == 0" class="btn-warning button" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button>

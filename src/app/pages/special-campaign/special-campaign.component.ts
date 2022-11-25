@@ -37,10 +37,10 @@ export class SpecialCampaignComponent<D> implements OnInit {
   paginationApi(page:any){
     let pages = page-1;
     let body = {}
-    this.http.post(environment.baseUrl+'/fetchAll/special-user',body)
+    this.http.get(environment.baseUrl+'/fetchAll/special-questions?page='+pages+'&size='+this.itemsPerPage)
       .subscribe((result)=>{
       console.log(result);
-      this.response = result['result'];
+      this.response = result['result']['result'];
       this.totalItems = result['result']['totalItems'];
       console.log(this.totalItems);
       });
