@@ -132,8 +132,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '/Airtel/airtel_trivia_admin/dist/#/users',
       submenu: [
-        { name: 'Active User', url: '/Airtel/airtel_trivia_admin/dist/#/active-users' },
-        { name: 'InActive User', url: '/Airtel/airtel_trivia_admin/dist/#/inactive-users' },
+        { name: 'Active User', url: '/airtel_trivia_admin/dist/#/active-users' },
+        { name: 'InActive User', url: '/airtel_trivia_admin/dist/#/inactive-users' },
       ]
     },
   ]
@@ -145,7 +145,7 @@ export class SidebarComponent implements OnInit {
       name: 'Dashboard',
       iconClass: 'fa fa-tachometer',
       active: false,
-      url: '/Airtel/airtel_trivia_admin/dist/#/dashboard',
+      url: '/airtel_trivia_admin/dist/#/dashboard',
       submenu: []
     },
     {
@@ -154,7 +154,7 @@ export class SidebarComponent implements OnInit {
       name: 'Users',
       iconClass: 'fa fa-user-circle-o',
       active: false,
-      url: '/Airtel/airtel_trivia_admin/dist/#/users',
+      url: '/airtel_trivia_admin/dist/#/users',
       submenu: []
     },
     {
@@ -165,8 +165,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Province', url: '/Airtel/airtel_trivia_admin/dist/#/add-province' },
-        { name: 'View Province', url: '/Airtel/airtel_trivia_admin/dist/#/view-province' },
+        { name: 'Add Province', url: '/airtel_trivia_admin/dist/#/add-province' },
+        { name: 'View Province', url: '/airtel_trivia_admin/dist/#/view-province' },
       ]
     },
     {
@@ -177,8 +177,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add District', url: '/Airtel/airtel_trivia_admin/dist/#/add-district' },
-        { name: 'View District', url: '/Airtel/airtel_trivia_admin/dist/#/view-district' },
+        { name: 'Add District', url: '/airtel_trivia_admin/dist/#/add-district' },
+        { name: 'View District', url: '/airtel_trivia_admin/dist/#/view-district' },
       ]
     },
     {
@@ -189,8 +189,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Commune', url: '/Airtel/airtel_trivia_admin/dist/#/add-commune' },
-        { name: 'View Commune', url: '/Airtel/airtel_trivia_admin/dist/#/view-commune' },
+        { name: 'Add Commune', url: '/airtel_trivia_admin/dist/#/add-commune' },
+        { name: 'View Commune', url: '/airtel_trivia_admin/dist/#/view-commune' },
       ]
     },
     {
@@ -201,8 +201,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add School', url: '/Airtel/airtel_trivia_admin/dist/#/add-school' },
-        { name: 'View School', url: '/Airtel/airtel_trivia_admin/dist/#/view-school' },
+        { name: 'Add School', url: '/airtel_trivia_admin/dist/#/add-school' },
+        { name: 'View School', url: '/airtel_trivia_admin/dist/#/view-school' },
       ]
     },
     {
@@ -213,8 +213,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Class', url: '/Airtel/airtel_trivia_admin/dist/#/add-class' },
-        { name: 'View Class', url: '/Airtel/airtel_trivia_admin/dist/#/view-class' },
+        { name: 'Add Class', url: '/airtel_trivia_admin/dist/#/add-class' },
+        { name: 'View Class', url: '/airtel_trivia_admin/dist/#/view-class' },
       ]
     },
     {
@@ -225,8 +225,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Category', url: '/Airtel/airtel_trivia_admin/dist/#/add-teacher-category' },
-        { name: 'View Category', url: '/Airtel/airtel_trivia_admin/dist/#/view-teacher-category' },
+        { name: 'Add Category', url: '/airtel_trivia_admin/dist/#/add-teacher-category' },
+        { name: 'View Category', url: '/airtel_trivia_admin/dist/#/view-teacher-category' },
       ]
     },
     {
@@ -237,8 +237,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Category', url: '/Airtel/airtel_trivia_admin/dist/#/add-category' },
-        { name: 'View Category', url: '/Airtel/airtel_trivia_admin/dist/#/view-category' },
+        { name: 'Add Category', url: '/airtel_trivia_admin/dist/#/add-category' },
+        { name: 'View Category', url: '/airtel_trivia_admin/dist/#/view-category' },
       ]
     },
     {
@@ -249,8 +249,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Q&A', url: '/Airtel/airtel_trivia_admin/dist/#/add-que' },
-        { name: 'View Q&A', url: '/Airtel/airtel_trivia_admin/dist/#/view-question' }
+        { name: 'Add Q&A', url: '/airtel_trivia_admin/dist/#/add-que' },
+        { name: 'View Q&A', url: '/airtel_trivia_admin/dist/#/view-question' }
       ]
     },
     {
@@ -261,8 +261,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Campaign', url: '/Airtel/airtel_trivia_admin/dist/#/add-campaign' },
-        { name: 'View Campaign', url: '/Airtel/airtel_trivia_admin/dist/#/view-campaign' },
+        { name: 'Add Campaign', url: '/airtel_trivia_admin/dist/#/add-campaign' },
+        { name: 'View Campaign', url: '/airtel_trivia_admin/dist/#/view-campaign' },
       ]
     },
     {
@@ -273,8 +273,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       url: '',
       submenu: [
-        { name: 'Add Que', url: '/Airtel/airtel_trivia_admin/dist/#/add-que-campaign' },
-        { name: 'View Que', url: '/Airtel/airtel_trivia_admin/dist/#/view-que-campaign' }
+        { name: 'Add Que', url: '/airtel_trivia_admin/dist/#/add-que-campaign' },
+        { name: 'View Que', url: '/airtel_trivia_admin/dist/#/view-que-campaign' }
       ]
     },
     {
@@ -283,7 +283,7 @@ export class SidebarComponent implements OnInit {
       name: 'Special Campaign',
       iconClass: 'fa fa-indent',
       active: false,
-      url: '/Airtel/airtel_trivia_admin/dist/#/special-camp-users',
+      url: '/airtel_trivia_admin/dist/#/special-camp-users',
       submenu: []
     },
     // {
