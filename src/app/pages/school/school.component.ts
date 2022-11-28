@@ -87,9 +87,9 @@ export class SchoolComponent implements OnInit {
     this.clicked=true;
     data.schoolname = data.schoolname.trim();
     data.schoolheadmaster = data.schoolheadmaster.trim();
-    data.schoolemail = data.schoolemail.trim();
-    data.password = data.password.trim();
-    if(data.schoolname!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= '' && data.schoolheadmaster!='' && data.schoolemail!='' && data.password!=''){
+    // data.schoolemail = data.schoolemail.trim();
+    // data.password = data.password.trim();
+    if(data.schoolname!='' && data.province!='' && data.idcode!='' && data.district!='' && data.commune!= '' && data.schoolheadmaster!=''){
     this.http.post(environment.baseUrl+'/school/register', data, {observe: 'response'})
     .subscribe((response)=>{
     console.log(response);

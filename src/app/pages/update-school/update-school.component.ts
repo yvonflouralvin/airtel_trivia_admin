@@ -76,9 +76,9 @@ export class UpdateSchoolComponent implements OnInit {
     this.clicked=true;
     data.schoolname = data.schoolname.trim();
     data.schoolheadmaster = data.schoolheadmaster.trim();
-    data.schoolemail = data.schoolemail.trim();
-    data.password = data.password.trim();
-    if(data.schoolname!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= '' && data.schoolheadmaster!='' && data.schoolemail!='' && data.password!=''){
+    // data.schoolemail = data.schoolemail.trim();
+    // data.password = data.password.trim();
+    if(data.schoolname!='' && data.province_id!='' && data.idcode!='' && data.district_id!='' && data.commune_id!= '' && data.schoolheadmaster!=''){
       this.http.put(environment.baseUrl+'/school/updateregister/'+ this.schoolid, data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
