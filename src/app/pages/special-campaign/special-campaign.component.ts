@@ -42,7 +42,7 @@ export class SpecialCampaignComponent<D> implements OnInit {
       console.log(result);
       this.response = result['result']['result'];
       this.totalItems = result['result']['totalItems'];
-      console.log(this.totalItems);
+      console.log("totalItems",this.totalItems);
       });
   }
 

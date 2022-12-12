@@ -53,8 +53,8 @@
                                 <td class="text-center">{{question?.user?.participant_phone}}</td>
                                 <td class="text-center">{{question?.user?.participant_class}}</td>
                                 <td class="text-center">{{question?.user?.school?.schoolname}}</td>
-                                <td class="text-center">{{question?.findUserResponse?.response_code}}</td>
-                                <td class="text-center">{{question?.findUserResponse?.points}}</td>
+                                <td class="text-center">{{question?.user?.userQuiz[0]?.response_code}}</td>
+                                <td class="text-center">{{question?.user?.userQuiz[0]?.points}}</td>
                                 <!-- <td *ngIf="question.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Disable</button></td>
                                 <td *ngIf="question.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="question.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive" (click)="statusZero(campaign.id)">Attempted</button></td>
