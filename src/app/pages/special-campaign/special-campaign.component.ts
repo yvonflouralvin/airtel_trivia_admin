@@ -56,7 +56,8 @@ export class SpecialCampaignComponent<D> implements OnInit {
     this.http.get(environment.baseUrl+'/search-specialUsers?searchValue='+this.filterValue)
     .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['rows'];
+      console.log(this.response);
     });
   }
 
