@@ -90,6 +90,7 @@ import { UserDxComponent } from './pages/user-dx/user-dx.component';
 import { ActiveUsersComponent } from './pages/active-users/active-users.component';
 import { InactiveUsersComponent } from './pages/inactive-users/inactive-users.component';
 import { SpecialCampaignComponent } from './pages/special-campaign/special-campaign.component';
+import { DatePipe } from '@angular/common'
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -193,6 +194,7 @@ providers: [SocketService,
   { provide: HTTP_INTERCEPTORS, useClass: BasicAuthInterceptor, multi: true },
   { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true },
+  DatePipe
 ],
 bootstrap: [AppComponent]
 })

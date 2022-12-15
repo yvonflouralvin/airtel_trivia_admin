@@ -8,13 +8,15 @@
             <div class="card-header">
                 <h1 class="card-title">Special Campaign Question</h1>
                 <div class="search-hero">
-                    <!-- <input class="form-control" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;"> -->
-                    <!-- <mat-form-field appearance="fill">
+                    <input class="form-control" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
+                  </div>
+                  <div>
+                    <mat-form-field appearance="fill">
                         <mat-label>Choose a date</mat-label>
-                        <input matInput [matDatepicker]="picker">
+                        <input matInput [matDatepicker]="picker" (change)="onSelectDate($event)" #dateRange (dateChange)="onSelectDate(dateRange)">
                         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker></mat-datepicker>
-                      </mat-form-field> -->
+                    </mat-form-field>
                   </div>
                 <!-- <a routerLink="/add-que-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign Question</button></a> -->
             </div>
@@ -43,18 +45,18 @@
                                 <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
                                 <!-- <td class="text-center">{{question.id}}</td> -->
                                 <!-- <td class="text-center">{{question?.campaignsQuestion?.campaign_code}}</td> -->
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_question}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_value1}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_value2}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_value3}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_value4}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion.campaign_answer}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_question}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value1}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value2}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value3}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value4}}</td>
+                                <td class="text-center">{{question?.campaignsQuestion?.campaign_answer}}</td>
                                 <td class="text-center">{{question?.user?.participant_full_name}}</td>
                                 <td class="text-center">{{question?.user?.participant_phone}}</td>
                                 <td class="text-center">{{question?.user?.participant_class}}</td>
                                 <td class="text-center">{{question?.user?.school?.schoolname}}</td>
-                                <td class="text-center">{{question?.findUserResponse?.response_code}}</td>
-                                <td class="text-center">{{question?.findUserResponse?.points}}</td>
+                                <td class="text-center">{{question?.user?.userQuiz[0]?.response_code}}</td>
+                                <td class="text-center">{{question?.user?.userQuiz[0]?.points}}</td>
                                 <!-- <td *ngIf="question.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Disable</button></td>
                                 <td *ngIf="question.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="question.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive" (click)="statusZero(campaign.id)">Attempted</button></td>

@@ -8,6 +8,7 @@ import { UserService } from 'app/services/users.service';
 import { Subject } from 'rxjs';
 import { LoaderService } from 'app/services/loader.service';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-special-campaign',
@@ -25,9 +26,12 @@ export class SpecialCampaignComponent<D> implements OnInit {
   totalItems : any;
   searchText: string;
   filterValue: any;
+  date: any
+  getdate: any
+  formatsDateTest: string[] = [
+    'dd/MM/yyyy']
   
-  constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService,
-    ) {
+  constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService,public datepipe: DatePipe) {
      }
 
   ngOnInit(): void {
@@ -46,15 +50,25 @@ export class SpecialCampaignComponent<D> implements OnInit {
       });
   }
 
-  // search(e: any){
-  //   console.log(e.target.value);
-  //   this.filterValue = decodeURIComponent(e.target.value);
-  //   this.http.get(environment.baseUrl+'/search-users?searchValue='+this.filterValue)
-  //   .subscribe((result)=>{
-  //     console.log(result);
-  //     this.response = result;
-  //     // this.totalItems = result['data'];
-  //   });
-  // }
+  search(e: any){
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl+'/search-specialUsers?searchValue='+this.filterValue)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+    });
+  }
+
+  onSelectDate(dateRange: HTMLInputElement){
+    this.date = new Date(dateRange.value);
+    let latest_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
+    console.log(latest_date);
+    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+latest_date)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result;
+    });
+  }
 
 }

@@ -85,7 +85,7 @@ export class UsersComponent implements OnInit {
           this.http.put(environment.baseUrl + '/user/statusActive', body, { observe: 'response' })
             .subscribe((response) => {
               console.log(response);
-              this.paginationApi(this.p);
+              // this.paginationApi(this.p);
             })
         }
       });
@@ -108,7 +108,7 @@ export class UsersComponent implements OnInit {
           this.http.put(environment.baseUrl + '/user/statusActive', body, { observe: 'response' })
             .subscribe((response) => {
               console.log(response);
-              this.paginationApi(this.p);
+              // this.paginationApi(this.p);
             })
         }
       });
@@ -131,7 +131,7 @@ export class UsersComponent implements OnInit {
               console.log(response.status);
               if (response.status == 200) {
                 Swal.fire("Deleted!", "Your file has been deleted.", "success");
-                this.paginationApi(this.p);
+                // this.paginationApi(this.p);
                 //  this._location.back();
               }
               else {

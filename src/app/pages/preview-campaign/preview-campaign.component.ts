@@ -147,12 +147,12 @@ export class PreviewCampaignComponent implements OnInit {
     this.http.post(environment.baseUrl+'/files/uploadQuestions', this.formData,{observe: 'response'})
     .subscribe(response => {
       if(response.status==200){
-              Swal.fire("Success", "File added succesfully", "success");
+              Swal.fire(response.body['message']);
               console.log('done');
               this.ngOnInit();
               }
               else{
-              Swal.fire("Oops!","Campaign Code or Questions Count not matched","error");
+              Swal.fire(response.body['message']);
               this.ngOnInit();
               }
     })

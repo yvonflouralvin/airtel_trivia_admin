@@ -80,7 +80,7 @@ export class UpdateUserComponent implements OnInit {
     this.clicked=true;
     data.participant_full_name = data.participant_full_name.trim();
     // data.channel = data.channel.trim();
-    if(data.participant_full_name!='' && data.participant_phone!='' && data.participant_category!='' && data.code_school!='' && data.communeArray!='' ){
+    if(data.participant_full_name!='' && data.participant_phone!='' && data.participant_category!='' && data.code_school!='' ){
       this.http.post(environment.baseUrl+'/user/updateUserDetails ', data, {observe: 'response'})
       .subscribe((response)=>{
       console.log(response);
@@ -99,6 +99,10 @@ export class UpdateUserComponent implements OnInit {
       Swal.fire('Please fill all the fields!');
       this.clicked=false;
     }
+  }
+
+  backClicked() {
+    this._location.back();
   }
 
 }

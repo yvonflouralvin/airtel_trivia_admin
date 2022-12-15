@@ -9,6 +9,7 @@ import * as _ from 'underscore';
 import { any, result } from 'underscore';
 import { Subject } from 'rxjs';
 import { LoaderService } from 'app/services/loader.service';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-view-user-details',
@@ -28,7 +29,7 @@ export class ViewUserDetailsComponent implements OnInit {
   public obj: object =null;
   bonusOptin: any;
 
-  constructor(public user: UserService, private http: HttpClient, private actRoute: ActivatedRoute, private router: Router,private loader: LoaderService) { }
+  constructor(public user: UserService, private http: HttpClient, private actRoute: ActivatedRoute, private router: Router,private loader: LoaderService,private _location: Location) { }
 
   ngOnInit(): void {
     // this.user.getParticiapantDetails(this.data1).subscribe(data => {
@@ -73,6 +74,10 @@ export class ViewUserDetailsComponent implements OnInit {
         // this.usersByNum = Object.values(viewUserApiResp.result)
         // console.log(this.usersByNum)
       });
+  }
+
+  backClicked() {
+    this._location.back();
   }
 
   // getUserPoints() {
