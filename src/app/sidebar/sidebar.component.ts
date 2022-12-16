@@ -286,18 +286,18 @@ export class SidebarComponent implements OnInit {
       url: '/airtel_trivia_admin/dist/#/special-camp-users',
       submenu: []
     },
-    // {
-    //   dropClass: 'fa fa-chevron-down',
-    //   urlClass: 'hideurl',
-    //   name: 'Reporting',
-    //   iconClass: 'fa fa-info-circle',
-    //   active: false,
-    //   url: '',
-    //   submenu: [
-    //     { name: 'School', url: '/airtel_trivia_admin/dist/#/report-by-school' },
-    //     { name: 'Class', url: '' }
-    //   ]
-    // }
+    {
+      dropClass: 'fa fa-chevron-down',
+      urlClass: 'hideurl',
+      name: 'Special Campaign Question',
+      iconClass: 'fa fa-question-circle',
+      active: false,
+      url: '',
+      submenu: [
+        { name: 'Add Question', url: '/airtel_trivia_admin/dist/#/add-special-quest' },
+        { name: 'View Question', url: '/airtel_trivia_admin/dist/#/view-special-quest' }
+      ]
+    },
   ];
 
 

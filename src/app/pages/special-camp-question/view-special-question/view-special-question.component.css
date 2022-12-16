@@ -1,0 +1,27 @@
+.card-header{
+    display: flex;
+    justify-content: space-between;
+}
+
+:host /deep/ .ngx-pagination {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.spinner {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+  }
+
+.actionBtn{
+    width: 17%;
+}
+
+.form-control {
+    box-shadow: 0 10px 40px 0 #B0C1D9;
+  }
+  .form-control::placeholder  {
+    font-family: FontAwesome;
+  }

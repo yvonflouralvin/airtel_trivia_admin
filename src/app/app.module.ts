@@ -90,7 +90,9 @@ import { UserDxComponent } from './pages/user-dx/user-dx.component';
 import { ActiveUsersComponent } from './pages/active-users/active-users.component';
 import { InactiveUsersComponent } from './pages/inactive-users/inactive-users.component';
 import { SpecialCampaignComponent } from './pages/special-campaign/special-campaign.component';
-import { DatePipe } from '@angular/common'
+import { DatePipe } from '@angular/common';
+import { AddSpecialQuestionComponent } from './pages/special-camp-question/add-special-question/add-special-question.component';
+import { ViewSpecialQuestionComponent } from './pages/special-camp-question/view-special-question/view-special-question.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -156,6 +158,8 @@ options: {
     ActiveUsersComponent,
     InactiveUsersComponent,
     SpecialCampaignComponent,
+    AddSpecialQuestionComponent,
+    ViewSpecialQuestionComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),

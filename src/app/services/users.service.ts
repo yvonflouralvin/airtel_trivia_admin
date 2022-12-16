@@ -7,96 +7,100 @@ import { LoaderService } from './loader.service';
 @Injectable({ providedIn: 'root' })
 export class UserService {
 
-    isLoading: Subject<boolean> = this.loader.isLoading;
+   isLoading: Subject<boolean> = this.loader.isLoading;
 
-    constructor(private http: HttpClient,private loader: LoaderService, ) { }
+   constructor(private http: HttpClient, private loader: LoaderService,) { }
 
-    //----------------Dashboard API's--------------------//
+   //----------------Dashboard API's--------------------//
 
-    getAllUsersCount() : Observable<any> {
-       return this.http.get(environment.baseUrlD + '/user/getAllUserCount');
-    }
+   getAllUsersCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/user/getAllUserCount');
+   }
 
-    getAllStudentsCount() : Observable<any> {
-        return this.http.get(environment.baseUrlD + '/user/getStudentUserCount');
-     }
+   getAllStudentsCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/user/getStudentUserCount');
+   }
 
-    getAllEducatorsCount() : Observable<any> {
-        return this.http.get(environment.baseUrlD + '/user/getEducatorUserCount2');
-     }
+   getAllEducatorsCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/user/getEducatorUserCount2');
+   }
 
-     getAllSchoolCount(): Observable<any> {
-        return this.http.get(environment.baseUrlD + '/school/schoolCount');
-     }
+   getAllSchoolCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/school/schoolCount');
+   }
 
-     getAllCampaignCount(): Observable<any> {
-        return this.http.get(environment.baseUrlD + '/campaigns/allCount');
-     }
+   getAllCampaignCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/campaigns/allCount');
+   }
 
-     getAllProvinceCount(): Observable<any> {
-        return this.http.get(environment.baseUrlD + '/province/allCount');
-     }
+   getAllProvinceCount(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/province/allCount');
+   }
 
-     getAllCampaignCode(): Observable<any> {
-        return this.http.get(environment.baseUrlD + '/campaigns/campaign-code');
-     }
+   getAllCampaignCode(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/campaigns/campaign-code');
+   }
 
-     getUserCountById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=';
-        return this.http.get(url+id);
-     }
+   getAllSpecialCampaignCode(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/special-camp/campaign-code');
+   }
 
-     getAllSchoolRank(): Observable<any> {
-        return this.http.get(environment.baseUrlD + '/school/schoolRank');
-     }
+   getUserCountById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-     getAllSchoolRankById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/school/schoolRankByCampaign?CamQuesId=';
-        return this.http.get(url+id);
-     }
+   getAllSchoolRank(): Observable<any> {
+      return this.http.get(environment.baseUrlD + '/school/schoolRank');
+   }
 
-     getUserRankById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=';
-        return this.http.get(url+id);
-     }
+   getAllSchoolRankById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/school/schoolRankByCampaign?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-     getTotalCampQueById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/campQuest/byId?CamQuesId=';
-        return this.http.get(url+id);
-     }
+   getUserRankById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/user/getUserCountByCampaignId?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-     correctQuePercentageById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/campQuest/correctquesPercent?CamQuesId=';
-        return this.http.get(url+id);
-      }
+   getTotalCampQueById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/campQuest/byId?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-      incorrectQuePercentageById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/campQuest/inCorrectquesPercent?CamQuesId=';
-        return this.http.get(url+id);
-      }
+   correctQuePercentageById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/campQuest/correctquesPercent?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-      getSchoolCountById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/school/schoolCountByCampaign?CamQuesId=';
-        return this.http.get(url+id);
-      }
+   incorrectQuePercentageById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/campQuest/inCorrectquesPercent?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-      getProvinceCountById(id:any): Observable<any> {
-        let url = environment.baseUrlD + '/province/provinceCountByCampaign?CamQuesId=';
-        return this.http.get(url+id);
-      }
+   getSchoolCountById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/school/schoolCountByCampaign?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-      //--------------------UserDetails-----------------//
+   getProvinceCountById(id: any): Observable<any> {
+      let url = environment.baseUrlD + '/province/provinceCountByCampaign?CamQuesId=';
+      return this.http.get(url + id);
+   }
 
-      getUsersData(request): Observable<any> {
-         let url = environment.baseUrl + '/user/getregister?'
-         return this.http.get(url+request);
-       }
+   //--------------------UserDetails-----------------//
 
-      //--------------------Province-----------------//
+   getUsersData(request): Observable<any> {
+      let url = environment.baseUrl + '/user/getregister?'
+      return this.http.get(url + request);
+   }
 
-      getProvinceData(){
-        return this.http.get(environment.baseUrl + '/province/getAllProvince');
-      }
+   //--------------------Province-----------------//
+
+   getProvinceData() {
+      return this.http.get(environment.baseUrl + '/province/getAllProvince');
+   }
 
 
 }

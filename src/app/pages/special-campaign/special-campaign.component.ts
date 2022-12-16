@@ -68,7 +68,7 @@ export class SpecialCampaignComponent<D> implements OnInit {
     this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+latest_date)
     .subscribe((result)=>{
       console.log(result);
-      this.response = result;
+      this.response = result['rows'];
     });
   }
 
