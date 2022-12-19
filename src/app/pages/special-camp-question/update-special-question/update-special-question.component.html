@@ -1,0 +1,105 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-user">
+            <div class="card-header">
+                <h1 class="card-title">Update Campaign Questions and Answer</h1>
+            </div>
+            <div class="card-body">
+                <form #question="ngForm" (ngSubmit)="onSubmit(question.value)">
+                <!-- <div *ngFor="let resp of result"></div> -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Campaign</label>
+                                <!-- <input type="text" disabled [ngModel]="campaign_code" id="campaign_code" name="campaign_code" ngModel> -->
+                                <select class="form-control" id="campaign_code" name="campaign_code"
+                                    [ngModel]="campaign_code" ngModel>
+                                    <option selected disabled>Choose Campaign</option>
+                                    <option *ngFor="let item of campcode;index as i" [selected]="item.id == campaign_code"  value="{{item.id}}">{{item.campaign_code}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Questions</label>
+                                <input type="text" class="form-control" [ngModel]="campaign_question"
+                                    id="campaign_question" name="campaign_question" ngModel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Option 1</label>
+                                <input type="text" class="form-control" [ngModel]="campaign_value1" id="campaign_value1"
+                                    name="campaign_value1" ngModel>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Option 2</label>
+                                <input type="text" class="form-control" [ngModel]="campaign_value2" id="campaign_value2"
+                                    name="campaign_value2" ngModel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Option 3</label>
+                                <input type="text" class="form-control" [ngModel]="campaign_value3" id="campaign_value3"
+                                    name="campaign_value3" ngModel>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Option 4</label>
+                                <input type="text" class="form-control" [ngModel]="campaign_value4" id="campaign_value4"
+                                    name="campaign_value4" ngModel>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Answer</label>
+                                <!-- <input type="text" class="form-control" [ngModel]="campaign_answer" id="campaign_answer" name="campaign_answer" ngModel> -->
+                                <!-- <select class="form-control" [ngModel]="answer_value" id="answer_value" name="answer_value" aria-label="Default select example" ngModel>
+                            <option selected disabled>Select Answer</option>
+                            <option value="1">Option 1</option>
+                            <option value="2">Option 2</option>
+                            <option value="3">Option 3</option>
+                            <option value="4">Option 4</option>
+                        </select> -->
+                                <select class="form-control" id="campaign_answer" name="campaign_answer" [ngModel]="campaign_answer" ngModel>
+                                    <option selected disabled>Choose Answer</option>
+                                    <option *ngFor="let item of options;index as i"
+                                        [selected]="item.value== campaign_answer" value="{{item.value}}">{{item.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Question Type</label>
+                                <!-- <input type="text" class="form-control" id="campaign_question_type" [ngModel]="selectedQuestionType" name="campaign_question_type" ngModel [readonly]="true"> -->
+                                <!-- <select class="form-control" id="campaign_question_type" name="campaign_question_type" [ngModel]="campaign_question_type"  ngModel>
+                      <option selected disabled>Choose Question Type</option>
+                      <option *ngFor="let item of questionType;index as i" [selected]="item.name == selectedQuestionType"  value="{{item.name}}">{{item.name}}</option>
+                  </select> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="update ml-auto mr-auto">
+                            <button [disabled]="clicked" type="submit" class="btn btn-primary btn-round">Update
+                                Question</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

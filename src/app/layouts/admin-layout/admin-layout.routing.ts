@@ -60,6 +60,7 @@ import { InactiveUsersComponent } from 'app/pages/inactive-users/inactive-users.
 import { SpecialCampaignComponent } from 'app/pages/special-campaign/special-campaign.component';
 import { AddSpecialQuestionComponent } from 'app/pages/special-camp-question/add-special-question/add-special-question.component';
 import { ViewSpecialQuestionComponent } from 'app/pages/special-camp-question/view-special-question/view-special-question.component';
+import { UpdateSpecialQuestionComponent } from 'app/pages/special-camp-question/update-special-question/update-special-question.component'
 
 export const AdminLayoutRoutes: Routes = [
     { path: 'dashboard',      component: DashboardComponent, canActivate: [AuthGuard],data: { role: ['school'] } },
@@ -120,5 +121,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'inactive-users',component:InactiveUsersComponent,canActivate: [AuthGuard] },
     { path: 'special-camp-users', component:SpecialCampaignComponent,canActivate: [AuthGuard]},
     { path: 'add-special-quest', component:AddSpecialQuestionComponent},
-    { path: 'view-special-quest', component:ViewSpecialQuestionComponent}
+    { path: 'view-special-quest', component:ViewSpecialQuestionComponent},
+    { path: 'update-special-quest/:id', component:UpdateSpecialQuestionComponent}
 ];

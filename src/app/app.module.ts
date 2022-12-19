@@ -93,6 +93,7 @@ import { SpecialCampaignComponent } from './pages/special-campaign/special-campa
 import { DatePipe } from '@angular/common';
 import { AddSpecialQuestionComponent } from './pages/special-camp-question/add-special-question/add-special-question.component';
 import { ViewSpecialQuestionComponent } from './pages/special-camp-question/view-special-question/view-special-question.component';
+import { UpdateSpecialQuestionComponent } from './pages/special-camp-question/update-special-question/update-special-question.component';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
@@ -159,7 +160,8 @@ options: {
     InactiveUsersComponent,
     SpecialCampaignComponent,
     AddSpecialQuestionComponent,
-    ViewSpecialQuestionComponent
+    ViewSpecialQuestionComponent,
+    UpdateSpecialQuestionComponent
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
