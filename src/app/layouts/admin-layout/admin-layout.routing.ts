@@ -119,8 +119,8 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'user-dx', component:UserDxComponent },
     { path: 'active-users', component:ActiveUsersComponent,canActivate: [AuthGuard] },
     { path: 'inactive-users',component:InactiveUsersComponent,canActivate: [AuthGuard] },
-    { path: 'special-camp-users', component:SpecialCampaignComponent,canActivate: [AuthGuard]},
-    { path: 'add-special-quest', component:AddSpecialQuestionComponent},
-    { path: 'view-special-quest', component:ViewSpecialQuestionComponent},
-    { path: 'update-special-quest/:id', component:UpdateSpecialQuestionComponent}
+    { path: 'special-camp-users', component:SpecialCampaignComponent,canActivate: [AuthGuard],data: { role: ['admin'] }},
+    { path: 'add-special-quest', component:AddSpecialQuestionComponent,canActivate: [AuthGuard],data: { role: ['admin'] }},
+    { path: 'view-special-quest', component:ViewSpecialQuestionComponent,canActivate: [AuthGuard],data: { role: ['admin'] }},
+    { path: 'update-special-quest/:id', component:UpdateSpecialQuestionComponent,canActivate: [AuthGuard],data: { role: ['admin'] }}
 ];
