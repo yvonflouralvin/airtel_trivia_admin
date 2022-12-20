@@ -100,4 +100,15 @@ export class ViewSpecialQuestionComponent implements OnInit {
       });
   }
 
+  search(e: any) {
+    console.log(e.target.value);
+    this.filterValue = decodeURIComponent(e.target.value);
+    this.http.get(environment.baseUrl + '/search-campQuest?searchValue=' + this.filterValue)
+      .subscribe((result) => {
+        console.log(result);
+        this.response = result;
+        // this.totalItems = result['data'];
+      });
+  }
+
 }

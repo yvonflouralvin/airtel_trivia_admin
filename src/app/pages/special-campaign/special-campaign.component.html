@@ -18,19 +18,20 @@
                         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker></mat-datepicker>
                     </mat-form-field> -->
-                    <mat-form-field appearance="fill" [formGroup]="range">
-                        <mat-label>Choose a date range</mat-label>
-                        <mat-date-range-input [rangePicker]="picker" (change)="onSelectDate($event)" #dateRange (dateChange)="onSelectDate(dateRange)">
-                          <input matStartDate placeholder="Start date" formControlName="start">
-                          <input matEndDate placeholder="End date" formControlName="end">
-                        </mat-date-range-input>
-                        <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                        <mat-date-range-picker #picker></mat-date-range-picker>
-                      
-                        <!-- <mat-error *ngIf="range.controls.start.hasError('matStartDateInvalid')">Invalid start date</mat-error>
-                        <mat-error *ngIf="range.controls.end.hasError('matEndDateInvalid')">Invalid end date</mat-error> -->
-                      </mat-form-field>
+                    <form [formGroup]="form">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Choose a date range</mat-label>
+                            <mat-date-range-input [rangePicker]="picker" [comparisonStart]="comparisonStart" [comparisonEnd]="comparisonEnd" formGroupName="daterange" >
+                              <input matStartDate placeholder="Start date" formControlName="start">
+                              <input matEndDate placeholder="End date" formControlName="end">
+                            </mat-date-range-input>
+                            <!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-date-range-picker #picker></mat-date-range-picker>
+                        </mat-form-field>
+                        <!-- <button (change)="onSelectDate($event)" #dateRange (dateChange)="onSelectDate(dateRange)">select</button> -->
+                        <button (click)="onSubmit($event)" #dateRange (dateChange)="onSubmit(dateRange)">Select</button>
+                    </form>
                   </div>
                 <!-- <a routerLink="/add-que-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign Question</button></a> -->
             </div>

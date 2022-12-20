@@ -16,7 +16,7 @@ import {
   MAT_DATE_RANGE_SELECTION_STRATEGY,
 MatDateRangeInput,
 } from '@angular/material/datepicker';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, FormControl, FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app-special-campaign',
@@ -35,15 +35,46 @@ export class SpecialCampaignComponent<D> implements OnInit {
   searchText: string;
   filterValue: any;
   date: any
+  dateStart: any
+  dateEnd: any
   getdate: any
   formatsDateTest: string[] = [
     'dd/MM/yyyy']
+  // daterange:any;
+
+  form:FormGroup
+  comparisonStart = new Date()
+  comparisonEnd = new Date()
   
-  constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService,public datepipe: DatePipe) {
+  constructor(public userService: UserService ,private http:HttpClient,private loader: LoaderService,public datepipe: DatePipe,private fb:FormBuilder) {
      }
 
   ngOnInit(): void {
     this.paginationApi(this.p);
+
+    this.form = this.fb.group({
+      daterange: new FormGroup({
+        start: new FormControl(this.comparisonStart),
+        end: new FormControl(this.comparisonEnd)
+      })
+    })
+  }
+  
+  onSubmit(dateRange: HTMLInputElement) {
+    console.log(this.form.value.daterange.start)
+    console.log(this.form.value.daterange.end)
+
+    this.dateStart = new Date(this.form.value.daterange.start);
+    this.dateEnd = new Date(this.form.value.daterange.end)
+    var start_date =this.datepipe.transform(this.dateStart, 'yyyy-MM-dd');
+    var end_date =this.datepipe.transform(this.dateEnd, 'yyyy-MM-dd');
+    // this.comparisonStart =this.date, 'yyyy-MM-dd';
+    // this.comparisonEnd =this.date, 'yyyy-MM-dd';
+    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+start_date+'&endDate='+end_date)
+    .subscribe((result)=>{
+      console.log(result);
+      this.response = result['rows'];
+    });
   }
 
   paginationApi(page:any){
@@ -72,25 +103,16 @@ export class SpecialCampaignComponent<D> implements OnInit {
   onSelectDate(dateRange: HTMLInputElement){
     console.log(dateRange);
     this.date = new Date(dateRange.value);
-    this.start_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
-    this.end_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
-    console.log(this.start_date);
-    console.log(this.end_date);
-    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+this.start_date+'&endDate='+this.end_date)
+    var start_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
+    var end_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
+    console.log(start_date);
+    console.log(end_date);
+    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+start_date+'&endDate='+end_date)
     .subscribe((result)=>{
       console.log(result);
       this.response = result['rows'];
     });
     // this.selected;
   }
-
-  selected:any
-  start_date:any
-  end_date:any
-
-  range = new FormGroup({
-    start: new FormControl(),
-    end: new FormControl()
-  });
 
 }
