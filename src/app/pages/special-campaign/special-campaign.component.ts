@@ -9,6 +9,14 @@ import { Subject } from 'rxjs';
 import { LoaderService } from 'app/services/loader.service';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import { DatePipe } from '@angular/common';
+import {DateAdapter} from '@angular/material/core';
+import {
+  MatDateRangeSelectionStrategy,
+  DateRange,
+  MAT_DATE_RANGE_SELECTION_STRATEGY,
+MatDateRangeInput,
+} from '@angular/material/datepicker';
+import { FormGroup, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-special-campaign',
@@ -62,14 +70,27 @@ export class SpecialCampaignComponent<D> implements OnInit {
   }
 
   onSelectDate(dateRange: HTMLInputElement){
+    console.log(dateRange);
     this.date = new Date(dateRange.value);
-    let latest_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
-    console.log(latest_date);
-    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+latest_date)
+    this.start_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
+    this.end_date =this.datepipe.transform(this.date, 'yyyy-MM-dd');
+    console.log(this.start_date);
+    console.log(this.end_date);
+    this.http.get(environment.baseUrl+'/search-specialUsers?startDate='+this.start_date+'&endDate='+this.end_date)
     .subscribe((result)=>{
       console.log(result);
       this.response = result['rows'];
     });
+    // this.selected;
   }
+
+  selected:any
+  start_date:any
+  end_date:any
+
+  range = new FormGroup({
+    start: new FormControl(),
+    end: new FormControl()
+  });
 
 }
