@@ -1,97 +1,135 @@
 <div class="main-content">
     <div class="row">
         <div class="col-md-12">
-           <div class="card">
-            <div *ngIf="isLoading| async">
-                <mat-spinner class="spinner"></mat-spinner>
-              </div>
-            <div class="card-header">
-                <h1 class="card-title">Special Campaign Question</h1>
-                <div class="search-hero">
-                    <input class="form-control" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
-                    <a href="https://atechnosmedia.com:3006/api/v1/downloadSpecialQuest" download=""><button type="button" class="btn btn-info">Download</button></a>
-                  </div>
-                  <div>
-                    <!-- <mat-form-field appearance="fill">
+            <div class="card">
+                <div *ngIf="isLoading| async">
+                    <mat-spinner class="spinner"></mat-spinner>
+                </div>
+                <div class="card-header">
+                    <h1 class="card-title">Special Campaign Question</h1>
+                    <div class="search-hero">
+                        <input class="form-control" type="text" name="search" (keyup)="search($event)"
+                            placeholder="&#61442;">
+                    </div>
+                    <a href="https://atechnosmedia.com:3006/api/v1/downloadSpecialQuest" download=""><button
+                        type="button" class="btn btn-info">Download</button></a>
+                    <div>
+                        <!-- <mat-form-field appearance="fill">
                         <mat-label>Choose start date</mat-label>
                         <input matInput [matDatepicker]="picker" (change)="onSelectDate($event)" #dateRange (dateChange)="onSelectDate(dateRange)">
                         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker></mat-datepicker>
                     </mat-form-field> -->
-                    <form [formGroup]="form">
-                        <mat-form-field appearance="fill">
-                            <mat-label>Choose a date range</mat-label>
-                            <mat-date-range-input [rangePicker]="picker" [comparisonStart]="comparisonStart" [comparisonEnd]="comparisonEnd" formGroupName="daterange" >
-                              <input matStartDate placeholder="Start date" formControlName="start">
-                              <input matEndDate placeholder="End date" formControlName="end">
-                            </mat-date-range-input>
-                            <!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
-                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                            <mat-date-range-picker #picker></mat-date-range-picker>
-                        </mat-form-field>
-                        <!-- <button (change)="onSelectDate($event)" #dateRange (dateChange)="onSelectDate(dateRange)">select</button> -->
-                        <button (click)="onSubmit($event)" #dateRange (dateChange)="onSubmit(dateRange)">Select</button>
-                    </form>
-                  </div>
-                <!-- <a routerLink="/add-que-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign Question</button></a> -->
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead class="text-primary">
-                            <th class="text-center">S.No.</th>
-                            <!-- <th class="text-center">Id</th> -->
-                            <!-- <th class="text-center">Code</th> -->
-                            <th class="text-center">Question</th>
-                            <th class="text-center">Option1</th>
-                            <th class="text-center">Option2</th>
-                            <th class="text-center">Option3</th>
-                            <th class="text-center">Option4</th>
-                            <th class="text-center">CorrectAnswer</th>
-                            <th class="text-center">Question Date</th>
-                            <th class="text-center">UserName</th>
-                            <th class="text-center">Phone</th>
-                            <th class="text-center">Class</th>
-                            <th class="text-center">School</th>
-                            <th class="text-center">UserAnswer</th>
-                            <th class="text-center">Points</th>
-                            <th class="text-center">Response Date</th>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i =index">
-                                <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
-                                <!-- <td class="text-center">{{question.id}}</td> -->
-                                <!-- <td class="text-center">{{question?.campaignsQuestion?.campaign_code}}</td> -->
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_question}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value1}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value2}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value3}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_value4}}</td>
-                                <td class="text-center">{{question?.campaignsQuestion?.campaign_answer}}</td>
-                                <td class="text-center">{{question?.createdAt | date:'medium':'UTC+1'}}</td>
-                                <td class="text-center">{{question?.user?.participant_full_name}}</td>
-                                <td class="text-center">{{question?.user?.participant_phone}}</td>
-                                <td class="text-center">{{question?.user?.participant_class}}</td>
-                                <td class="text-center">{{question?.user?.school?.schoolname}}</td>
-                                <td class="text-center">{{question?.specialUserAnswerSubmission?.response_code}}</td>
-                                <td class="text-center">{{question?.specialUserAnswerSubmission?.points}}</td>
-                                <td class="text-center">{{question?.specialUserAnswerSubmission?.created_at | date:'medium':'UTC+1'}}</td>
-                                <!-- <td *ngIf="question.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Disable</button></td>
+                        <form [formGroup]="form">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Choose question date range</mat-label>
+                                <mat-date-range-input [rangePicker]="picker" [comparisonStart]="comparisonStart"
+                                    [comparisonEnd]="comparisonEnd" formGroupName="daterange">
+                                    <input matStartDate placeholder="Start date" formControlName="start">
+                                    <input matEndDate placeholder="End date" formControlName="end">
+                                </mat-date-range-input>
+                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                <mat-date-range-picker #picker></mat-date-range-picker>
+                                <button (click)="onSubmit($event)" #dateRange
+                                (dateChange)="onSubmit(dateRange)">Select</button>
+                            </mat-form-field>
+                            
+                            <!-- <select style="width:150px" id="n1" (change)="dateFunc($event)">
+                                <option id="h" value=undefined disabled selected hidden>Choose Date</option>
+                                <option id="o1" value="v1">Choose Question Date</option>
+                                <option id="o2" value="v2">Choose Response Date</option>
+                            </select>
+                            <div *ngIf="showQuestDate">
+                                <mat-form-field appearance="fill">
+                                    <mat-label>Choose question date range</mat-label>
+                                    <mat-date-range-input [rangePicker]="picker" [comparisonStart]="comparisonStart"
+                                        [comparisonEnd]="comparisonEnd" formGroupName="daterange">
+                                        <input matStartDate placeholder="Start date" formControlName="start">
+                                        <input matEndDate placeholder="End date" formControlName="end">
+                                    </mat-date-range-input>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-date-range-picker #picker></mat-date-range-picker>
+                                </mat-form-field>
+                                <button (click)="onSubmit($event)" #dateRange
+                                    (dateChange)="onSubmit(dateRange)">Select</button>
+                            </div>
+                            <div *ngIf="showRespDate">
+                                <mat-form-field appearance="fill">
+                                    <mat-label>Choose response date range</mat-label>
+                                    <mat-date-range-input [rangePicker]="picker" [comparisonStart]="comparisonStart"
+                                        [comparisonEnd]="comparisonEnd" formGroupName="daterange">
+                                        <input matStartDate placeholder="Start date" formControlName="start">
+                                        <input matEndDate placeholder="End date" formControlName="end">
+                                    </mat-date-range-input>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-date-range-picker #picker></mat-date-range-picker>
+                                </mat-form-field>
+                                <button (click)="onSubmit($event)" #dateRange
+                                    (dateChange)="onSubmit(dateRange)">Select</button>
+                            </div> -->
+                        </form>
+                    </div>
+                    <!-- <a routerLink="/add-que-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign Question</button></a> -->
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="text-primary">
+                                <th class="text-center">S.No.</th>
+                                <!-- <th class="text-center">Id</th> -->
+                                <!-- <th class="text-center">Code</th> -->
+                                <th class="text-center">Question</th>
+                                <th class="text-center">Option1</th>
+                                <th class="text-center">Option2</th>
+                                <th class="text-center">Option3</th>
+                                <th class="text-center">Option4</th>
+                                <th class="text-center">CorrectAnswer</th>
+                                <th class="text-center">Question Date</th>
+                                <th class="text-center">UserName</th>
+                                <th class="text-center">Phone</th>
+                                <th class="text-center">Class</th>
+                                <th class="text-center">School</th>
+                                <th class="text-center">UserAnswer</th>
+                                <th class="text-center">Points</th>
+                                <th class="text-center">Response Date</th>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    *ngFor="let question of response | paginate: { itemsPerPage: itemsPerPage, currentPage: p, totalItems: totalItems };let i =index">
+                                    <td class="text-center">{{ (p - 1) * 10 + i +1 }}</td>
+                                    <!-- <td class="text-center">{{question.id}}</td> -->
+                                    <!-- <td class="text-center">{{question?.campaignsQuestion?.campaign_code}}</td> -->
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_question}}</td>
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_value1}}</td>
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_value2}}</td>
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_value3}}</td>
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_value4}}</td>
+                                    <td class="text-center">{{question?.campaignsQuestion?.campaign_answer}}</td>
+                                    <td class="text-center">{{question?.createdAt | date:'medium':'UTC+1'}}</td>
+                                    <td class="text-center">{{question?.user?.participant_full_name}}</td>
+                                    <td class="text-center">{{question?.user?.participant_phone}}</td>
+                                    <td class="text-center">{{question?.user?.participant_class}}</td>
+                                    <td class="text-center">{{question?.user?.school?.schoolname}}</td>
+                                    <td class="text-center">{{question?.specialUserAnswerSubmission?.response_code}}
+                                    </td>
+                                    <td class="text-center">{{question?.specialUserAnswerSubmission?.points}}</td>
+                                    <td class="text-center">{{question?.specialUserAnswerSubmission?.created_at |
+                                        date:'medium':'UTC+1'}}</td>
+                                    <!-- <td *ngIf="question.campaign_status == 0" class="text-center"><button class="badge bg-danger inactive" (click)="statusZero(campaign.id)">Disable</button></td>
                                 <td *ngIf="question.campaign_status == 1" class="text-center"><button class="badge bg-success active" (click)="statusOne(campaign.id)">Active</button></td>
                                 <td *ngIf="question.campaign_status == 2" class="text-center"><button class="badge bg-warning inactive" (click)="statusZero(campaign.id)">Attempted</button></td>
                                 <td *ngIf="question.campaign_status == 3" class="text-center"><button class="badge bg-primary inactive" (click)="statusZero(campaign.id)">Result</button></td> -->
-                                <!-- <td class="actionBtn">
+                                    <!-- <td class="actionBtn">
                                     <button class="btn-warning" [routerLink]="['/update-que-campaign/' +question.id]">Edit</button> | 
                                     <button class="btn-danger" type="button" mat-raised-button (click)="campquizDelete(question.id)">Delete</button>
                                 </td> -->
-                            </tr>
-                        </tbody>
-                    </table>
-                    <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <pagination-controls (pageChange)="paginationApi((p = $event))"></pagination-controls>
+                    </div>
                 </div>
             </div>
-           </div>
         </div>
     </div>
 </div>
-

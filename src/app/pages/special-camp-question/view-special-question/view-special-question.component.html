@@ -8,8 +8,25 @@
             <div class="card-header">
                 <h1 class="card-title">Special Campaign Question Detail</h1>
                 <div class="search-hero">
-                    <input class="form-control" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
-                  </div>
+                    <input class="form-control search" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
+                </div>
+                <!-- <a href="" upload=""><button
+                    type="button" class="btn btn-info">Upload Bulk Question</button></a> -->
+                    <!-- <input type="file" (change)="uploadCsv($event.target.files)" multiple="false" /> -->
+                <!-- <button class="btn-danger" type="button" mat-raised-button (click)="uploadQuest();">Upload Bulk Question</button> -->
+                <button class="btn-danger Add-items" type="button" mat-raised-button (click)="openUpload(template);">Upload Bulk Question</button>
+                <ng-template #template>
+                    <div>
+                     <h2 class="title">Select File to Upload Questions</h2>
+                     <input type="file" (change)="uploadCsv($event.target.files)" multiple="false" />
+                     <button mat-button [mat-dialog-close]="true" (click)="csvUpload()">Upload</button>
+                    </div>
+                    <br>
+                    <div class="col-md-4">
+                        <a href="assets/files/Special-Campaign-Question-List.xlsx" download="">Download
+                            Sample Sheet</a>
+                    </div>
+                </ng-template>
                 <a routerLink="/add-special-quest"><button type="button" class="btn btn-primary Add-items">Add Special Campaign Question</button></a>
             </div>
             <div class="card-body">
