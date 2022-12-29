@@ -49,9 +49,9 @@
                                     </mat-date-range-input>
                                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                     <mat-date-range-picker #picker></mat-date-range-picker>
-                                </mat-form-field>
-                                <button (click)="onSubmit($event)" #dateRange
+                                    <button (click)="onSubmit($event)" #dateRange
                                     (dateChange)="onSubmit(dateRange)">Select</button>
+                                </mat-form-field>
                             </div>
                             <div *ngIf="showRespDate">
                                 <mat-form-field appearance="fill">
@@ -60,12 +60,14 @@
                                         [comparisonEnd]="comparisonEnd" formGroupName="daterange">
                                         <input matStartDate placeholder="Start date" formControlName="start">
                                         <input matEndDate placeholder="End date" formControlName="end">
+                                        <input matStartTime placeholder="Start Time" formControlName="startTime">
+                                        <input matEndTime placeholder="End Time" formControlName="endTime">
                                     </mat-date-range-input>
                                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                                     <mat-date-range-picker #picker></mat-date-range-picker>
-                                </mat-form-field>
-                                <button (click)="onSubmit($event)" #dateRange
+                                    <button (click)="onSubmit($event)" #dateRange
                                     (dateChange)="onSubmit(dateRange)">Select</button>
+                                </mat-form-field>
                             </div> -->
                         </form>
                     </div>

@@ -17,6 +17,7 @@ import {
   MatDateRangeInput,
 } from '@angular/material/datepicker';
 import { FormGroup, FormControl, FormBuilder } from '@angular/forms';
+import { Timestamp } from 'rxjs/internal/operators/timestamp';
 
 @Component({
   selector: 'app-special-campaign',
@@ -45,6 +46,7 @@ export class SpecialCampaignComponent<D> implements OnInit {
   form: FormGroup
   comparisonStart = new Date()
   comparisonEnd = new Date()
+  // comparisonStartTime = new Date
 
   showQuestDate: boolean;
   showRespDate: boolean;
@@ -59,7 +61,11 @@ export class SpecialCampaignComponent<D> implements OnInit {
       daterange: new FormGroup({
         start: new FormControl(this.comparisonStart),
         end: new FormControl(this.comparisonEnd)
-      })
+      }),
+      // dateTimerange: new FormGroup({
+      //   startTime: new FormControl(this.comparisonStartTime),
+      //   endTime: new FormControl(this.comparisonEndTime)
+      // })
     })
   }
 
