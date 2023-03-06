@@ -150,7 +150,7 @@
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Campaign Date</label>
-                  <input type="text" class="form-control" [ngModel]="date" id="date" name="date" ngModel>
+                  <input type="text" class="form-control" [ngModel]="date | date:'yyyy-MM-dd'" id="date" name="date" ngModel>
                 </div>
               </div>
               <div class="col-md-6">
