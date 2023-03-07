@@ -101,8 +101,8 @@ export class UpdateCampaignComponent implements OnInit {
         this.campaign_status = result['campaign_status'];
         this.normalQue = result['no_of_normal_question'];
         this.bonusQue = result['no_of_bonus_question'];
-        // this.date = result['date'];
-        this.date = result['updated_at'];
+        this.date = result['date'];
+        // this.date = result['updated_at'];
       // this.response = result;
       });
 
