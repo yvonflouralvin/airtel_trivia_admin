@@ -53,7 +53,7 @@ export class ViewUserDetailsComponent implements OnInit {
 
   getParticipantDetails() {
     let body = { "participant_phone": this.user_details }
-    this.http.post(environment.baseUrl + '/user/participantDetails', body)
+    this.http.post(environment.baseUrl + '/admin/participantDetails', body)
       .subscribe((data) => {
         console.log(data);
          this.response = data['result'];

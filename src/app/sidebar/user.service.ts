@@ -11,7 +11,7 @@ import { ViewUser } from '../pages/view-user-details/view-user'
 export class UserService {
 
   viewusers : ViewUser
-  url1=environment.baseUrl+"/user/participantDetails";
+  url1=environment.baseUrl+"/admin/participantDetails";
 
   constructor(public http: HttpClient) { }
 
@@ -21,7 +21,7 @@ export class UserService {
   }
 
   // getParticiapantDetails(){
-  //   let url1= environment.baseUrl+"/user/participantDetails"
+  //   let url1= environment.baseUrl+"/admin/participantDetails"
   // }
   getParticiapantDetails(viewusers : ViewUser): Observable<ViewUser> {
     // let url=environment.baseUrlUser+"/orders";
