@@ -18,7 +18,7 @@
                 <div class="search-hero">
                     <input class="form-control search" type="text" name="search" (keyup)="search($event)" placeholder="&#61442;">
                   </div>
-                  <a href="https://atechnosmedia.com:3006/api/v1/files/excel_bulk" download=""><button type="button" class="btn btn-info">Download</button></a>
+                  <a href="https://backend.airtelquiz.airtel.cd/api/v1/files/excel_bulk" download=""><button type="button" class="btn btn-info">Download</button></a>
                 <a routerLink="/add-campaign"><button type="button" class="btn btn-primary Add-items">Add Campaign</button></a>
             </div>
             <div class="card-body">
@@ -57,7 +57,7 @@
                                     <button *ngIf="campaign.campaign_status == 0" class="btn-warning button" [routerLink]="['/update-campaign/' +campaign.id]">Edit</button>
                                     <!-- <a href="https://ver80.atechnosmedia.com/airtel_trivia_excel?campain_id={{campaign.id}}"><img
                                         src="assets/img/download.png" style="width: 11%;"></a> -->
-                                    <a href="https://atechnosmedia.com:3006/api/v1/files/excel_bulk?campaign_id={{campaign.id}}"><img
+                                    <a href="https://backend.airtelquiz.airtel.cd/api/v1/files/excel_bulk?campaign_id={{campaign.id}}"><img
                                             src="assets/img/download.png" style="width: 11%;"></a>
                                 </td>
                             </tr>
