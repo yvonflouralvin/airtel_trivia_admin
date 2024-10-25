@@ -99,8 +99,8 @@ import { AlphabetOnlyDirective } from './alphabet-only.directive';
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
 options: {
-// transports: ['websocket']
-transports: ['polling']
+transports: ['websocket']
+// transports: ['polling']
 }
 }
 
