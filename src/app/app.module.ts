@@ -99,6 +99,7 @@ const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
 options: {
 // transports: ['websocket']
+transports: ['polling']
 }
 }
 
