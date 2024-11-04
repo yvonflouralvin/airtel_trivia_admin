@@ -12,7 +12,7 @@ export class SocketService {
 
   makeConnection() {
 		this.socket.emit('connection');
-    // console.log('==================>',this.socket.emit('connection'))
+    console.log('==================>Socket Connection',this.socket.emit('connection'))
 	} 
 
   campaign(campaign_code){
@@ -65,6 +65,7 @@ export class SocketService {
   // listen event
 
   onConnection() {
+    console.log('========= On connection =====');
 		return this.socket.fromEvent('connected');
 	}
 
