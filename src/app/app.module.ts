@@ -94,11 +94,13 @@ import { DatePipe } from '@angular/common';
 import { AddSpecialQuestionComponent } from './pages/special-camp-question/add-special-question/add-special-question.component';
 import { ViewSpecialQuestionComponent } from './pages/special-camp-question/view-special-question/view-special-question.component';
 import { UpdateSpecialQuestionComponent } from './pages/special-camp-question/update-special-question/update-special-question.component';
+import { AlphabetOnlyDirective } from './alphabet-only.directive';
 
 const config: SocketIoConfig = {
 url: environment.socketUrl, // socket server url;
 options: {
-// transports: ['websocket']
+transports: ['websocket']
+// transports: ['polling']
 }
 }
 
@@ -161,7 +163,8 @@ options: {
     SpecialCampaignComponent,
     AddSpecialQuestionComponent,
     ViewSpecialQuestionComponent,
-    UpdateSpecialQuestionComponent
+    UpdateSpecialQuestionComponent,
+    AlphabetOnlyDirective
   ],
   imports: [
     NgMultiSelectDropDownModule.forRoot(),
