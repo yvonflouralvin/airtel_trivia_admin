@@ -8,7 +8,4 @@ export const environment = {
   baseUrl: 'https://backend.airtelquiz.airtel.cd/api/v1',
   baseUrlD: 'https://backend.airtelquiz.airtel.cd/api/dashboard',
   socketUrl:'https://backend.airtelquiz.airtel.cd'
-  // baseUrl: 'http://41.243.25.142:3001/api/v1',
-  // baseUrlD: 'http://41.243.25.142:3001/api/dashboard',
-  // socketUrl:'http://41.243.25.142:3001'
 };
