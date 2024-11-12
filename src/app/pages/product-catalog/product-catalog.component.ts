@@ -199,7 +199,7 @@ export class ProductCatalogComponent implements OnInit {
 
   ngOnInit(): void {
     this.SocketService.makeConnection();
-
+    console.log('===========socket connection to be estalish ============')
     this.SocketService.onConnection().subscribe((_data) => {
       console.log('===========socket connection established============', _data)
     })
